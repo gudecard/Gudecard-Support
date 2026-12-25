@@ -8,6 +8,27 @@
 
 本仓库是**技术支持资料的唯一事实源**（source of truth）。官网 [gudecard.com/support](https://gudecard.com/support) 的内容由本仓库自动生成，请勿在官网侧直接修改。
 
+> **🌍 English**
+> Official technical support library for Gudecard card printers — quick-start guides, advanced
+> tutorials, error-code reference, driver and software downloads.
+> Everything here is **public and requires no login** — directly readable by partners and
+> customers worldwide.
+> [Browse by printer model ↓](#按机型查找教程)
+
+---
+
+## 资料一览
+
+| 内容 | 数量 | 说明 |
+|---|---|---|
+| 教程文档 | 25 篇 | 快速上手 / 进阶 / 故障排查，中英对照 |
+| 操作截图 | 255 张 | 全部为真实设备实拍，无版权顾虑 |
+| 教学视频 | 26 个 | 快速使用与清洁维护演示，中英双语 |
+| 故障代码 | 184 条 | XR260D_K / XR160 / MC300 系列完整错误码 |
+| 驱动与软件 | 10 个 | 打印机驱动 + GoodCard Studio 打印软件 |
+
+> **全部资料零登录可访问** —— 无需注册、无需飞书账号、无需任何授权。
+
 ---
 
 ## 按机型查找教程
