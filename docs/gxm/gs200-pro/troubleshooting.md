@@ -88,9 +88,9 @@ supersedes: null
 
 > 解决方法：用清洁卡清洁机器，如果清洁卡清洁不到的地方，把机器断电，用棉签沾点酒精擦干净
 
-**清洁视频中文版：[GS200PRO清洁维护教程CN.mp4](https://gudecard.feishu.cn/file/A4nSbx3aSotkPPxBdVacA4HRnih)**
+**清洁视频中文版：[GS200PRO清洁维护教程CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GS200PRO-Cleaning-CN.mp4)**
 
-**English video：[GS200PRO清洁维护教程EN.mp4](https://gudecard.feishu.cn/file/DaEib7BJvoSZmcx88pWcKhxLnDd)**
+**English video：[GS200PRO清洁维护教程EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GS200PRO-Cleaning-EN.mp4)**
 
 ### 夹卡导致色带断了（机器屏幕报错显示夹卡）
 

@@ -25,6 +25,21 @@
 
 **重要使用提示**：[卡片质量与打印规范](docs/standard/printing-standard.md) —— 打印前请务必阅读，可避免多数硬件故障。
 
+**故障代码查询**：[XR260D_K 系列故障代码对照表](docs/gxm/xr260d-k/error-codes.md) —— 184 个错误码，英中对照 + 处理建议。
+
+---
+
+## 下载
+
+| 类别 | 内容 | 获取方式 |
+|---|---|---|
+| 打印机驱动 | GXM / EPA / 驱动清理工具（305 MB） | [Releases · driver-v1.0.1](https://github.com/gudecard/Gudecard-Support/releases/tag/driver-v1.0.1) |
+| 教学视频 | 快速使用 / 清洁维护演示，中英双语（1.19 GB） | [Releases · tutorials-v1.0](https://github.com/gudecard/Gudecard-Support/releases/tag/tutorials-v1.0) |
+| 打印软件 | GoodCard Studio v2.0.6.4 中英文版 + 手册 + 模板（133 MB） | [Releases · software-v2.0.6.4](https://github.com/gudecard/Gudecard-Support/releases/tag/software-v2.0.6.4) |
+
+> 运行环境依赖（.NET Framework 4、Access Database Engine）为 Microsoft 官方组件，请从
+> [微软官方渠道](https://dotnet.microsoft.com/download/dotnet-framework/netframework) 获取。
+
 ---
 
 ## 目录结构

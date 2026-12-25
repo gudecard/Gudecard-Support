@@ -43,7 +43,7 @@ supersedes: null
 
 ## 报错提示数据库连接错误
 
-> 解决方法：安装软件下载链接的数据库插件：https://gudecard.feishu.cn/drive/folder/A8AGflcXnlWMyYde6kNcYcPdnBd
+> 解决方法：安装软件下载链接的数据库插件：https://dotnet.microsoft.com/download/dotnet-framework/netframework（.NET Framework 4 运行环境；数据库组件见 https://www.microsoft.com/zh-cn/download/details.aspx?id=21960）
 
 ![图片展示的是固得卡软件报错提示数据库连接错误的界面。界面上方显示“数据库连接”标题，下方有“选择数据库”选项。中间弹出“错误信息”框，内容为“数据库连接错误！The 'Microsoft.ACE.OLEDB.12.0' provider is not registered on the local machine.”，并有红色的“X”关闭按钮。下方有“OK”和“关闭”按钮。该图片与文档中“报错提示数据库连接错误”内容对应，直观呈现了报错时的界面情况。](assets/P6opbrztvowOW4xrspDcYXUenlg.png)
 
@@ -77,7 +77,7 @@ supersedes: null
 
 > 解决方法：由于表格更换或者路径变动，导致数据无法索引，必须把模板里面的照片、文字等全部数据重新设置动态数据来源；
 > **注意尽量不要带数据库保存模板，或者单独存档一份不带数据库的模板保存**
-> 如果提示数据库链接异常检查安装数据库插件https://gudecard.feishu.cn/drive/folder/A8AGflcXnlWMyYde6kNcYcPdnBd
+> 如果提示数据库链接异常检查安装数据库插件https://dotnet.microsoft.com/download/dotnet-framework/netframework（.NET Framework 4 运行环境；数据库组件见 https://www.microsoft.com/zh-cn/download/details.aspx?id=21960）
 
 ![图片展示的是固得卡软件中数据源异常的提示窗口。窗口背景为浅灰色，上方有“×”关闭按钮。窗口内以黑色字体显示“数据源异常，请确认！”字样。下方有一个灰色的“确定”按钮。该图片与文档中“数据源异常”的解决方法内容相关，用于直观呈现因表格更换或路径变动导致数据无法索引时，软件弹出的异常提示窗口样式，辅助说明解决方法中提到的“数据源异常”情况。](assets/KVmebIfW6o8k3XxBY5ocNNxMnMc.png)
 
@@ -86,7 +86,7 @@ supersedes: null
 ## 连接数据库软件闪退
 
 > 解决方法：数据库插件版本不兼容，到控制面板卸载原来的数据库插件安装以下版本即可
-> https://gudecard.feishu.cn/drive/folder/A8AGflcXnlWMyYde6kNcYcPdnBd
+> https://dotnet.microsoft.com/download/dotnet-framework/netframework（.NET Framework 4 运行环境；数据库组件见 https://www.microsoft.com/zh-cn/download/details.aspx?id=21960）
 
 ![图片展示的是Windows系统“控制面板 - 程序 - 程序和功能”界面。画面中用红色框线突出显示了“Microsoft Office Access database engine 2007 (English)”这一程序。该图片与文档中“连接数据库软件闪退”故障的解决方法相关，上下文提到解决方法是到控制面板卸载原来的数据库插件，此图直观呈现了在控制面板中找到并识别该插件的位置，辅助用户进行卸载操作。](assets/C0vTbd6MOok7HBx0p0Pc6DnQn4e.png)
 

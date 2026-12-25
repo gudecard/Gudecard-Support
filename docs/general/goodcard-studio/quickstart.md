@@ -17,14 +17,14 @@ supersedes: null
      迁移日期：2026-12-24 -->
 ## GoodCard Studio安装教程
 
-> 打印软件下载：https://gudecard.feishu.cn/drive/folder/I2fSfdfEyl2qIAdGGlDcO8f6nse（软件包暂由飞书云盘分发；GitHub Release 仅含驱动）
+> 打印软件下载：https://github.com/gudecard/Gudecard-Support/releases/download/software-v2.0.6.4/GoodCardStudio-v2.0.6.4-zh-CN.zip（GoodCard Studio 主程序；运行环境组件见 [官方下载说明](https://github.com/gudecard/Gudecard-Support/releases/tag/software-v2.0.6.4)）
 ①点击Goodcard软件下载链接，下载Goodcard软件和运行环境插件②打开GoodCard Studio v2.0.6.4中文版或者解压之后双击GoodCard Studio.exe安装③打开运行环境插件安装
 
 **完成所有程序安装后，进行制作模板打印，请查看视频教程制作模板**
 
 ## GoodCard Studio使用教程
 
-> 教程视频：[goodcard软件使用教程CN.mp4](https://gudecard.feishu.cn/file/WIf4b8CmQoVkh6xuOVDcYPCunIg)English video：[goodcard软件使用教程EN.mp4](https://gudecard.feishu.cn/file/Xz1SbwTojoSHDwxuosvcUPGfntj)
+> 教程视频：[goodcard软件使用教程CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-CN.mp4)English video：[goodcard软件使用教程EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-EN.mp4)
 
 ### 安装注意事项
 
@@ -148,4 +148,4 @@ supersedes: null
 
 ## 附件资料
 
-> [固得卡软件及打印常见故障](https://gudecard.feishu.cn/wiki/H2N0wTMlsidLmUkYEqwcGKuYnwh)
+> [固得卡软件及打印常见故障](./troubleshooting.md)

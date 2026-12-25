@@ -17,8 +17,8 @@ supersedes: null
      迁移日期：2026-12-24 -->
 ## 安装机器
 
-> 安装视频中文版：[Agilia快速使用指导CN.mp4](https://gudecard.feishu.cn/file/N98bbYkTZoUGm8xLVhdc4jO5nBe)
-> English video：[Agilia快速使用指导EN.mp4](https://gudecard.feishu.cn/file/YVMrbQHwXo5AiNxf1CvcMT9Bnqc)
+> 安装视频中文版：[Agilia快速使用指导CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-QuickStart-CN.mp4)
+> English video：[Agilia快速使用指导EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-QuickStart-EN.mp4)
 
 **视频教程**：https://player.bilibili.com/player.html?bvid=11vQ2BiE7e&spm_id_from=333.1387.homepage.video_card.click
 
@@ -45,7 +45,7 @@ supersedes: null
 
 ## 安装软件
 
-> 打印软件下载：https://gudecard.feishu.cn/drive/folder/I2fSfdfEyl2qIAdGGlDcO8f6nse（软件包暂由飞书云盘分发；GitHub Release 仅含驱动）
+> 打印软件下载：https://github.com/gudecard/Gudecard-Support/releases/download/software-v2.0.6.4/GoodCardStudio-v2.0.6.4-zh-CN.zip（GoodCard Studio 主程序；运行环境组件见 [官方下载说明](https://github.com/gudecard/Gudecard-Support/releases/tag/software-v2.0.6.4)）
 ①点击Goodcard软件下载链接，下载Goodcard软件和运行环境插件②打开GoodCard Studio v2.0.6.4中文版或者解压之后双击GoodCard Studio.exe安装③打开运行环境插件安装
 
 ## 驱动设置
@@ -67,16 +67,16 @@ supersedes: null
 
 ## 制作模板
 
-> 教程视频：[goodcard软件使用教程CN.mp4](https://gudecard.feishu.cn/file/WIf4b8CmQoVkh6xuOVDcYPCunIg)English video：[goodcard软件使用教程EN.mp4](https://gudecard.feishu.cn/file/Xz1SbwTojoSHDwxuosvcUPGfntj)
+> 教程视频：[goodcard软件使用教程CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-CN.mp4)English video：[goodcard软件使用教程EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-EN.mp4)
 
 ## 注意事项
 
-> 卡片质量与打印规范：1、卡片质量：卡片表面必须平整无凹凸点或颗粒物，卡片侧面必须光滑无不平整毛边或变形弯曲，卡片质量决定打印机的使用寿命，请尽量使用固得卡原装卡片打印，详见卡片质量问题汇总部分[固得卡软件及打印常见故障](https://gudecard.feishu.cn/wiki/H2N0wTMlsidLmUkYEqwcGKuYnwh)；2、卡片取用：卡片取用时只能拿卡片两侧，不能触摸卡片表面，否则会造成指纹汗渍的残留，严重影响打印效果；3、卡片存放：卡片必须密封保存，取用后必须立即放入卡槽或封装，避免静电吸附空气中的灰尘；4、特殊情况：卡面被灰尘或划痕污染后，建议作废，强行使用会造成打印头损坏，如果您一定要用此类卡片打印，请使用无尘布(擦眼镜或屏幕的高密度材料）和高纯度酒精擦洗干净，待酒精完全挥发后打印。5、重要提示：因打印机原理的不可逆性，彩色打印完成后无法擦除，且任何情况下请不要用已经打印过的卡片再次打印，否则一定会导致卡片阻塞或色带断裂，请务必悉知！
+> 卡片质量与打印规范：1、卡片质量：卡片表面必须平整无凹凸点或颗粒物，卡片侧面必须光滑无不平整毛边或变形弯曲，卡片质量决定打印机的使用寿命，请尽量使用固得卡原装卡片打印，详见卡片质量问题汇总部分[固得卡软件及打印常见故障](../../general/goodcard-studio/troubleshooting.md)；2、卡片取用：卡片取用时只能拿卡片两侧，不能触摸卡片表面，否则会造成指纹汗渍的残留，严重影响打印效果；3、卡片存放：卡片必须密封保存，取用后必须立即放入卡槽或封装，避免静电吸附空气中的灰尘；4、特殊情况：卡面被灰尘或划痕污染后，建议作废，强行使用会造成打印头损坏，如果您一定要用此类卡片打印，请使用无尘布(擦眼镜或屏幕的高密度材料）和高纯度酒精擦洗干净，待酒精完全挥发后打印。5、重要提示：因打印机原理的不可逆性，彩色打印完成后无法擦除，且任何情况下请不要用已经打印过的卡片再次打印，否则一定会导致卡片阻塞或色带断裂，请务必悉知！
 
 ## 维护清洁
 
-> 清洁视频中文版：[Agilia清洁维护CN.mp4](https://gudecard.feishu.cn/file/BnYqb6SnkoJQDixd8iRcg1KLnvg)
-> English video：[Agilia清洁维护EN.mp4](https://gudecard.feishu.cn/file/WnLebyZuvo4falxRFNrcPiognBe)
+> 清洁视频中文版：[Agilia清洁维护CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-Cleaning-CN.mp4)
+> English video：[Agilia清洁维护EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-Cleaning-EN.mp4)
 
 **视频教程**：https://player.bilibili.com/player.html?bvid=12tRQB4EpA&spm_id_from=333.1387.homepage.video_card.click
 

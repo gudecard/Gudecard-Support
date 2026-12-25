@@ -13,14 +13,36 @@
   - 格式：213 PNG + 42 JPG，总计 125.6 MB，按机型分目录存放（`docs/<机型>/assets/`）
   - 扩展名由**文件头魔数**判定（`detect-filetype.mjs`），非按飞书原始名
   - 教程内 255 处图片链接已补全真实扩展名，浏览器可直接渲染
-- **素材迁移工具链**（可重复执行）：
-  - `migrate-assets.mjs` —— 批量下载飞书图片（user 身份 + `drive +preview` 通道）
-  - `download-videos.mjs` —— 批量下载教学视频（含重试与 1080P 转码降级）
-  - `fix-asset-links.mjs` —— 按魔数回填链接扩展名
-  - `detect-filetype.mjs` —— 文件类型魔数识别器
+- **教学视频全部托管**：26 个视频（1,194 MB）上传至 `tutorials-v1.0` Release
+  - 6 个原版超 100MB（GitHub 单文件上限）→ 改用飞书 `mp4_1080p` 转码版，省 50~61% 体积
+  - 资产名全部改为规范 ASCII（GitHub 不支持中文资产名，会截断成残缺名导致撞名 422）
+- **GoodCard Studio 软件包托管**：7 个自有资产（133 MB）上传至 `software-v2.0.6.4` Release
+  - 含主程序中英文版、使用教程视频、用户手册、数据转移指南、数据库模板
+  - ⚠️ 2 个微软官方组件（.NET Framework 4 / Access Database Engine）**不转存**，
+    改为提供官方下载源 —— 依 Microsoft 许可条款，第三方安装包不由固得卡分发
+- **XR260D_K 故障代码对照表**：184 个错误码完整迁入（英/中对照 + 处理建议）
+  - 适用范围：XR260D & 360K 系列、XR160 & XR160 PRO、MC300 / MC600 系列、MK2 平台
+  - 全球客户最需要的检索型资料，此前完全锁在登录墙后的飞书里
+
+### Changed
+- **飞书外链清零**：教程内 **26 → 0** 条飞书链接全部改写
+  - 14 处跨文档引用 → 仓库内相对链接（零登录可达）
+  - 44 处视频 → `tutorials-v1.0` Release 直链
+  - 8 处驱动 → `driver-v1.0.1` Release 直链
+  - 8 处软件包 → `software-v2.0.6.4` Release 直链 + 微软官方源
+  - **至此教程内容全部零登录可达**
+
+### Fixed
+- 敏感信息扫描误报：CHANGELOG 里描述"会读取 mcp.json"这句本身命中规则 → 文档放行、代码严格
+- 视频资产名中文被 GitHub 截断致撞名（422 already_exists）→ 全部改规范 ASCII
+
+### Added（工具链）
+- `migrate-assets.mjs` / `download-videos.mjs` / `refetch-oversize-videos.mjs`
+- `migrate-software.mjs` / `rename-video-assets.mjs` / `relink-internal-references.mjs`
+- `relink-software-downloads.mjs` / `fix-asset-links.mjs` / `detect-filetype.mjs`
+- `build-error-codes.mjs`
 
 ### Pending
-- 26 个教学视频待托管（总量约 1GB，超 GitHub 单文件 100MB 限制，须走 Release）
 - 官网仍未切换取数源（**锁止中**，须王总批准）
 
 ## [site-2026-12-25T11-20] - 2026-12-25

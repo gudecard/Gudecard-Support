@@ -14,7 +14,7 @@ const DOCS = 'docs';
 const REQUIRED = ['id', 'title', 'series', 'model', 'type', 'version',
   'applies_to', 'last_reviewed', 'review_cycle', 'source_of_truth', 'supersedes'];
 const SERIES = new Set(['gxm', 'epa', 'general']);
-const TYPES = new Set(['quickstart', 'advanced', 'troubleshooting', 'standard', 'index']);
+const TYPES = new Set(['quickstart', 'advanced', 'troubleshooting', 'standard', 'index', 'reference']);
 
 const errors = [];
 const warnings = [];

@@ -107,9 +107,9 @@ supersedes: null
 
 > 解决方法：用清洁卡清洁机器，如果清洁卡清洁不到的地方，把机器断电，用棉签沾点酒精擦干净
 
-**清洁视频中文版：[XR260D_K系列清洁维护教程CN.mp4](https://gudecard.feishu.cn/file/UhqPbkc7xo3XAYxw3U8c9P09nHf)**
+**清洁视频中文版：[XR260D_K系列清洁维护教程CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/XR260DK-Cleaning-CN.mp4)**
 
-**English video：[XR260D_K系列清洁维护教程EN.mp4](https://gudecard.feishu.cn/file/I7ndb7KBqoZ53wx5q0VczaMZnaf)**
+**English video：[XR260D_K系列清洁维护教程EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/XR260DK-Cleaning-EN.mp4)**
 
 ### 清洁轮脱位
 
@@ -167,4 +167,4 @@ Calibrate
 
 ![图片展示了XR260D_K系列打印机中白色轮子底下缠绕色带的情况。画面中，白色轮子上缠绕着部分色带，色带下方有红色箭头指向，红色圆圈标注出缠绕色带的位置。该图片与文档中“白色轮子底下缠绕色带”故障解决方法相关，直观呈现了故障现象，为后续尝试用镊子夹出缠绕色带或联系技术工程师进行拆机清理提供参考。](assets/NyY0bseeyoJlmcxfMuDcmDU9nTL.png)
 
-## [XR260D_K系列故障代码](https://gudecard.feishu.cn/wiki/L6EuwtXDIi98jHka4UUc8mmenHe)
+## [XR260D_K系列故障代码](./error-codes.md)
