@@ -38,7 +38,8 @@
       "downloadUrl": "https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.GXM.Printer.Win_driver_v1.0.1.exe",
       "releaseTag": "driver-v1.0.1",
       "status": "uploaded-draft",
-      "note": "安装器外壳未签名（品牌化仅改外壳，原厂 INF/CAT 与驱动签名未动）；内部驱动文件已由原厂签名｜GitHub Release 已上传（草稿态，待发布放行）"
+      "note": "安装器外壳未签名（品牌化仅改外壳，原厂 INF/CAT 与驱动签名未动）；内部驱动文件已由原厂签名｜GitHub Release 已上传（草稿态，待发布放行）",
+      "releaseAssetName": "Gudecard.GXM.Printer.Win_driver_v1.0.1.exe"
     },
     {
       "name": "EPA",
@@ -62,7 +63,8 @@
       "downloadUrl": "https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.EPA.Printer.Win_driver_v1.0.1.exe",
       "releaseTag": "driver-v1.0.1",
       "status": "uploaded-draft",
-      "note": "安装器外壳未签名；内部驱动文件已由原厂签名｜GitHub Release 已上传（草稿态，待发布放行）"
+      "note": "安装器外壳未签名；内部驱动文件已由原厂签名｜GitHub Release 已上传（草稿态，待发布放行）",
+      "releaseAssetName": "Gudecard.EPA.Printer.Win_driver_v1.0.1.exe"
     },
     {
       "name": "Cleanup",
@@ -81,7 +83,8 @@
       "downloadUrl": "https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.Driver.Cleanup_v1.0.1.exe",
       "releaseTag": "driver-v1.0.1",
       "status": "uploaded-draft",
-      "note": "独立清理工具：安装器默认不删打印机队列，仅本工具二次确认后才允许删除｜GitHub Release 已上传（草稿态，待发布放行）"
+      "note": "独立清理工具：安装器默认不删打印机队列，仅本工具二次确认后才允许删除｜GitHub Release 已上传（草稿态，待发布放行）",
+      "releaseAssetName": "Gudecard.Driver.Cleanup_v1.0.1.exe"
     }
   ],
   "verification": {

@@ -34,7 +34,10 @@ jobs:
       - name: ⑤ 变更留痕 — CHANGELOG 必须有本次变更条目
         run: node scripts/validate-changelog.mjs
 
-      - name: ⑥ 渲染闸 — 生成官网页并校验保真
+      - name: ⑥ 资产清单闸 — SHA256 与引用一致性
+        run: node scripts/validate-assets.mjs
+
+      - name: ⑦ 渲染闸 — 生成官网页并校验保真
         run: |
           node scripts/build-support-page.mjs
           node scripts/validate-render.mjs
