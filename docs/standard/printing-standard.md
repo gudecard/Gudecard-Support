@@ -58,5 +58,5 @@ supersedes: null
 
 ## 问题反馈
 
-遇到与本规范相关的问题，请提 [Issue](https://github.com/Dalaowang66/Gudecard-Support/issues)。
+遇到与本规范相关的问题，请提 [Issue](https://github.com/gudecard/Gudecard-Support/issues)。
 官方售后电话：**020-38207273**

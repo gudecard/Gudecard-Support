@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: ① 结构闸 — front-matter 完整性 / id 与路径一致性
         run: node scripts/validate-structure.mjs
@@ -31,3 +33,8 @@ jobs:
 
       - name: ⑤ 变更留痕 — CHANGELOG 必须有本次变更条目
         run: node scripts/validate-changelog.mjs
+
+      - name: ⑥ 渲染闸 — 生成官网页并校验保真
+        run: |
+          node scripts/build-support-page.mjs
+          node scripts/validate-render.mjs

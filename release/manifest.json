@@ -3,51 +3,104 @@
   "manifestVersion": "1.0",
   "generatedBy": "gudecard-support-sync",
   "description": "固得卡驱动与安装包发布资产清单。二进制本体挂 GitHub Release，本文件仅记录元数据与校验值。",
+  "releaseVersion": "1.0.1",
+  "sourceBuild": {
+    "project": "固得卡打印机驱动封装",
+    "buildMode": "build-and-verify",
+    "builtAt": "2026-11-25T22:07:00+08:00",
+    "fixedWhitelist": [
+      "GXM",
+      "EPA",
+      "Cleanup"
+    ],
+    "baseline": "tests/driver-baseline.sha256",
+    "note": "来源目录 D:\\AI\\编程\\固得卡打印机技术运营\\固得卡打印机驱动封装\\dist\\1.0.1\\"
+  },
   "assets": [
     {
-      "name": "Gudecard GXM Printer Win_driver_v1.0.1.exe",
+      "name": "GXM",
+      "file": "Gudecard GXM Printer Win_driver_v1.0.1.exe",
       "version": "1.0.1",
+      "fileVersion": "1.0.1.0",
+      "productVersion": "1.0.1.0",
       "series": "GXM",
-      "appliesTo": ["XR260D_K", "GS200_PRO", "MC660"],
-      "size": null,
-      "sha256": null,
-      "releasedAt": null,
-      "downloadUrl": null,
-      "releaseTag": null,
-      "status": "pending-migration",
-      "note": "自 2026-12-24 起迁移至本仓库；size/sha256 需在发布时由构建流程填入"
+      "appliesTo": [
+        "XR260D_K",
+        "GS200_PRO",
+        "MC660"
+      ],
+      "size": 94531356,
+      "sizeHuman": "90.2 MB",
+      "sha256": "20053d8bf85a7d123c420ff619541b5727db073404bb908641daa7f383714faa",
+      "releasedAt": "2026-11-25",
+      "signatureStatus": "NotSigned",
+      "signerSubject": null,
+      "downloadUrl": "https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.GXM.Printer.Win_driver_v1.0.1.exe",
+      "releaseTag": "driver-v1.0.1",
+      "status": "uploaded-draft",
+      "note": "安装器外壳未签名（品牌化仅改外壳，原厂 INF/CAT 与驱动签名未动）；内部驱动文件已由原厂签名｜GitHub Release 已上传（草稿态，待发布放行）"
     },
     {
-      "name": "Gudecard EPA Printer Win_driver_v1.0.1.exe",
+      "name": "EPA",
+      "file": "Gudecard EPA Printer Win_driver_v1.0.1.exe",
       "version": "1.0.1",
+      "fileVersion": "1.0.1.0",
+      "productVersion": "1.0.1.0",
       "series": "EPA",
-      "appliesTo": ["APTEO", "EPX200_ZN2", "EPX300_EP2", "AGILIA"],
-      "size": null,
-      "sha256": null,
-      "releasedAt": null,
-      "downloadUrl": null,
-      "releaseTag": null,
-      "status": "pending-migration",
-      "note": "自 2026-12-24 起迁移至本仓库；size/sha256 需在发布时由构建流程填入"
+      "appliesTo": [
+        "APTEO",
+        "EPX200_ZN2",
+        "EPX300_EP2",
+        "AGILIA"
+      ],
+      "size": 225138965,
+      "sizeHuman": "214.8 MB",
+      "sha256": "8c3117adc3e4eca59fb476f15a95cccfc2fb36af0061bddc1dae6cdeff2dfadd",
+      "releasedAt": "2026-11-25",
+      "signatureStatus": "NotSigned",
+      "signerSubject": null,
+      "downloadUrl": "https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.EPA.Printer.Win_driver_v1.0.1.exe",
+      "releaseTag": "driver-v1.0.1",
+      "status": "uploaded-draft",
+      "note": "安装器外壳未签名；内部驱动文件已由原厂签名｜GitHub Release 已上传（草稿态，待发布放行）"
     },
     {
-      "name": "Gudecard Driver Cleanup_v1.0.1.exe",
+      "name": "Cleanup",
+      "file": "Gudecard Driver Cleanup_v1.0.1.exe",
       "version": "1.0.1",
+      "fileVersion": "1.0.1.0",
+      "productVersion": "1.0.1.0",
       "series": "Cleanup",
       "appliesTo": [],
-      "size": null,
-      "sha256": null,
-      "releasedAt": null,
-      "downloadUrl": null,
-      "releaseTag": null,
-      "status": "pending-migration",
-      "note": "清理工具；安装器默认不删打印机队列，仅本工具二次确认后才允许删除"
+      "size": 356516,
+      "sizeHuman": "348 KB",
+      "sha256": "9aa25aacca444f787b0998c316a3be7f72bad57d947d1366ec87661190360eb9",
+      "releasedAt": "2026-11-25",
+      "signatureStatus": "NotSigned",
+      "signerSubject": null,
+      "downloadUrl": "https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.Driver.Cleanup_v1.0.1.exe",
+      "releaseTag": "driver-v1.0.1",
+      "status": "uploaded-draft",
+      "note": "独立清理工具：安装器默认不删打印机队列，仅本工具二次确认后才允许删除｜GitHub Release 已上传（草稿态，待发布放行）"
     }
   ],
+  "verification": {
+    "checkedAt": "2026-12-24",
+    "method": "sha256 逐文件重算并与构建期 release-manifest.json 比对",
+    "result": "3/3 全部一致"
+  },
   "rules": [
     "二进制本体只挂 GitHub Release，不提交进 Git 正文（仓库体积 + 已签名文件完整性）",
     "已发布版本不可变：发现错误不改旧 Release，改发新版本并标注取代关系",
     "每个 Release 必须附本清单与 SHA256",
-    "已签名的 INF / CAT 文件绝不入库，只随成品安装包分发"
-  ]
+    "已签名的 INF / CAT 文件绝不入库，只随成品安装包分发",
+    "signatureStatus=NotSigned 指安装器外壳未签名，不代表内部驱动未签名 —— 对外说明须区分"
+  ],
+  "release": {
+    "tag": "driver-v1.0.1",
+    "releaseId": 496285511,
+    "state": "draft",
+    "uploadedAt": "2026-12-24",
+    "note": "三个资产均已上传完成（state=uploaded），Release 为草稿态，对外 404；发布放行后链接即刻生效"
+  }
 }

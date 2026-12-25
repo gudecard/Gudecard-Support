@@ -47,3 +47,6 @@ node_modules/.cache/
 archive/
 _attic/
 _被打回存档/
+
+# ===== 迁移工作区（临时抓取与中间产物，勿入库）=====
+.migration/

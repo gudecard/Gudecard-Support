@@ -50,7 +50,7 @@ site/          官网生成产物（由 docs/ 生成，勿手改）
 
 ## 反馈与支持
 
-- **发现教程错误或有新问题** → 提 [Issue](https://github.com/Dalaowang66/Gudecard-Support/issues)，请注明机型与现象
+- **发现教程错误或有新问题** → 提 [Issue](https://github.com/gudecard/Gudecard-Support/issues)，请注明机型与现象
 - **官方售后**：020-38207273（广州证卡科技有限公司）
 
 ---

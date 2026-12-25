@@ -65,7 +65,7 @@ chore(ci): 调整校验阈值
 
 ## 客户报障如何沉淀
 
-1. 客户提 [Issue](https://github.com/Dalaowang66/Gudecard-Support/issues)，注明机型与现象。
+1. 客户提 [Issue](https://github.com/gudecard/Gudecard-Support/issues)，注明机型与现象。
 2. 技术复核后确认是共性问题 → 转为对应机型的 `troubleshooting.md` 条目。
 3. 走 PR 流程，合并后官网自动更新。
 

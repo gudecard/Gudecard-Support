@@ -18,6 +18,16 @@ on:
 permissions:
   contents: write
 
+# ── 必需的仓库 Secrets（Settings → Secrets and variables → Actions）──
+#   HALO_MCP_URL    : https://gudecard.com/mcp
+#                      （实测 2026-12-24：公网 MCP 端点握手 200，39 个 halo 工具齐全，
+#                        因此 GitHub Actions 托管 runner 可直接发布，无需自托管 runner）
+#   HALO_MCP_TOKEN  : Bearer hmcp_xxx
+#                      （注意：REST API + 同一令牌返回 401，令牌仅对 MCP 端点有效）
+#   HALO_PAGE_NAME : 019fa6af-a515-76c8-ac27-a7747d8a1f18   （/support 单页 name）
+#
+# 令牌一旦泄露即可被他人改官网 —— 禁止写入仓库任何文件（CI 敏感信息扫描会拦截）
+
 concurrency:
   # 同一时间只允许一个发布任务，防止并发覆盖官网
   group: publish-site
