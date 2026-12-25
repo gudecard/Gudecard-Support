@@ -1,13 +1,13 @@
 {
   "pageName": "019fa6af-a515-76c8-ac27-a7747d8a1f18",
   "slug": "support",
-  "lastHtmlHash": "8af4d3cc10c26bd49e8200f7f270f454852f60bc7be0c810e26628f376a88157",
+  "lastHtmlHash": "fe39b136421a5c3ffbd6b3701e0734c1b3f044bbf98662584b479b3d0b078336",
   "lastSourceCommit": null,
-  "lastSyncedAt": "2026-12-25T03:22:57.854Z",
-  "lastReleaseSnapshot": "543afa0e-3df7-42f9-90f7-5089ea8ecc5a",
-  "lastHeadSnapshot": "543afa0e-3df7-42f9-90f7-5089ea8ecc5a",
+  "lastSyncedAt": "2026-12-25T03:30:00+08:00",
+  "lastReleaseSnapshot": "74ac2b5e-ec02-47ae-b199-50da8ace7b43",
+  "lastHeadSnapshot": "74ac2b5e-ec02-47ae-b199-50da8ace7b43",
   "baseSnapshot": "5f7039cf-f03b-4acc-bf1a-e2c2016b139b",
-  "note": "站点同步状态。2026-12-25 王总指示：GitHub 未彻底跑通前不动官网，已回滚至飞书版（hash e45390f0…），Publish Site 工作流已改为仅手动触发 + 确认词闸。baseSnapshot 5f7039cf… 为原飞书版基线锚点；2fb8eb5f… 为本次回滚后的快照。解除锁止条件见 .github/workflows/publish-site.yml 顶部注释。",
+  "note": "站点同步状态。2026-12-25 王总指示：GitHub 未彻底跑通前不动官网。support 页已回滚至飞书版并与回滚前基线逐项核对一致（gd-cap=28 / gd-bleed=10 / gd-index=30 / gd-tips-panel=3；33 条飞书链接 / 0 条 GitHub）。发布锁止：site/.publish-locked + Publish Site 仅手动触发 + 确认词闸 + 内容闸（取数源比对）。baseSnapshot 5f7039cf… 为原飞书版基线锚点。",
   "siteSource": "feishu",
   "siteLocked": true
 }
