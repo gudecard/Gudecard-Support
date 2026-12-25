@@ -1,9 +1,10 @@
 {
-  "checkedAt": "2026-12-24T15:32:27.498Z",
+  "checkedAt": "2026-12-25T17:21:50.298Z",
   "checked": 20,
-  "ok": 12,
+  "ok": 11,
   "changed": 0,
   "expanded": 8,
+  "richer": 1,
   "failed": [],
   "newDocs": [],
   "titleChanged": []

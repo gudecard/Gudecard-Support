@@ -17,14 +17,14 @@ const FOLDER_STUDIO = 'I2fSfdfEyl2qIAdGGlDcO8f6nse';   // GoodCard Studio 主目
 const FOLDER_PLUGIN = 'A8AGflcXnlWMyYde6kNcYcPdnBd';   // 运行环境插件目录
 
 const REPLACEMENTS = [
-  // 主程序目录 → Release 页（内含全部文件）
+  // 主程序目录 → Release 直链（并附运行环境组件的官方下载说明）
   {
     from: `https://gudecard.feishu.cn/drive/folder/${FOLDER_STUDIO}（软件包暂由飞书云盘分发；GitHub Release 仅含驱动）`,
     to: `${SW}/GoodCardStudio-v2.0.6.4-zh-CN.zip（GoodCard Studio 主程序；运行环境组件见 [官方下载说明](https://github.com/gudecard/Gudecard-Support/releases/tag/software-v2.0.6.4)）`,
   },
   {
     from: `https://gudecard.feishu.cn/drive/folder/${FOLDER_STUDIO}`,
-    to: `${SW}/GoodCardStudio-v2.0.6.4-zh-CN.zip`,
+    to: `${SW}/GoodCardStudio-v2.0.6.4-zh-CN.zip（GoodCard Studio 主程序；运行环境组件见 [官方下载说明](https://github.com/gudecard/Gudecard-Support/releases/tag/software-v2.0.6.4)）`,
   },
   // 插件目录 → 微软官方源
   {

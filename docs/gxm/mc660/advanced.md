@@ -45,6 +45,8 @@ supersedes: null
 
 **记下打印机屏幕显示的ip，后面添加打印机需要用到**
 
+<!-- 飞书内嵌视频 token: QGaobTbI5o5DjhxZxOlc5Rj8ns7（已收录至 tutorials-v1.0 Release）-->
+
 ### 添加网络打印机
 
 **在菜单栏，找到Matica/Device Configurator打开（打印机驱动，必装）**

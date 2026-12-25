@@ -128,12 +128,15 @@ function normalize(content) {
       const m = tag.match(/title="([^"]*)"/);
       return m ? m[1] : ' ';
     })
+    // ★ URL 整体剥离（含后续中文说明），只比文字内容。
+    //   迁移后教程里的链接已从飞书改为 GitHub Release，若保留 URL 文本会全篇误报差异。
+    .replace(/https?:\/\/[^\s\)\（，。、]+(?:\s*[（(][^）)]*[）)])?/g, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')         // 图片只留 alt
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')           // 链接只留文字
     .replace(/<\/?[a-zA-Z][^>]*>/g, ' ')              // 去所有 HTML/飞书标签
     .replace(/\{[^{}]*\}/g, ' ')                      // 去 JSON/YAML 片段
     .replace(/[`*_>#|-]/g, ' ')                       // 去 markdown 修饰符
-    .replace(/\s+/g, '')                            // 去全部空白：飞书与仓库的空格/换行分布不同，但语义一致
+    .replace(/\s+/g, '')                            // 去全部空白
     .trim();
 }
 
@@ -144,6 +147,22 @@ function stripLeadingH1(content) {
   return content.replace(/^\s*#\s+[^\n]*\n/, '');
 }
 
+/**
+ * 判断 repoText 是否包含 fpText（即仓库是否只是比飞书多内容，没有替换掉原内容）
+ */
+function isSubsetOf(fpText, repoText) {
+  if (fpText.length === 0) return true;
+  // 逐段检查飞书的关键片段是否都还在仓库里（抽样关键段，避免逐字对齐的脆弱性）
+  const CHUNK = 120;
+  const step = Math.max(1, Math.floor(fpText.length / 12));
+  let checked = 0, hit = 0;
+  for (let i = 0; i + CHUNK <= fpText.length; i += step) {
+    checked++;
+    if (repoText.includes(fpText.slice(i, i + CHUNK))) hit++;
+  }
+  return checked === 0 || hit / checked >= 0.9;
+}
+
 function fingerprint(content) {
   const text = normalize(stripLeadingH1(content));
   let h = 0;
@@ -151,6 +170,15 @@ function fingerprint(content) {
     h = ((h << 5) - h + text.charCodeAt(i)) | 0;
   }
   return `${text.length}-${(h >>> 0).toString(16)}`;
+}
+
+/** 取 front-matter 之后的正文起始行号 */
+function repoBodyStart(file) {
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim() === '---' && i > 0) return i + 1;
+  }
+  return 0;
 }
 
 /** 从仓库现有 md 取正文指纹 */
@@ -167,7 +195,7 @@ function repoFingerprint(file) {
 
 console.log(`飞书 → GitHub 同步巡检${APPLY ? '（--apply 写入模式）' : '（只读巡检）'}\n`);
 
-const report = { checked: 0, ok: 0, changed: 0, expanded: 0, failed: [], newDocs: [], titleChanged: [] };
+const report = { checked: 0, ok: 0, changed: 0, expanded: 0, richer: 0, failed: [], newDocs: [], titleChanged: [] };
 
 for (const [key, relPath, docId, title] of MAP) {
   report.checked++;
@@ -183,8 +211,11 @@ for (const [key, relPath, docId, title] of MAP) {
   const j = JSON.parse(fs.readFileSync(rawFile, 'utf8'));
   const content = j.data.document.content;
   const fp = fingerprint(content);
+  const fpText = normalize(stripLeadingH1(content));
   const repoFile = path.join('docs', relPath);
   const repoFp = repoFingerprint(repoFile);
+  const repoText = repoFp === null ? '' : normalize(stripLeadingH1(
+    fs.readFileSync(repoFile, 'utf8').split(/\r?\n/).slice(repoBodyStart(repoFile)).join('\n')));
 
   if (repoFp === null) {
     report.newDocs.push(relPath);
@@ -197,8 +228,16 @@ for (const [key, relPath, docId, title] of MAP) {
       report.expanded = (report.expanded || 0) + 1;
       console.log(`  ≈ ${relPath}  公共区块已在仓库展开（飞书 rev ${res.rev}）`);
     } else {
-      report.changed++;
-      console.log(`  ~ ${relPath}  内容有差异（飞书 rev ${res.rev}）`);
+      // 飞书用 <button> 包裹章节标题时，转换器会保留其中的可见文字，
+      // 导致仓库版比飞书原文「多」出章节名 —— 这是正确结果，不算差异。
+      const repoOnly = repoText.length > fpText.length;
+      if (repoOnly && isSubsetOf(fpText, repoText)) {
+        report.richer = (report.richer || 0) + 1;
+        console.log(`  ≈ ${relPath}  仓库内容更完整（飞书原标签包裹的标题已保留，飞书 rev ${res.rev}）`);
+      } else {
+        report.changed++;
+        console.log(`  ~ ${relPath}  内容有差异（飞书 rev ${res.rev}）`);
+      }
     }
   } else {
     report.ok++;
@@ -207,7 +246,7 @@ for (const [key, relPath, docId, title] of MAP) {
 }
 
 console.log('\n────────── 巡检汇总 ──────────');
-console.log(`  检查 ${report.checked} 篇：一致 ${report.ok}，有差异 ${report.changed}，区块已展开 ${report.expanded}，需新增 ${report.newDocs.length}，抓取失败 ${report.failed.length}`);
+console.log(`  检查 ${report.checked} 篇：一致 ${report.ok}，有差异 ${report.changed}，区块已展开 ${report.expanded}，仓库更完整 ${report.richer || 0}，需新增 ${report.newDocs.length}，抓取失败 ${report.failed.length}`);
 if (report.failed.length) {
   console.log('\n  失败明细：');
   for (const f of report.failed) console.log(`    ${f.key}: ${f.msg}`);

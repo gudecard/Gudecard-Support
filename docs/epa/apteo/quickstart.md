@@ -19,6 +19,8 @@ supersedes: null
 
 > 安装视频链接：[Apteo开箱安装.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/APTEO-Unboxing.mp4)
 
+<!-- 飞书内嵌视频 token: UwwkbiFSuo4w56xefgvc6FB7nxW（已收录至 tutorials-v1.0 Release）-->
+
 ## 安装驱动
 
 **驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.EPA.Printer.Win_driver_v1.0.1.exe**
@@ -69,6 +71,8 @@ supersedes: null
 > 清洁教程链接：[Apteo完整清洁教程.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/APTEO-Cleaning.mp4)
 
 > 清洁打印机注意事项：1、每打印完一卷色带必须清洁打印机（黑色带打印1000张清洁一次），按照要求清洁可有效延长打印机使用寿命和解决诸多因未清洁导致的问题，清洁打印机为必须的保养步骤，如未按时清洁打印机固得卡有权拒绝保修；2、清洁卡拆开后若清洁液太多须等待清洁液挥发5-10秒在插入机器清洁，但不能使清洁液完全挥发（注意清洁液或其他液体都不能滴入机器，否则会造成打印机核心件主板/打印头损坏）；3、执行整机自动清洁建议每次正反面清洁4-6次；执行深度手动清洁建议对中部传动轮和进卡轮进行4-6次深度清洁；清洁完成后必须等待5分钟后机器内清洁液完全挥发后再打印；4、新的清洁卡运输过程中可能会弯曲，可用书本或其他物品压直后使用；新的清洁轮若很粘时可以用酒精湿润降低粘性后使用。
+
+<!-- 飞书内嵌视频 token: ERt2b5LXboS3B3xQeh9cClA7nxd（已收录至 tutorials-v1.0 Release）-->
 
 ![这张图片是Apteo打印机的操作指引图，展示了该打印机的6项操作步骤与1项指示灯提示内容，均配有对应图示及说明文字。图中红框标注并提示上方的指示灯闪烁表示耗材缺失；步骤1为取出机器中的卡片，步骤2是取出色带并关闭上盖，步骤3需连续按两次打印机开关键，步骤4是取出T型清洁卡插入进卡槽，机器会自动开始清洁，步骤5是完成清洁后取出带污渍的清洁卡，步骤6是切断电源后用蘸酒精的棉棒轻擦打印头，完成这些操作后将色带和卡片放回机器即可继续打印任务。](assets/WoiPb5Yr6oERpixqbrpckxJznDh.png)
 

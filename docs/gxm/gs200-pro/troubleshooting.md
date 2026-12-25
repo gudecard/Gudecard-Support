@@ -78,6 +78,8 @@ supersedes: null
 
 ## 色带断裂&机器报错色带错误
 
+<!-- 飞书内嵌视频 token: DbQpbze19ox8kux4sQCcxpZxnfv（已收录至 tutorials-v1.0 Release）-->
+
 色带断裂修复方法
 
 ### 重复二次打印卡片导致断色带

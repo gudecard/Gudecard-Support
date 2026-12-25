@@ -83,10 +83,14 @@ supersedes: null
 
 > 解决方法：按照视频方法，把前置进卡模式关闭
 
+<!-- 飞书内嵌视频 token: PnPGbxlJroO2inxudllcrOdWn8Y（已收录至 tutorials-v1.0 Release）-->
+
 ### 进卡轮脏了/进卡轮磨损
 
 > 解决方法：根据视频方法清洁进卡轮后再试试；
 > 若依旧不进卡，查看进卡轮表面是否有磨损掉皮，如果进卡轮磨损则需要返修机器更换进卡轮
+
+<!-- 飞书内嵌视频 token: Eto3bVdPno8xqfxIedzcs57ynPe（已收录至 tutorials-v1.0 Release）-->
 
 清洁进卡轮
 进卡轮磨损
@@ -96,6 +100,8 @@ supersedes: null
 > 解决方法：卡片厚度不要超过1.2mm
 
 ## 色带断裂&机器报错Out of film 05:xx
+
+<!-- 飞书内嵌视频 token: EDPTbfrbUo07KaxdQbsc3hhTnDc（已收录至 tutorials-v1.0 Release）-->
 
 色带断裂修复方法
 
@@ -156,7 +162,12 @@ supersedes: null
 > 在打印中途断色带，打印出来的颜色不对
 > 解决方法：根据视频方法做一下Soak test和色带校正Calibrate
 
+<!-- 飞书内嵌视频 token: CDkib7qBnopYWXxfR6vcUNfQnJb（已收录至 tutorials-v1.0 Release）-->
+
 Soak test
+
+<!-- 飞书内嵌视频 token: Bym3bSZJ3o14dxxjLC5chaBbngg（已收录至 tutorials-v1.0 Release）-->
+
 Calibrate
 
 ### 白色轮子底下缠绕色带

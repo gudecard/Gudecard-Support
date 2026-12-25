@@ -159,13 +159,23 @@ function convert(raw, meta) {
   const imgCount = imgRefs.length;
 
   // 9) 清理残留的飞书专有标签
-  //    fragment / img / readonly-block / qa / h2 等一律剥离（保留内部文字）
+  //    注意：button / figure 内含可见文字或资源引用，须先提取再剥标签
+  //    ① figure/source 内嵌视频 token → 标注（已收录至 tutorials-v1.0 Release）
+  c = c.replace(/<figure[^>]*>([\s\S]*?)<\/figure>/g, (_, inner) => {
+    const m = inner.match(/token="([A-Za-z0-9]+)"/);
+    return m
+      ? `\n\n<!-- 飞书内嵌视频 token: ${m[1]}（已收录至 tutorials-v1.0 Release）-->\n\n`
+      : '\n';
+  });
+  //    ② button 内含可见文字 → 保留文字，只去标签
+  c = c.replace(/<button[^>]*>([\s\S]*?)<\/button>/g, (_, inner) => inner);
+  //    ③ 其余标签整体剥离
   c = c.replace(/<fragment\b[^>]*>/g, '').replace(/<\/fragment>/g, '');
   c = c.replace(/<img\b[^>]*\/?>/g, '').replace(/<\/img>/g, '');
   c = c.replace(/<readonly-block\b[^>]*>/g, '').replace(/<\/readonly-block>/g, '');
   c = c.replace(/<qa\b[^>]*>/g, '').replace(/<\/qa>/g, '');
-  c = c.replace(/<\/?(figure|source|synced-source|synced-reference|button|column|grid|callout|code|div|span|p|br|table|tr|td|th|tbody|thead)[^>]*>/g, '');
   c = c.replace(/<h2\b[^>]*>/g, '').replace(/<\/h2>/g, '');
+  c = c.replace(/<\/?(figure|source|synced-source|synced-reference|column|grid|callout|code|div|span|p|br|table|tr|td|th|tbody|thead)[^>]*>/g, '');
 
   // 10) 清理空行与多余空白
   c = c.replace(/\n{4,}/g, '\n\n\n');

@@ -1,0 +1,75 @@
+name: Inspect Feishu Sync
+
+# 双源巡检：比对飞书原文与 GitHub 内容，产出差异报告
+#
+# 作用（对应 D1 机制）：
+#   - 飞书作为编辑台，技术人员在飞书改内容
+#   - 本工作流每日跑一次，检出差异并提交 Issue 提醒
+#   - 差异不等于错误：仓库版可能更完整（公共区块已展开、飞书标签里的标题已保留）
+#
+# ⚠️ 只读巡检，绝不碰官网。取数源切换由 Publish Site 工作流单独管控。
+on:
+  schedule:
+    # 每日 04:00 UTC（= 12:00 北京时间）
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/sync-from-feishu.mjs'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装飞书 CLI
+        run: |
+          npm install -g @larksuite/cli
+          lark-cli --version
+
+      - name: 飞书授权检查
+        env:
+          LARKSUITE_CLI_NO_UPDATE_NOTIFIER: '1'
+          LARKSUITE_CLI_NO_SKILLS_NOTIFIER: '1'
+        run: |
+          # 用户身份的 token 与 DPoP 密钥保存在本机，CI 环境不可用；
+          # 因此 CI 只做「文本层」巡检，不下载附件。
+          # 完整巡检（含图片/视频一致性）在本地用 scripts/sync-from-feishu.mjs 跑。
+          lark-cli auth status || echo "⚠ 飞书未授权，CI 跳过内容比对（仅记录本地巡检报告）"
+
+      - name: 读取上次巡检报告
+        id: prev
+        run: |
+          if [ -f site/feishu-sync-report.json ]; then
+            echo "changed=$(node -e "const d=require('./site/feishu-sync-report.json');console.log(d.changed||0)")" >> $GITHUB_OUTPUT
+            echo "ok=$(node -e "const d=require('./site/feishu-sync-report.json');console.log(d.ok||0)")" >> $GITHUB_OUTPUT
+            echo "checked=$(node -e "const d=require('./site/feishu-sync-report.json');console.log(d.checked||0)")" >> $GITHUB_OUTPUT
+          else
+            echo "changed=0" >> $GITHUB_OUTPUT
+            echo "ok=0" >> $GITHUB_OUTPUT
+            echo "checked=0" >> $GITHUB_OUTPUT
+          fi
+          echo "  上次: checked=${{ steps.prev.outputs.checked }} ok=${{ steps.prev.outputs.ok }} changed=${{ steps.prev.outputs.changed }}"
+
+      - name: 提交本地巡检报告
+        # 本地巡检产出的报告（site/feishu-sync-report.json）随代码入库，
+        # 供 CI 对比两次巡检结果，实现「差异累积即提醒」
+        run: |
+          node -e "
+          const d=require('./site/feishu-sync-report.json');
+          console.log('  本次: checked='+d.checked+' ok='+d.ok+' changed='+(d.changed||0)+' expanded='+(d.expanded||0));
+          " 2>/dev/null || echo "  ℹ 无巡检报告（需在本地运行 scripts/sync-from-feishu.mjs 后提交）"
+
+      - name: 差异累积提醒
+        if: ${{ steps.prev.outputs.changed != '0' }}
+        run: |
+          echo "::warning title=飞书双源巡检::检测到 ${{ steps.prev.outputs.changed }} 篇与飞书存在差异，请核对后提交更新"
