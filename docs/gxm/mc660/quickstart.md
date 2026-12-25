@@ -28,17 +28,17 @@ supersedes: null
 
 ①点击下载驱动的链接下载**MC660驱动**
 
-![图片展示了云盘中“2.MC660驱动”文件夹下的内容。左侧有“新建”和“上传”选项，右侧显示“MC660-v303.11.zip”文件，该文件被红色框突出显示。上下文提到安装驱动时，需点击下载驱动链接下载“MC660驱动”，此图直观呈现了下载后的文件状态，与上下文的驱动下载步骤紧密相关，帮助用户确认下载成功的文件。](assets/VkGDbQ8a5oSMipxc7wucXsHxnHf)
+![图片展示了云盘中“2.MC660驱动”文件夹下的内容。左侧有“新建”和“上传”选项，右侧显示“MC660-v303.11.zip”文件，该文件被红色框突出显示。上下文提到安装驱动时，需点击下载驱动链接下载“MC660驱动”，此图直观呈现了下载后的文件状态，与上下文的驱动下载步骤紧密相关，帮助用户确认下载成功的文件。](assets/VkGDbQ8a5oSMipxc7wucXsHxnHf.png)
 
 ②打开压缩包或者解压后双击EDIsecure Setup.exe安装
 
-![这张图片展示的是一个电脑压缩包文件的打开界面，该压缩包名为v303.11.zip，包含Files、Runtimes文件夹以及红框标注的核心文件EDIsecure Setup.exe。这张图片对应文档中MC660快速使用教程的“安装驱动”环节，该环节的第②步要求在打开压缩包或解压后双击EDIsecure Setup.exe完成驱动安装，图片直观呈现了待打开的目标安装程序文件。](assets/EWHYbFpI3o7EoAxkZfHcotIqnhd)
+![这张图片展示的是一个电脑压缩包文件的打开界面，该压缩包名为v303.11.zip，包含Files、Runtimes文件夹以及红框标注的核心文件EDIsecure Setup.exe。这张图片对应文档中MC660快速使用教程的“安装驱动”环节，该环节的第②步要求在打开压缩包或解压后双击EDIsecure Setup.exe完成驱动安装，图片直观呈现了待打开的目标安装程序文件。](assets/EWHYbFpI3o7EoAxkZfHcotIqnhd.png)
 1
 
-![图片展示的是EDIsecure 1.0.303.11 Setup安装向导界面。界面上方显示“EDIsecure 1.0.303.11 Setup”，中间有EDIsecure图标，下方文字说明该向导将引导安装EDIsecure 1.0.303.11，建议在开始安装前关闭所有应用程序。右下角有“Next >”和“Cancel”按钮，其中“Next >”按钮被红色框突出显示。该图片与文档中“安装驱动”部分相关，对应步骤②，即打开压缩包或解压后双击EDIsecure Setup.exe安装。](assets/VNinb8sBIo7lpsxgpAhcHu3ZnDd)
+![图片展示的是EDIsecure 1.0.303.11 Setup安装向导界面。界面上方显示“EDIsecure 1.0.303.11 Setup”，中间有EDIsecure图标，下方文字说明该向导将引导安装EDIsecure 1.0.303.11，建议在开始安装前关闭所有应用程序。右下角有“Next >”和“Cancel”按钮，其中“Next >”按钮被红色框突出显示。该图片与文档中“安装驱动”部分相关，对应步骤②，即打开压缩包或解压后双击EDIsecure Setup.exe安装。](assets/VNinb8sBIo7lpsxgpAhcHu3ZnDd.png)
 2
 
-![图片展示的是EDIsurec 1.0.303.11驱动安装界面。界面上方显示软件名称及版本号。中间部分为“Choose Components”选择组件界面，提示选择要安装的组件，可勾选“Runtimes”和“EDIsurec”，并有“Description”描述区域。下方显示所需空间为0.0KB。底部有“Back”返回、“Install”安装和“Cancel”取消按钮。该图片与文档中“安装驱动”步骤相关，是安装驱动时选择安装组件的界面示例。](assets/DjZybF4GJoU0SexMUekcGOM7npb)
+![图片展示的是EDIsurec 1.0.303.11驱动安装界面。界面上方显示软件名称及版本号。中间部分为“Choose Components”选择组件界面，提示选择要安装的组件，可勾选“Runtimes”和“EDIsurec”，并有“Description”描述区域。下方显示所需空间为0.0KB。底部有“Back”返回、“Install”安装和“Cancel”取消按钮。该图片与文档中“安装驱动”步骤相关，是安装驱动时选择安装组件的界面示例。](assets/DjZybF4GJoU0SexMUekcGOM7npb.png)
 3
 
 ## 安装软件
@@ -49,21 +49,21 @@ supersedes: null
 ## 驱动设置
 
 ①在菜单栏，找到Matica/Device Configurator打开
-![图片展示了Windows系统下设备管理器的界面。画面中，左侧菜单栏中“Matica”文件夹被红色框线突出显示，其下有多个设备选项，其中“Device Configurator”被红色箭头指向并突出显示。该图片与文档中“驱动设置”部分内容相关，对应步骤①，即在菜单栏找到Matica/Device Configurator打开，此图直观呈现了操作位置，帮助用户快速找到并打开该配置工具。](assets/UBJjbrn5aoao37x51LwckqwInja)
+![图片展示了Windows系统下设备管理器的界面。画面中，左侧菜单栏中“Matica”文件夹被红色框线突出显示，其下有多个设备选项，其中“Device Configurator”被红色箭头指向并突出显示。该图片与文档中“驱动设置”部分内容相关，对应步骤①，即在菜单栏找到Matica/Device Configurator打开，此图直观呈现了操作位置，帮助用户快速找到并打开该配置工具。](assets/UBJjbrn5aoao37x51LwckqwInja.png)
 
 ②修改中文页面
-![图片展示了EDIsure Device Configurator v1.0.303.11软件界面，用于修改中文页面。界面左侧有“Options”选项卡，点击后弹出下拉菜单，选择“Chinese (Simplified)”。右侧“Select Language”区域有“Apply”按钮，箭头指向该按钮。该图片与文档中“驱动设置”部分的“修改中文页面”步骤对应，操作完成后需点击“Apply”按钮并重启程序，以实现中文页面显示。](assets/VxfmbSzEfotw17xpCXRcTo2vnYf)
+![图片展示了EDIsure Device Configurator v1.0.303.11软件界面，用于修改中文页面。界面左侧有“Options”选项卡，点击后弹出下拉菜单，选择“Chinese (Simplified)”。右侧“Select Language”区域有“Apply”按钮，箭头指向该按钮。该图片与文档中“驱动设置”部分的“修改中文页面”步骤对应，操作完成后需点击“Apply”按钮并重启程序，以实现中文页面显示。](assets/VxfmbSzEfotw17xpCXRcTo2vnYf.png)
 
 ③添加打印机
 
-![图片展示的是EDIsurec Device Configurator v1.0.303.11软件界面，左侧有“分组”“配置文件”“Encoding Setup”“选项”“关于...”等选项卡，其中“分组”选项卡被选中。在左侧列表中，“Printer Wizard”和“New addCriterionNew Printer”被红色箭头指向，右侧显示“MC 6 series Gudecard MC660”打印机信息。该图片与文档中“安装软件 - 驱动设置 - 添加打印机”步骤相关，用于指导用户在该软件中点击“New Printer”以添加打印机。](assets/J4dBbkGf1okUIex8qT3cjSFVn1b)
+![图片展示的是EDIsurec Device Configurator v1.0.303.11软件界面，左侧有“分组”“配置文件”“Encoding Setup”“选项”“关于...”等选项卡，其中“分组”选项卡被选中。在左侧列表中，“Printer Wizard”和“New addCriterionNew Printer”被红色箭头指向，右侧显示“MC 6 series Gudecard MC660”打印机信息。该图片与文档中“安装软件 - 驱动设置 - 添加打印机”步骤相关，用于指导用户在该软件中点击“New Printer”以添加打印机。](assets/J4dBbkGf1okUIex8qT3cjSFVn1b.png)
 1
-![这张图片是MC660快速使用教程里驱动设置环节的操作界面，展示的是“Configure device 1”的设置窗口。界面中Model栏已显示型号为MC660，端口选项处有红色箭头指引选择USB，端口栏被红框标注，需设置为“8”；窗口底部的“Next”按钮也被红框标注，对应设置完成后点击下一步的操作指引，帮助完成该设备的配置步骤。](assets/XjLgbYZ7oo4ZHKxPQDdcF4r6nmb)
+![这张图片是MC660快速使用教程里驱动设置环节的操作界面，展示的是“Configure device 1”的设置窗口。界面中Model栏已显示型号为MC660，端口选项处有红色箭头指引选择USB，端口栏被红框标注，需设置为“8”；窗口底部的“Next”按钮也被红框标注，对应设置完成后点击下一步的操作指引，帮助完成该设备的配置步骤。](assets/XjLgbYZ7oo4ZHKxPQDdcF4r6nmb.png)
 3
 
-![图片展示的是打印机安装向导中“Choose devices”界面。界面显示“Device Group to be configured on my PC”选项已勾选，下方有“Printer”等设备选项，其中“Printer”已勾选。界面底部有“Back”“Next”“Cancel”三个按钮，其中“Next”按钮被红色框突出显示。该图片对应文档中“安装驱动”步骤里打开压缩包或解压后双击“EDIsecure Setup.exe”安装的后续操作，指引用户点击“Next”按钮进行下一步安装。](assets/Q7I1blhkioKXcZxChkwcftzjnlh)
+![图片展示的是打印机安装向导中“Choose devices”界面。界面显示“Device Group to be configured on my PC”选项已勾选，下方有“Printer”等设备选项，其中“Printer”已勾选。界面底部有“Back”“Next”“Cancel”三个按钮，其中“Next”按钮被红色框突出显示。该图片对应文档中“安装驱动”步骤里打开压缩包或解压后双击“EDIsecure Setup.exe”安装的后续操作，指引用户点击“Next”按钮进行下一步安装。](assets/Q7I1blhkioKXcZxChkwcftzjnlh.png)
 2
-![图片展示的是打印机安装向导中“Device Line and printer name”界面。界面上方显示“Printer Wizard”和“Device Line and printer name”。下方有“Device Line name (optional)”输入框，以及“Windows printer name”下拉框，其中显示“Gudecard MC660”。界面底部有“Back”“Next”“Cancel”按钮。图片中用红框突出显示了“Windows printer name”下拉框及“Next”按钮，并标注“修改打印机名称“Gudecard MC660””“下一步”，与上下文介绍的打印机安装步骤相关。](assets/PVIBbMkkuozI9PxS2cpcI8AtnXj)
+![图片展示的是打印机安装向导中“Device Line and printer name”界面。界面上方显示“Printer Wizard”和“Device Line and printer name”。下方有“Device Line name (optional)”输入框，以及“Windows printer name”下拉框，其中显示“Gudecard MC660”。界面底部有“Back”“Next”“Cancel”按钮。图片中用红框突出显示了“Windows printer name”下拉框及“Next”按钮，并标注“修改打印机名称“Gudecard MC660””“下一步”，与上下文介绍的打印机安装步骤相关。](assets/PVIBbMkkuozI9PxS2cpcI8AtnXj.png)
 4
 
 ## 制作模板
@@ -76,9 +76,9 @@ supersedes: null
 
 **反之竖版的则设置宽度为55.2mm**
 
-![图片展示了在制作模板时，空白处点击右键弹出的菜单。菜单中“属性”选项被红色箭头指向突出显示。该图片与文档中“制作模板”部分内容相关，用于指导用户在模板编辑过程中，如何通过空白处右键选择“属性”来设置模板属性，以实现打印无白边效果，需根据模板横竖版分别设置高度或宽度为55.2mm。](assets/RLoLbzQCIopbEWxwqOgcpJGIn7b)
+![图片展示了在制作模板时，空白处点击右键弹出的菜单。菜单中“属性”选项被红色箭头指向突出显示。该图片与文档中“制作模板”部分内容相关，用于指导用户在模板编辑过程中，如何通过空白处右键选择“属性”来设置模板属性，以实现打印无白边效果，需根据模板横竖版分别设置高度或宽度为55.2mm。](assets/RLoLbzQCIopbEWxwqOgcpJGIn7b.png)
 
-![图片展示的是打印机驱动设置中“卡片尺寸设置”界面。界面上方显示“卡片尺寸设置”标题，下方有“卡片”区域，其中宽度（mm）为86.78，高度（mm）为55.21，均有红色框突出显示。右侧有打印背景、打印页面等选项，当前打印页面选项下“背面”前的勾选框被红色框突出显示。该图片与文档中“制作模板”部分内容相关，用于说明在制作模板时，需将横版模板尺寸设置高度为55.2mm，反之竖版设置宽度为55.2mm。](assets/I6ASbIdSsocNLPxNOAzc2mV7nVd)
+![图片展示的是打印机驱动设置中“卡片尺寸设置”界面。界面上方显示“卡片尺寸设置”标题，下方有“卡片”区域，其中宽度（mm）为86.78，高度（mm）为55.21，均有红色框突出显示。右侧有打印背景、打印页面等选项，当前打印页面选项下“背面”前的勾选框被红色框突出显示。该图片与文档中“制作模板”部分内容相关，用于说明在制作模板时，需将横版模板尺寸设置高度为55.2mm，反之竖版设置宽度为55.2mm。](assets/I6ASbIdSsocNLPxNOAzc2mV7nVd.png)
 
 ## 注意事项
 
@@ -98,12 +98,12 @@ supersedes: null
 色带/转印膜型号确认方法：
 
 拍照机器背面标签发给技术人员查询色带码
-![图片展示的是Matica MC660打印机背面的标签。左侧标签上标注了打印机型号为MC660，电源电压为100 - 240V A.C.，频率为50/60Hz，功率为3A，还有制造商信息等。右侧标签上显示了打印机的全球色带编号、全球色带型号、全球转印膜型号等信息，如全球色带编号为PR000619，全球色带型号为YMCKO等。该图片与文档中“版本确认”部分相关，用于说明色带/转印膜型号确认方法，拍照机器背面标签发给技术人员查询色带码。](assets/SfhvbXkOjopw1px9tmnc1vXenJh)
+![图片展示的是Matica MC660打印机背面的标签。左侧标签上标注了打印机型号为MC660，电源电压为100 - 240V A.C.，频率为50/60Hz，功率为3A，还有制造商信息等。右侧标签上显示了打印机的全球色带编号、全球色带型号、全球转印膜型号等信息，如全球色带编号为PR000619，全球色带型号为YMCKO等。该图片与文档中“版本确认”部分相关，用于说明色带/转印膜型号确认方法，拍照机器背面标签发给技术人员查询色带码。](assets/SfhvbXkOjopw1px9tmnc1vXenJh.jpg)
 
 若色带/转印膜型号错误，打印机屏幕将会报错显示
 **Ribbon Type 14-XX/Film Type 1D-XX**
 无法使用
-![这张图片展示了MC660打印机的设备操作界面，屏幕中显示“Film Type”字样，后方标注了“1D-”开头的内容，对应文档中提到的色带/转印膜型号相关内容，当色带/转印膜型号错误时，打印机屏幕会报错显示“Ribbon Type 14-XX/Film Type 1D-XX”，该界面正是与该报错内容相关的设备显示部分。](assets/OxBabCspbovFz0xsogDcINMpn3e)
+![这张图片展示了MC660打印机的设备操作界面，屏幕中显示“Film Type”字样，后方标注了“1D-”开头的内容，对应文档中提到的色带/转印膜型号相关内容，当色带/转印膜型号错误时，打印机屏幕会报错显示“Ribbon Type 14-XX/Film Type 1D-XX”，该界面正是与该报错内容相关的设备显示部分。](assets/OxBabCspbovFz0xsogDcINMpn3e.png)
 
 ## 附件资料
 

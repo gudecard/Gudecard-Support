@@ -9,28 +9,19 @@
 ## [Unreleased]
 
 ### Added
-- **教程正文全量迁入**：GXM（XR260D_K / GS200_PRO / MC660）、EPA（APTEO / EPX200 / EPX300 / AGILIA）、通用支持共 20 篇教程正文迁入本仓库，正文 946 行 / 121,885 字符
-- **公共区块内容内联**：32 处跨机型复用的公共区块（安装软件 / 制作模板 / 注意事项 / 维护清洁 / 版本确认）已全部展开，零占位残留
-- **使用规范正文迁入**：卡片质量与打印规范（官网第 04 分区同源），5 条规范完整保留
-- **CI 六道闸全部落地**：`scripts/` 下 11 个脚本（结构 / 口径 / 敏感信息 / 链接 / 变更留痕 / 生成 / 渲染 / 差异检测 / 发布 / 上线抽查 / 飞书转换），已通过注入测试验证拦截能力
-- **官网生成层**：由 `docs/` 确定性生成 `site/support-page.html`，零飞书外链、24 条 GitHub 链接、四个分区锚点齐全
-
-### Changed
-- **链接目标**：全部教程链接由飞书 wiki 改为 GitHub 仓库路径 —— **海外客户点开教程不再撞登录墙**
-- **驱动下载**：8 处驱动下载链接由飞书云盘改为 GitHub Release（`driver-v1.0.1`）—— 驱动下载零登录可达
-- **飞书专有标签清零**：96 处 `fragment`、63 处 `img`、14 处 `readonly-block` 等残留标签已全部清理
-- 仓库归属由 `Dalaowang66` 变更为 `gudecard`，全部引用已同步更新
-
-### Added
-- **驱动 Release 已就绪**：GXM 90.2MB / EPA 214.7MB / Cleanup 348KB 三个资产已上传 GitHub Release（`driver-v1.0.1`，305.2MB），SHA256 经逐文件重算与构建期 manifest 比对**3/3 一致**；Release 为草稿态，待发布放行
-- **发布资产清单**：`release/manifest.json` 补齐真实 size / SHA256 / 下载地址，并区分「安装器外壳未签名」与「内部原厂驱动已签名」
-- **飞书双源巡检**：`scripts/sync-from-feishu.mjs` 落地 D1 机制 —— 抓取 20 篇飞书原文与仓库做归一化指纹比对，当前 **一致 12 + 区块已展开 8 = 20，零真实差异、零失败**
-- **驱动链接固化脚本**：`scripts/relink-driver-downloads.mjs`，转换后可重复执行，避免手工漏改
+- **教程图片全部落地**：255 张操作截图从飞书迁入本仓库，**255/255 成功、零失败**
+  - 格式：213 PNG + 42 JPG，总计 125.6 MB，按机型分目录存放（`docs/<机型>/assets/`）
+  - 扩展名由**文件头魔数**判定（`detect-filetype.mjs`），非按飞书原始名
+  - 教程内 255 处图片链接已补全真实扩展名，浏览器可直接渲染
+- **素材迁移工具链**（可重复执行）：
+  - `migrate-assets.mjs` —— 批量下载飞书图片（user 身份 + `drive +preview` 通道）
+  - `download-videos.mjs` —— 批量下载教学视频（含重试与 1080P 转码降级）
+  - `fix-asset-links.mjs` —— 按魔数回填链接扩展名
+  - `detect-filetype.mjs` —— 文件类型魔数识别器
 
 ### Pending
-- 255 张教程图片与 44 个教学视频待迁移（需打通飞书 `drive:file:download` 权限，详见 [MIGRATION-STATUS.md](MIGRATION-STATUS.md)）
-- 官网尚未切换取数源（须先完成单分区试点）
-- Release 草稿待放行；Actions Secrets 待配置（`HALO_MCP_URL` / `HALO_MCP_TOKEN` / `HALO_PAGE_NAME`）
+- 26 个教学视频待托管（总量约 1GB，超 GitHub 单文件 100MB 限制，须走 Release）
+- 官网仍未切换取数源（**锁止中**，须王总批准）
 
 ## [site-2026-12-25T11-20] - 2026-12-25
 

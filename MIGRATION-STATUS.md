@@ -13,8 +13,8 @@
 | 分区索引页 | 3 | ✅ 已建 |
 | 使用规范（卡片质量与打印规范） | 1 | ✅ 已迁入（正文完整） |
 | 教程正文真实文字 | 853 行 / 94,789 字符 | ✅ 已迁入 |
-| **图片资源** | **255 张** | ⛔ **待迁移**（需飞书下载权限） |
-| **视频资源** | **30 个 mp4** | ⛔ **待迁移**（需飞书下载权限） |
+| **图片资源** | **255 张** | ✅ **已迁移 255/255，零失败**（213 PNG + 42 JPG，125.6 MB，按机型分目录） |
+| **视频资源** | **26 个 mp4** | 🔄 **下载中**（总量约 1GB，超 GitHub 单文件 100MB 限制，须走 Release） |
 | **synced_reference 引用块** | **32 处** | ⛔ **待补全**（内容在飞书公共区块，需逐一抓取） |
 
 ---
@@ -32,46 +32,42 @@
 
 ---
 
-## 三、阻塞项：飞书图片与视频下载
+## 三、飞书图片与视频下载（已解决）
 
-### 现象
+### 实际根因（此前判断有误，已更正）
 
-图片与视频无法下载到本仓库，原因有两层：
+**不是**「应用缺 drive 权限」。实测 `lark-cli auth scopes` 显示 `drive:file:download` **早已开通**
+（应用共 224 项 scope，含 `drive:file:upload`、`docs:document:export`、`wiki:node:read` 等）。
 
-1. **bot 身份缺 scope**：应用 `cli_aaba788151acdcc4` 未开通
-   `drive:file:download` / `drive:download` / `drive:export:readonly` / `docs:document:export`
-   → `lark-cli drive +download` 与 `drive +export` 均报 `99991672 Access denied`
-2. **用户身份令牌已过期**：`tokenStatus: expired`（2026-11-18 过期），
-   `refreshExpiresAt` 2026-11-25 亦已失效，且 `dpopKeyStatus: missing`
-   → 无法以 user 身份执行下载
-3. **匿名下载返回登录页**：`gudecard.feishu.cn/file/<token>` 匿名访问返回
-   92,745 字节的飞书 passport 登录页 HTML，不是图片本体
+真正原因有两层：
+1. **user 身份令牌过期 + DPoP 密钥丢失**
+   （`tokenStatus: expired` 2026-11-18、`refreshExpiresAt` 2026-11-25 失效、`dpopKeyStatus: missing`）
+2. **bot 身份没有 drive 权限** —— `drive:file:download` 只对 user 身份生效
 
-### 已验证可行的替代路径
+### 已执行的修复（2026-12-25）
 
-- **bot 身份读文档正文**：`lark-cli docs +fetch --as bot` ✅ **可用**（已成功抓取全部 20 篇）
-  > 注：既有手册《support-sync-runbook.md》中"不要改用 bot 身份（bot 看不到用户文档）"的记载**已过时**，
-  > 实测 2026-12-24 bot 身份可正常读取这批 wiki 文档。建议更新该手册。
-
-### 解除阻塞的三个选项（任选其一）
-
-| 选项 | 操作 | 说明 |
-|---|---|---|
-| **A. 补 bot 权限**（推荐） | 在飞书开放平台为应用 `cli_aaba788151acdcc4` 开通 `drive:file:download` 或 `drive:export:readonly` | 一次配置，长期可用；需应用管理员在开放平台操作 |
-| **B. 重新登录用户身份** | 在可信交互会话执行 `lark-cli auth login` 完成设备码授权 | 刷新 token 与 DPoP 密钥；用户 scope 已含 `docs:document.content:read` 与 `drive:file:view_record:readonly` |
-| **C. 人工导出** | 由有权限同事从飞书批量导出图片/视频到本地后交付 | 一次性成本，255 张图 + 30 个视频量不小 |
-
-### 资产迁移方案（权限打通后执行）
-
-```
-飞书 file-token
-  → lark-cli drive +download --file-token <token> --output docs/<path>/assets/<id>.<ext>
-  → 按文档所属机型放入对应目录的 assets/ 子目录
-  → 视频体积大，不入 Git 正文，挂 GitHub Release（release/manifest.json 登记）
+```bash
+# 设备码授权，重新绑定 user 身份并重建 DPoP 密钥
+lark-cli auth login --scope "drive:file:download,drive:file:readonly,drive:drive:readonly,docs:document.content:read,wiki:node:read" --no-wait --json
+lark-cli auth login --device-code <device_code>
 ```
 
-- 图片入库后需补 `.gitattributes` 中的图片类型声明（已含 png/jpg/webp）
-- 视频不入库：`*.mp4` 需加入 `.gitignore`，正文只留 Release 下载链接
+授权结果：`Successfully authorized — drive:file:download, drive:file:readonly, drive:drive:readonly,
+docs:document.content:read, wiki:node:read`
+
+### 关键调用要点
+
+| 要点 | 说明 |
+|---|---|
+| **用 `drive +preview` 而非 `+download`** | `+download` 直连返回 HTTP 403；`+preview --type source_file` 正常 |
+| **必须 `--as user`** | bot 身份报 `99991672 Access denied`（drive scope 仅对 user 生效） |
+| **大文件需重试** | 偶发 `INTERNAL_ERROR received from peer`（HTTP/2 流中断），重试即成功 |
+| **超大文件改用转码版** | `--type mp4_1080p` / `mp4_720p`，体积远小于原文件，适合全球分发 |
+| **扩展名靠魔数判定** | 飞书原文不带文件名后缀，须用 `detect-filetype.mjs` 判真实类型 |
+
+### 遗留
+
+- 部分 MC660 / EPX300 视频在飞书报 `90003030 file no exist`（源文件已失效），须人工确认是否重制
 
 ---
 
