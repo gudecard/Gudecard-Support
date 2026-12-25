@@ -15,26 +15,12 @@ name: Publish Site
 #   ④ Actions Secrets 配置完成并验证
 #
 on:
-  # push 触发：暂时关闭
-  # push:
-  #   branches: [main]
-  #   paths:
-  #     - 'docs/**'
-  #     - 'site/**'
-  #     - 'release/**'
-  #     - '.github/workflows/publish-site.yml'
-  # schedule 定时：暂时关闭
-  # schedule:
-  #   - cron: '0 3 * * *'
-  workflow_dispatch:   # 仅手动触发
-
-# 手动触发也需二次确认：需在 Actions 页面输入确认词
-# （GitHub Actions 的 workflow_dispatch 输入框在此声明）
-inputs:
-  confirm:
-    description: '确认发布到官网请填 PUBLISH-TO-SITE（当前处于锁止状态，官网未经王总批准不得发布）'
-    required: true
-    default: ''
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: '确认发布到官网请填 PUBLISH-TO-SITE（官网未经王总批准不得发布）'
+        required: true
+        default: ''
 
 permissions:
   contents: write
@@ -75,12 +61,13 @@ jobs:
         id: diff
         run: node scripts/check-diff.mjs
 
-      - name: 发布到 Halo
+      - name: 发布到 Halo（受锁止闸 + 内容闸保护）
         if: steps.diff.outputs.changed == 'true'
         env:
           HALO_MCP_URL: ${{ secrets.HALO_MCP_URL }}
           HALO_MCP_TOKEN: ${{ secrets.HALO_MCP_TOKEN }}
           HALO_PAGE_NAME: ${{ secrets.HALO_PAGE_NAME }}
+          PUBLISH_TO_SITE: ${{ inputs.confirm }}
         run: node scripts/publish-halo.mjs
 
       - name: 上线闸 — 前台抽查

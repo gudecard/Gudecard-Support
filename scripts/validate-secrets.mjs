@@ -18,7 +18,7 @@ const RULES = [
   { re: /(password|passwd|pwd)["'\s:=]+[^\s"']{6,}/gi, msg: '疑似密码' },
   { re: /\b192\.168\.\d{1,3}\.\d{1,3}\b/g, msg: '内网地址', allowIp: true },
   { re: /\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g, msg: '内网地址', allowIp: true },
-  { re: /mcp\.json/g, msg: 'MCP 配置文件路径（可能含令牌）', skipInScripts: true },
+  { re: /mcp\.json/g, msg: 'MCP 配置文件路径（可能含令牌）', skipInScripts: true, skipInDocs: true },
   { re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, msg: '邮箱地址（对外文档用官方渠道，勿留个人邮箱）' },
   { re: /\b1[3-9]\d{9}\b/g, msg: '疑似手机号' },
 ];
@@ -69,6 +69,8 @@ for (const file of files) {
       if (!m) continue;
       // 脚本自身引用配置路径是正常实现，不算泄露
       if (r.skipInScripts && rel.startsWith('scripts/')) continue;
+      // 文档里描述该路径是正常叙述，不算泄露（真正的风险是文件里含令牌值）
+      if (r.skipInDocs && /\.(md|yml|yaml)$/.test(rel)) continue;
       // 内网 IP 在打印机网络配置语境下属于教程正常内容，降级为警告
       if (r.allowIp && isLegitIpContext(line)) {
         warnings.push(`${rel}:${i + 1}  ${r.msg}（教程中的打印机 IP 示例，已放行）`);
