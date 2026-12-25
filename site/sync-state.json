@@ -3,9 +3,11 @@
   "slug": "support",
   "lastHtmlHash": "8af4d3cc10c26bd49e8200f7f270f454852f60bc7be0c810e26628f376a88157",
   "lastSourceCommit": null,
-  "lastSyncedAt": "2026-12-25T03:17:00.219Z",
-  "lastReleaseSnapshot": "07ad3d9c-074d-4746-966b-f8f0f7d4ab17",
-  "lastHeadSnapshot": "07ad3d9c-074d-4746-966b-f8f0f7d4ab17",
+  "lastSyncedAt": "2026-12-25T03:22:57.854Z",
+  "lastReleaseSnapshot": "543afa0e-3df7-42f9-90f7-5089ea8ecc5a",
+  "lastHeadSnapshot": "543afa0e-3df7-42f9-90f7-5089ea8ecc5a",
   "baseSnapshot": "5f7039cf-f03b-4acc-bf1a-e2c2016b139b",
-  "note": "站点同步状态。hash 一致则跳过发布（沿用现有 support-sync-state.json 机制）。baseSnapshot 为现网基线回滚锚点，取自既有 support-sync-runbook.md。"
+  "note": "站点同步状态。2026-12-25 王总指示：GitHub 未彻底跑通前不动官网，已回滚至飞书版（hash e45390f0…），Publish Site 工作流已改为仅手动触发 + 确认词闸。baseSnapshot 5f7039cf… 为原飞书版基线锚点；2fb8eb5f… 为本次回滚后的快照。解除锁止条件见 .github/workflows/publish-site.yml 顶部注释。",
+  "siteSource": "feishu",
+  "siteLocked": true
 }

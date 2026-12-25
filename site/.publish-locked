@@ -1,0 +1,3 @@
+# 官网发布锁止标记
+# 2026-12-25 王总指示：GitHub 彻底跑通前不动官网。
+# 解除条件见 .github/workflows/publish-site.yml 顶部注释与 scripts/publish-halo.mjs 的 assertPublishAllowed()。

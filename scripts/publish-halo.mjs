@@ -16,11 +16,90 @@
  *    否则 CI runner 会在无声中依赖某台开发机的本地凭据 —— 不可接受的风险。
  */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 
 const PAGE = process.env.HALO_PAGE_NAME || '019fa6af-a515-76c8-ac27-a7747d8a1f18';
 const HTML_FILE = 'site/support-page.html';
+
+/**
+ * ★ 官网发布锁止闸 ★
+ *
+ * 2026-12-25 王总指示：GitHub 侧未彻底跑通前，不要动官网。
+ * 因此在锁止解除前，脚本**拒绝任何发布动作**，除非显式设置：
+ *   PUBLISH_TO_SITE=PUBLISH-TO-SITE
+ * 这道闸在 CI 与本机都生效 —— 光配置 Secrets 不足以解锁，必须有人明确表态。
+ */
+const LOCK_FILE = 'site/.publish-locked';
+const CONFIRM_ENV = 'PUBLISH_TO_SITE';
+const CONFIRM_WORD = 'PUBLISH-TO-SITE';
+
+function assertPublishAllowed() {
+  const lockedByFile = fs.existsSync(LOCK_FILE);
+  const lockedByEnv = process.env[CONFIRM_ENV] !== CONFIRM_WORD;
+  if (lockedByFile || lockedByEnv) {
+    console.error('✗ 官网发布处于锁止状态，已拒绝发布。');
+    if (lockedByFile) {
+      console.error(`  原因：存在锁止标记文件 ${LOCK_FILE}`);
+    }
+    if (lockedByEnv) {
+      console.error(`  原因：未提供发布确认词（环境变量 ${CONFIRM_ENV}=${CONFIRM_WORD}）`);
+    }
+    console.error('  当前官网取数源仍为飞书版（site/sync-state.json → siteSource=feishu）。');
+    console.error('  解除锁止需同时满足：');
+    console.error('    ① GitHub 内容完整（正文 + 图片 + 视频全部落地并校验通过）');
+    console.error('    ② 飞书权限打通，双源巡检连续 7 天零差异');
+    console.error('    ③ 王总明确同意切源（先单分区试点 → 观察 48 小时 → 再全量）');
+    console.error('    ④ Actions Secrets 配置完成并验证');
+    console.error('  解除方式：删除 site/.publish-locked 并设置确认词环境变量。');
+    process.exit(1);
+  }
+}
+
+/**
+ * 内容闸：发布前必须核对「本地待发布内容」与「官网线上实际内容」
+ *
+ * ⚠️ 关键设计：比对基准是**从 Halo 实时读回的线上内容**，不是 state 文件里的 hash。
+ *    因为 publish 脚本在发布后会回写 state，若拿 state 作基准就会形成"自我一致"，
+ *    闸门永远放行 —— 这是 2026-12-25 实际踩到的坑。
+ *
+ * 环境变量 PUBLISH_MODE：
+ *   - 缺省 / sync-only : 线上已是 GitHub 版时，允许发布 GitHub 版；
+ *                        线上仍是飞书版时，**拒绝**发布 GitHub 版（避免擅自切源）
+ *   - switch-source    : 显式声明本次是取数源切换（需另行满足锁止解除条件）
+ */
+function assertContentGate(onlineRaw) {
+  const mode = process.env.PUBLISH_MODE || 'sync-only';
+  const localRaw = fs.readFileSync(HTML_FILE, 'utf8');
+
+  const localSha = hashOf(localRaw);
+  const onlineSha = hashOf(onlineRaw);
+  const onlineIsGitHub = onlineRaw.includes('github.com/gudecard/Gudecard-Support');
+  const localIsGitHub = localRaw.includes('github.com/gudecard/Gudecard-Support');
+
+  console.log(`  · 本地: ${localSha.slice(0, 16)}…  来源=${localIsGitHub ? 'GitHub' : '飞书'}`);
+  console.log(`  · 线上: ${onlineSha.slice(0, 16)}…  来源=${onlineIsGitHub ? 'GitHub' : '飞书'}`);
+
+  if (mode === 'switch-source') {
+    console.log('  · 内容闸：switch-source 模式（声明为取数源切换）');
+    return;
+  }
+
+  if (onlineIsGitHub !== localIsGitHub) {
+    console.error('✗ 内容闸：拒绝发布 —— 取数源与官网当前状态不一致。');
+    console.error(`   线上取数源 = ${onlineIsGitHub ? 'GitHub' : '飞书'}，本地待发布 = ${localIsGitHub ? 'GitHub' : '飞书'}`);
+    console.error('   擅自切源会让官网内容与王总批准的节奏脱节。');
+    console.error('   若确为切源操作：先确认切源条件已满足，再设置 PUBLISH_MODE=switch-source 显式声明。');
+    process.exit(1);
+  }
+
+  console.log('  · 内容闸：通过（取数源与线上一致）');
+}
+
+function hashOf(text) {
+  return crypto.createHash('sha256').update(text).digest('hex');
+}
 
 function loadCreds() {
   const isCI = process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true';
@@ -89,6 +168,8 @@ function extractText(res) {
   return m ? JSON.parse(`"${m[1]}"`) : String(src);
 }
 
+assertPublishAllowed();
+
 const { url, token } = loadCreds();
 if (!fs.existsSync(HTML_FILE)) {
   console.error(`✗ 未找到 ${HTML_FILE}`);
@@ -110,6 +191,17 @@ try {
   if (sid) {
     await rpc(url, token, { jsonrpc: '2.0', method: 'notifications/initialized' }, sid);
   }
+
+  // ★ 内容闸：先读回官网线上实际内容，再决定是否允许发布
+  const onlineRes = await rpc(url, token, {
+    jsonrpc: '2.0', id: 9, method: 'tools/call',
+    params: {
+      name: 'halo_get_single_page',
+      arguments: { name: PAGE, version: 'RELEASE', format: 'RAW' },
+    },
+  }, sid);
+  const onlineRaw = extractText(onlineRes);
+  assertContentGate(onlineRaw);
 
   // 更新页面内容
   const upd = await rpc(url, token, {

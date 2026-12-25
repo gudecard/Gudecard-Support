@@ -32,24 +32,26 @@
 - 官网尚未切换取数源（须先完成单分区试点）
 - Release 草稿待放行；Actions Secrets 待配置（`HALO_MCP_URL` / `HALO_MCP_TOKEN` / `HALO_PAGE_NAME`）
 
-## [site-2026-12-25T11-11] - 2026-12-25
-
-### Changed
-- **官网 support 页取数源切换**：全部 33 条飞书外链 → **24 条 GitHub 教程链接**，**飞书登录墙彻底消除**
-  - 海外客户、经销商点开教程不再需要登录飞书
-  - 使用规范（卡片质量与打印规范）已内联官网，第 04 分区完整呈现
-  - 发布快照 `07ad3d9c-074d-4746-966b-f8f0f7d4ab17`，release == head 已核对
-  - 回滚锚点：`5f7039cf-f03b-4acc-bf1a-e2c2016b139b`（原飞书版基线，仍可回退）
+## [site-2026-12-25T11-20] - 2026-12-25
 
 ### Fixed
-- **CI 发布链路静默失效**：`check-diff.mjs` 未写入 `$GITHUB_OUTPUT`，导致 `steps.diff.outputs.changed` 恒为空，
-  发布与上线校验步骤**永远被跳过**（工作流报 success 但官网从未更新）—— 已修复并本地验证
-- **CI 凭据回退风险**：`publish-halo.mjs` 在 CI 下会静默回退读取本机 `~/.workbuddy/mcp.json`，
-  使 CI 隐式依赖某台开发机 —— 已加防护：CI 环境缺 Secrets 时直接失败并给出配置指引
-- 发布后补记 `releaseSnapshot` / `headSnapshot`，回滚锚点可追溯
+- **官网已回滚至原状**：经王总指示「GitHub 没搞好之前不要动官网」，support 页已恢复为飞书版
+  - 回滚源：`support-page-synced.html`，SHA256 `e45390f0…` 与线上旧记录**逐字节一致**
+  - 回滚后核对：设计标记 gd-cap=28 / gd-bleed=10 / gd-index=30 / gd-tips-panel=3 **与原版完全一致**
+  - 外链分布回到原状：**33 条飞书链接 / 0 条 GitHub 链接**
+  - 当前线上 hash `fe39b136…`，来源=飞书
 
 ### Added
-- 发布快照 ID 记录到 `site/sync-state.json`，支持按快照精确回滚
+- **官网发布锁止闸**（`site/.publish-locked` + `assertPublishAllowed()`）
+  - Publish Site 工作流取消 push / schedule 自动触发，改为**仅手动触发 + 确认词闸**
+  - 发布脚本在锁止状态下**直接拒绝**，并列出解除条件
+- **内容闸**（`assertContentGate()`）：发布前实时读回官网线上内容做比对，
+  取数源与线上一致才允许发布；擅自切源会被拦下
+  - ⚠️ 关键设计：比对基准是 **Halo 实时读回的线上内容**，不是 state 文件里的 hash
+    （若以 state 为基准，发布后回写 state 会形成"自我一致"，闸门永远放行 —— 此坑已实际踩过并修正）
+
+### Changed
+- `site/sync-state.json` 回写为回滚后真实值，并新增 `siteSource: feishu` / `siteLocked: true` 标记
 
 ---
 
@@ -58,7 +60,8 @@
 
 | Tag | 日期 | 内容 |
 |---|---|---|
-| `site-2026-12-25T11-11` | 2026-12-25 | **首次发布**：取数源由飞书切至 GitHub，33 条飞书外链 → 24 条 GitHub 链接，登录墙消除 |
+| `site-2026-12-25T11-20` | 2026-12-25 | **回滚**：经王总指示恢复为飞书版原状（33 飞书 / 0 GitHub），并加装发布锁止闸 + 内容闸 |
+| ~~`site-2026-12-25T11-11`~~ | 2026-12-25 | （已回滚）曾试切源至 GitHub：24 条 GitHub 链接、登录墙消除 |
 
 ---
 
