@@ -1,0 +1,33 @@
+name: Validate
+
+# 校验闸：任何 PR 必须全绿才允许合并；main 分支自动触发发布前自检
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ① 结构闸 — front-matter 完整性 / id 与路径一致性
+        run: node scripts/validate-structure.mjs
+
+      - name: ② 口径闸 — 违禁词与红线扫描
+        run: node scripts/validate-compliance.mjs
+
+      - name: ③ 敏感信息扫描 — 凭据 / 内网地址 / 密钥
+        run: node scripts/validate-secrets.mjs
+
+      - name: ④ 链接闸 — 仓库内相对链接可达
+        run: node scripts/validate-links.mjs
+
+      - name: ⑤ 变更留痕 — CHANGELOG 必须有本次变更条目
+        run: node scripts/validate-changelog.mjs

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "manifestVersion": "1.0",
+  "generatedBy": "gudecard-support-sync",
+  "description": "固得卡驱动与安装包发布资产清单。二进制本体挂 GitHub Release，本文件仅记录元数据与校验值。",
+  "assets": [
+    {
+      "name": "Gudecard GXM Printer Win_driver_v1.0.1.exe",
+      "version": "1.0.1",
+      "series": "GXM",
+      "appliesTo": ["XR260D_K", "GS200_PRO", "MC660"],
+      "size": null,
+      "sha256": null,
+      "releasedAt": null,
+      "downloadUrl": null,
+      "releaseTag": null,
+      "status": "pending-migration",
+      "note": "自 2026-12-24 起迁移至本仓库；size/sha256 需在发布时由构建流程填入"
+    },
+    {
+      "name": "Gudecard EPA Printer Win_driver_v1.0.1.exe",
+      "version": "1.0.1",
+      "series": "EPA",
+      "appliesTo": ["APTEO", "EPX200_ZN2", "EPX300_EP2", "AGILIA"],
+      "size": null,
+      "sha256": null,
+      "releasedAt": null,
+      "downloadUrl": null,
+      "releaseTag": null,
+      "status": "pending-migration",
+      "note": "自 2026-12-24 起迁移至本仓库；size/sha256 需在发布时由构建流程填入"
+    },
+    {
+      "name": "Gudecard Driver Cleanup_v1.0.1.exe",
+      "version": "1.0.1",
+      "series": "Cleanup",
+      "appliesTo": [],
+      "size": null,
+      "sha256": null,
+      "releasedAt": null,
+      "downloadUrl": null,
+      "releaseTag": null,
+      "status": "pending-migration",
+      "note": "清理工具；安装器默认不删打印机队列，仅本工具二次确认后才允许删除"
+    }
+  ],
+  "rules": [
+    "二进制本体只挂 GitHub Release，不提交进 Git 正文（仓库体积 + 已签名文件完整性）",
+    "已发布版本不可变：发现错误不改旧 Release，改发新版本并标注取代关系",
+    "每个 Release 必须附本清单与 SHA256",
+    "已签名的 INF / CAT 文件绝不入库，只随成品安装包分发"
+  ]
+}

@@ -1,0 +1,49 @@
+# .gitignore — Gudecard-Support
+
+# ===== 凭据与机密（最高危，公开仓库务必拦截）=====
+*.env
+.env
+*.key
+*.pem
+*_rsa_private*
+mcp.json
+**/mcp.json
+secrets/
+*.secret
+credentials.json
+tokens.json
+
+# ===== 二进制资产（只走 Release 附件，不入 Git 正文）=====
+# 已签名的 INF / CAT / 驱动文件绝不入库（技术红线）
+*.inf
+*.cat
+*.exe
+*.msi
+*.dll
+*.sys
+*.cab
+release/**/*.exe
+release/**/*.zip
+
+# ===== 构建与依赖 =====
+node_modules/
+dist/
+build/
+out/
+.cache/
+*.log
+
+# ===== 本地产物与工具 =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp
+*.bak
+*.swp
+node_modules/.cache/
+
+# ===== 归档（保留历史但不入主干）=====
+archive/
+_attic/
+_被打回存档/

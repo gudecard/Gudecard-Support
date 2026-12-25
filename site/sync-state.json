@@ -1,0 +1,11 @@
+{
+  "pageName": "019fa6af-a515-76c8-ac27-a7747d8a1f18",
+  "slug": "support",
+  "lastHtmlHash": null,
+  "lastSourceCommit": null,
+  "lastSyncedAt": null,
+  "lastReleaseSnapshot": null,
+  "lastHeadSnapshot": null,
+  "baseSnapshot": "5f7039cf-f03b-4acc-bf1a-e2c2016b139b",
+  "note": "站点同步状态。hash 一致则跳过发布（沿用现有 support-sync-state.json 机制）。baseSnapshot 为现网基线回滚锚点，取自既有 support-sync-runbook.md。"
+}

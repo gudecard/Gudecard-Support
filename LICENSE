@@ -1,0 +1,32 @@
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+
+Copyright (c) 广州证卡科技有限公司 (Guangzhou Zhexin Technology Co., Ltd.)
+
+本仓库中的**教程正文与文档内容**（docs/ 目录下的 Markdown 文件、README、CONTRIBUTING、
+以及 site/ 目录下由其生成的内容）采用 CC BY-NC-ND 4.0 许可协议。
+
+您可以：
+
+- **共享**（在任何媒介下复制与分发）
+- **署名**（需注明出处「Gudecard 固得卡」并提供指向本仓库的链接）
+
+但您**不可以**：
+
+- **商业性使用**（不得用于任何商业目的或转售）
+- **演绎**（不得修改、改编、翻译本内容后发布）
+
+完整许可条款见：https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+
+---
+
+**例外与附加条款**
+
+1. **驱动与安装包**（Release 附件、release/manifest.json 中登记的资产）为固得卡自有产品，
+   随产品分发，不适用上述许可条款，其使用受随包提供的许可说明约束。
+2. **商标**：本仓库及其中提及的「固得卡」「Gudecard」「GoodCard Studio」等名称、标识与图形
+   为广州证卡科技有限公司所有。CC 许可不授予任何商标使用许可。
+3. **第三方组件**：本仓库若引用第三方内容，其权利归属原权利人。
+
+---
+
+技术支持：020-38207273 ｜ https://gudecard.com

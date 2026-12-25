@@ -1,0 +1,64 @@
+name: Publish Site
+
+# 发布闸：由 main 分支内容生成官网 /support 页并发布到 Halo
+# 触发：main 分支合并后自动 / 手动 / 定时巡检
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'site/**'
+      - 'release/**'
+      - '.github/workflows/publish-site.yml'
+  workflow_dispatch:
+  schedule:
+    # 每日 03:00 巡检（UTC），补发因故错过的同步
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  # 同一时间只允许一个发布任务，防止并发覆盖官网
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: production   # 需在仓库设置中配置发布环境与审批人
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 需要 tag 用于回滚锚点
+
+      - name: 生成官网 support 页
+        run: node scripts/build-support-page.mjs
+
+      - name: 渲染闸 — 结构与设计标记校验
+        run: node scripts/validate-render.mjs
+
+      - name: 无变化则跳过发布
+        id: diff
+        run: node scripts/check-diff.mjs
+
+      - name: 发布到 Halo
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          HALO_MCP_URL: ${{ secrets.HALO_MCP_URL }}
+          HALO_MCP_TOKEN: ${{ secrets.HALO_MCP_TOKEN }}
+          HALO_PAGE_NAME: ${{ secrets.HALO_PAGE_NAME }}
+        run: node scripts/publish-halo.mjs
+
+      - name: 上线闸 — 前台抽查
+        if: steps.diff.outputs.changed == 'true'
+        run: node scripts/verify-live.mjs
+
+      - name: 打发布标签
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          TAG="site-$(date -u +%Y-%m-%dT%H-%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Site publish $TAG"
+          git push origin "$TAG"

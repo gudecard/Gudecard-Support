@@ -1,0 +1,30 @@
+---
+name: 教程勘误
+title: 教程内容勘误
+labels: ["type:docs"]
+assignees: []
+---
+
+## 涉及文档
+
+<!-- 必填。例：docs/gxm/gs200-pro/troubleshooting.md -->
+
+## 机型
+
+<!-- 例：GS200_PRO -->
+
+## 问题描述
+
+<!-- 必填。哪一句/哪一步有问题？错在哪？ -->
+
+## 正确表述
+
+<!-- 你认为应该是怎么写？ -->
+
+## 依据
+
+<!-- 来源：工单号 / 技术复核单 / 官方通知 / 实机验证 / 客户反馈截图 -->
+
+---
+
+> 勘误经技术部复核后会合并进主干，官网 [gudecard.com/support](https://gudecard.com/support) 自动更新。

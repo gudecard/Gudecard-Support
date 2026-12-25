@@ -1,0 +1,44 @@
+---
+id: epa/epx200-zn2/advanced
+title: EPX200_ZN2进阶使用教程
+series: epa
+model: EPX200_ZN2
+type: advanced
+version: v1.0
+applies_to: [EPX200_ZN2]
+last_reviewed: 2026-12-24
+review_cycle: 180
+source_of_truth: github
+supersedes: null
+---
+
+<!--
+⚠️ 本文档为迁移占位稿，正文待技术部复核后从飞书原文迁入并去除本段。
+迁移来源：飞书文档 `E4rXwLwcdilCR6kc547cOaMZnIf`（EPX200_ZN2进阶使用教程）
+源文档读取受限（需登录），迁入时须由有权限的同事导出原始内容。
+-->
+
+# EPX200_ZN2进阶使用教程
+
+> 📄 **待迁移**：本文档正文尚未从飞书迁入。原始文档见
+> [飞书原文](https://gudecard.feishu.cn/wiki/E4rXwLwcdilCR6kc547cOaMZnIf)（需登录访问）。
+
+## 适用范围
+
+- 适用机型：EPX200_ZN2
+- 适用版本：v1.x
+- **不适用**：其他机型请查阅 [GXM 系列索引](../../gxm/index.md) / [EPA 系列索引](../../epa/index.md)
+
+## 正文
+
+<!-- 待从飞书原文迁入并经技术部复核 -->
+
+## 相关文档
+
+- [快速使用教程](./quickstart.md)
+- [卡片质量与打印规范](../../standard/printing-standard.md)
+
+## 问题反馈
+
+遇到本文未覆盖的问题，请提 [Issue](https://github.com/Dalaowang66/Gudecard-Support/issues)，注明机型与现象。
+官方售后电话：**020-38207273**
