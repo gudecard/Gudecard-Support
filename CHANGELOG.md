@@ -32,15 +32,33 @@
 - 官网尚未切换取数源（须先完成单分区试点）
 - Release 草稿待放行；Actions Secrets 待配置（`HALO_MCP_URL` / `HALO_MCP_TOKEN` / `HALO_PAGE_NAME`）
 
+## [site-2026-12-25T11-11] - 2026-12-25
+
+### Changed
+- **官网 support 页取数源切换**：全部 33 条飞书外链 → **24 条 GitHub 教程链接**，**飞书登录墙彻底消除**
+  - 海外客户、经销商点开教程不再需要登录飞书
+  - 使用规范（卡片质量与打印规范）已内联官网，第 04 分区完整呈现
+  - 发布快照 `07ad3d9c-074d-4746-966b-f8f0f7d4ab17`，release == head 已核对
+  - 回滚锚点：`5f7039cf-f03b-4acc-bf1a-e2c2016b139b`（原飞书版基线，仍可回退）
+
+### Fixed
+- **CI 发布链路静默失效**：`check-diff.mjs` 未写入 `$GITHUB_OUTPUT`，导致 `steps.diff.outputs.changed` 恒为空，
+  发布与上线校验步骤**永远被跳过**（工作流报 success 但官网从未更新）—— 已修复并本地验证
+- **CI 凭据回退风险**：`publish-halo.mjs` 在 CI 下会静默回退读取本机 `~/.workbuddy/mcp.json`，
+  使 CI 隐式依赖某台开发机 —— 已加防护：CI 环境缺 Secrets 时直接失败并给出配置指引
+- 发布后补记 `releaseSnapshot` / `headSnapshot`，回滚锚点可追溯
+
+### Added
+- 发布快照 ID 记录到 `site/sync-state.json`，支持按快照精确回滚
+
 ---
 
-## 站点发布记录
 
 每次官网 `gudecard.com/support` 发布对应一个 Git tag：`site-YYYY-MM-DDTHH-mm`。
 
 | Tag | 日期 | 内容 |
 |---|---|---|
-| _待首次发布_ | — | — |
+| `site-2026-12-25T11-11` | 2026-12-25 | **首次发布**：取数源由飞书切至 GitHub，33 条飞书外链 → 24 条 GitHub 链接，登录墙消除 |
 
 ---
 

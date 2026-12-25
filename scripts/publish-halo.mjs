@@ -10,6 +10,10 @@
  * 凭据来源（优先级）：
  * 1. 环境变量 HALO_MCP_URL / HALO_MCP_TOKEN（CI Secrets）
  * 2. 本机 ~/.workbuddy/mcp.json（本地发布任务；令牌运行时读取，绝不打印）
+ *
+ * ⚠️ 安全约束：在 CI 环境（检测到 GITHUB_ACTIONS 或 CI=true）下，
+ *    若 Secrets 未配置则**直接失败**，绝不回退读取本机配置。
+ *    否则 CI runner 会在无声中依赖某台开发机的本地凭据 —— 不可接受的风险。
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,8 +23,19 @@ const PAGE = process.env.HALO_PAGE_NAME || '019fa6af-a515-76c8-ac27-a7747d8a1f18
 const HTML_FILE = 'site/support-page.html';
 
 function loadCreds() {
+  const isCI = process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true';
   let url = process.env.HALO_MCP_URL;
   let token = process.env.HALO_MCP_TOKEN;
+
+  if ((!url || !token) && isCI) {
+    console.error('✗ CI 环境缺少 Halo 凭据。');
+    console.error('  请在仓库 Settings → Secrets and variables → Actions 配置：');
+    console.error('    HALO_MCP_URL    = https://gudecard.com/mcp');
+    console.error('    HALO_MCP_TOKEN  = Bearer hmcp_xxx');
+    console.error('    HALO_PAGE_NAME = 019fa6af-a515-76c8-ac27-a7747d8a1f18');
+    console.error('  （CI 下不回退读取本机 ~/.workbuddy/mcp.json，避免依赖开发机本地凭据）');
+    process.exit(1);
+  }
 
   if (!url || !token) {
     const cfgPath = path.join(os.homedir(), '.workbuddy', 'mcp.json');
@@ -136,6 +151,16 @@ try {
   const hasMarker = verText.includes('gd-cap') && verText.includes('gd-bleed');
   console.log(`  ${hasMarker ? '✓' : '✗'} RELEASE 快照设计标记${hasMarker ? '存在' : '缺失'}`);
 
+  // 提取快照 ID（回滚锚点）
+  const snapM = verText.match(/"releaseSnapshot"\s*:\s*"([^"]+)"/);
+  const releaseSnapshot = snapM ? snapM[1] : null;
+  const headM = verText.match(/"headSnapshot"\s*:\s*"([^"]+)"/);
+  const headSnapshot = headM ? headM[1] : null;
+  if (releaseSnapshot) console.log(`  ✓ releaseSnapshot = ${releaseSnapshot}`);
+  if (releaseSnapshot && headSnapshot) {
+    console.log(`  ${releaseSnapshot === headSnapshot ? '✓' : '✗'} release == head（发布完整）`);
+  }
+
   // 更新状态
   const stateFile = 'site/sync-state.json';
   const state = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile, 'utf8')) : {};
@@ -144,7 +169,8 @@ try {
   state.lastHtmlHash = hash;
   state.lastSyncedAt = new Date().toISOString();
   state.lastSourceCommit = process.env.GITHUB_SHA || null;
-  state.lastReleaseSnapshot = state.lastReleaseSnapshot || null;
+  if (releaseSnapshot) state.lastReleaseSnapshot = releaseSnapshot;
+  if (headSnapshot) state.lastHeadSnapshot = headSnapshot;
   fs.writeFileSync(stateFile, JSON.stringify(state, null, 2), 'utf8');
   console.log('  ✓ 同步状态已更新');
 

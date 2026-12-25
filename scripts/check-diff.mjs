@@ -23,9 +23,23 @@ if (!hash) {
 }
 
 const changed = state.lastHtmlHash !== hash;
-console.log(JSON.stringify({
+const result = {
   changed: String(changed),
   previousHash: state.lastHtmlHash || null,
   currentHash: hash,
   lastSyncedAt: state.lastSyncedAt || null,
-}));
+};
+
+/**
+ * 写入 GitHub Actions step output
+ * ⚠️ 不写这一段的话，steps.diff.outputs.changed 永远为空，
+ *    下游的 `if: steps.diff.outputs.changed == 'true'` 永远为假 —— 发布会静默跳过。
+ */
+const outputPath = process.env.GITHUB_OUTPUT;
+if (outputPath) {
+  fs.appendFileSync(outputPath, `changed=${result.changed}\n`);
+  fs.appendFileSync(outputPath, `currentHash=${result.currentHash}\n`);
+  if (result.previousHash) fs.appendFileSync(outputPath, `previousHash=${result.previousHash}\n`);
+}
+
+console.log(JSON.stringify(result));
