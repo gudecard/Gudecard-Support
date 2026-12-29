@@ -29,7 +29,7 @@ if (styleIdx < 0) errors.push('缺少 <style> 块');
 else if (styleIdx < supportIdx) errors.push('<style> 位于 .gd-support 之外 —— 会被 Halo sanitizer 剥离导致前台样式全丢');
 
 // 2. 设计标记
-for (const m of ['gd-cap', 'gd-bleed', 'gd-index', 'gd-tips-panel', 'gd-hero', 'gd-sec-head']) {
+for (const m of ['gd-cap', 'gd-bleed', 'gd-index', 'gd-tips-panel', 'gd-hero', 'gd-sec-head', 'gd-lang-btn']) {
   if (!h.includes(m)) errors.push(`缺少设计标记 ${m} —— 内容或样式可能已被剥离`);
 }
 
@@ -54,15 +54,20 @@ for (const p of ['TODO', '待补充', 'PLACEHOLDER', '占位稿', '待迁移']) 
   if (h.includes(p)) errors.push(`产物含占位符 "${p}" —— 绝不能把含占位符的 HTML 推上线`);
 }
 
-// 7. 关键内容抽样
-const mustHave = ['卡片质量', '打印规范', 'GXM', 'EPA'];
+// 7. 中英文分流：中文→飞书知识库，英文→GitHub docs/en
+const zhFeishuLinks = (h.match(/https:\/\/gudecard\.feishu\.cn\/wiki\//g) || []).length;
+const enGithubLinks = (h.match(/https:\/\/github\.com\/gudecard\/Gudecard-Support\/blob\/main\/docs\/en\//g) || []).length;
+if (zhFeishuLinks < 10) errors.push(`中文分流飞书文档链接不足（仅 ${zhFeishuLinks} 条）—— 国内用户应默认走飞书知识库`);
+if (enGithubLinks < 10) errors.push(`英文分流 GitHub docs/en 链接不足（仅 ${enGithubLinks} 条）—— 国际用户应默认走 GitHub 英文文档`);
+if (!h.includes('data-gd-lang="zh"') || !h.includes('data-gd-lang="en"')) errors.push('缺少语言切换按钮（中文 / EN）');
+if (!h.includes('navigator.language') || !h.includes('localStorage')) errors.push('缺少浏览器语言自动识别或语言记忆逻辑');
+if (!h.includes('[data-lang="zh"] .gd-en') || !h.includes('[data-lang="en"] .gd-zh')) errors.push('缺少中英文面板显示/隐藏样式');
+
+// 8. 关键内容抽样
+const mustHave = ['卡片质量', '打印规范', 'GXM', 'EPA', 'Important Usage Tips', 'Card Quality'];
 for (const k of mustHave) {
   if (!h.includes(k)) errors.push(`缺少关键内容 "${k}"`);
 }
-
-// 8. 外链检查
-const feishuLinks = (h.match(/gudecard\.feishu\.cn/g) || []).length;
-if (feishuLinks > 0) warnings.push(`产物仍含 ${feishuLinks} 处飞书外链（迁移未完成）`);
 
 if (warnings.length) {
   console.log('⚠ 渲染警告：');
@@ -74,4 +79,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  ${e}`);
   process.exit(1);
 }
-console.log(`✓ 渲染校验通过（${h.length} 字节，4 个分区，设计标记齐全）`);
+console.log(`✓ 渲染校验通过（${h.length} 字节，4 个分区，中→飞书 ${zhFeishuLinks} 条 / 英→GitHub ${enGithubLinks} 条，设计标记齐全）`);

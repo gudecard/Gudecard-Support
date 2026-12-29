@@ -8,6 +8,12 @@
 
 ## [Unreleased]
 
+### Changed（2026-12-29 · 支持页中英文分流预览）
+
+- `scripts/build-support-page.mjs` 支持页升级为**双语分流**：中文用户默认看到中文界面，教程卡片指向飞书知识库（按文档注释中的飞书 token 生成 `gudecard.feishu.cn/wiki/...`）；国际用户默认英文界面，卡片指向 GitHub `docs/en`；浏览器语言自动识别，顶部提供 `中文 / EN` 手动切换并记忆选择，`?lang=zh|en` 可强制预览语言；使用规范正文与标题同步双语；新增 `--bundle` 输出供 Halo AI 页面构建器预览的 `{html,css,js}` 包
+- `scripts/validate-render.mjs` 升级渲染闸：校验双语按钮、浏览器语言识别与中文→飞书 / 英文→GitHub 链接数量，不再把飞书链接视为“迁移未完成”
+- 在 Halo 创建未发布的预览草稿页 `support-preview`（仅生成预览链接，不发布、不绑定菜单、不改动锁止的官网 `/support`）
+
 ### Changed（2026-12-29 · 首页型号整合 + 视频在线联动）
 
 - `README.md` 重写为面向客户的型号导航首页：按飞书《技术资料索引》框架组织（通用支持 → GXM：XR260D_K / GS200_PRO / MC660 → EPA：APTEO / EPX200_ZN2 / EPX300_EP2 / AGILIA → 下载 → 视频教程），移除内部双通道规则、测试版、发布锁止、逐字节镜像等运营表述与宣传口号

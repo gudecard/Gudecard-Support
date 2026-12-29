@@ -1,6 +1,6 @@
-<div class="gd-support">
+<div id="gd-support" class="gd-support" data-lang="zh" lang="zh-CN">
 <style>
-.gd-support{--gd-accent:#1e56a0;font-family:var(--font-body,inherit);color:var(--color-base-content);margin-bottom:-2.5rem;}
+.gd-support{--gd-accent:#1e56a0;--gd-deep:#102354;--gd-ink:#132244;--gd-mut:#5b6b8c;--gd-line:rgba(16,35,84,.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","Noto Sans Arial",sans-serif;color:var(--gd-ink);line-height:1.6;max-width:1180px;margin:0 auto;padding:0 1rem 2rem;box-sizing:border-box;}
 .gd-support *{box-sizing:border-box;}
 .gd-support p{margin:0;line-height:1.7;}
 .gd-support h1,.gd-support h2,.gd-support h3,.gd-support h4{margin:0;font-weight:inherit;line-height:1.25;}
@@ -9,265 +9,525 @@
 .gd-support a{color:inherit;text-decoration:none;}
 .gd-support strong{font-weight:700;}
 .gd-support img{max-width:100%;height:auto;border-radius:8px;}
-.gd-bleed{width:100vw;position:relative;left:50%;transform:translateX(-50%);}
-.gd-bleed--hero{margin-top:-2.5rem;}
-.gd-container{width:min(1200px,92vw);margin-inline:auto;}
-.gd-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1d3d,#102354 55%,#123a6b);color:#fff;padding:clamp(3rem,8vw,6rem) 0;}
+.gd-support[data-lang="zh"] .gd-en{display:none !important;}
+.gd-support[data-lang="en"] .gd-zh{display:none !important;}
+.gd-hero{position:relative;overflow:hidden;border-radius:24px;margin-top:1rem;background:linear-gradient(135deg,#0b1d3d,#102354 55%,#123a6b);color:#fff;padding:clamp(2.4rem,5vw,4.25rem) clamp(1.5rem,4vw,3.5rem);}
 .gd-hero-field{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;}
-.gd-hero-glow{position:absolute;width:min(720px,90vw);aspect-ratio:1;right:-12%;top:-42%;background:radial-gradient(circle,rgba(30,86,160,.55),transparent 62%);filter:blur(18px);}
-.gd-hero-flex{position:relative;z-index:2;}
+.gd-hero-glow{position:absolute;width:min(620px,80%);aspect-ratio:1;right:-12%;top:-42%;background:radial-gradient(circle,rgba(30,86,160,.55),transparent 62%);filter:blur(18px);}
+.gd-hero-copy{position:relative;z-index:2;}
 .gd-hero-over{font-size:.78rem;letter-spacing:.22em;color:rgba(255,255,255,.7);margin-bottom:.9rem;}
-.gd-hero-h1{font-size:clamp(2.25rem,4.6vw,3.75rem);color:#fff;font-weight:800;letter-spacing:-.02em;}
-.gd-hero-sub{margin-top:1rem;font-size:clamp(1rem,1.6vw,1.15rem);color:rgba(255,255,255,.82);max-width:46ch;}
-.gd-hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem;}
-.cta-btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;background:var(--gd-accent);color:#fff;font-weight:600;}
-.cta-btn-ghost{display:inline-flex;align-items:center;padding:.8rem 1.4rem;border-radius:999px;border:1px solid rgba(255,255,255,.34);color:#fff;}
-.gd-index{position:sticky;top:65px;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(16,35,84,.08);}
-.gd-index-in{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:.85rem 0;}
-.gd-index-brand{font-weight:700;color:#102354;}
-.gd-index-brand i{display:block;font-style:normal;font-size:.66rem;letter-spacing:.2em;color:#5a6b8c;font-weight:500;}
-.gd-index-list{display:flex;gap:1.2rem;flex-wrap:wrap;}
-.gd-index-link{position:relative;font-size:.94rem;color:#39496b;padding-bottom:.2rem;}
-.gd-index-link i{font-style:normal;color:#8b9ab5;margin-right:.35rem;font-size:.8rem;}
-.gd-index-link:hover{color:var(--gd-accent);}
-.gd-index-ink{position:absolute;bottom:0;height:2px;background:var(--gd-accent);border-radius:2px;transition:all .28s ease;}
-.gd-sec{padding:clamp(2.5rem,5vw,4rem) 0;}
-.gd-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.8rem;}
+.gd-hero-h1{font-size:clamp(2rem,4vw,3.35rem);color:#fff;font-weight:800;letter-spacing:-.02em;}
+.gd-hero-sub{margin-top:1rem;font-size:clamp(.98rem,1.4vw,1.1rem);color:rgba(255,255,255,.82);max-width:52ch;}
+.gd-hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem;}
+.gd-cta{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.35rem;border-radius:999px;font-weight:600;font-size:.92rem;}
+.gd-cta-primary{background:var(--gd-accent);color:#fff;}
+.gd-cta-ghost{border:1px solid rgba(255,255,255,.34);color:#fff;}
+.gd-index{position:sticky;top:64px;z-index:40;margin:1.15rem 0 0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid var(--gd-line);border-radius:16px;box-shadow:0 8px 24px rgba(16,35,84,.05);}
+.gd-index-in{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;padding:.8rem 1.1rem;}
+.gd-index-brand{font-weight:700;color:var(--gd-deep);font-size:.95rem;line-height:1.1;}
+.gd-index-brand i{display:block;font-style:normal;font-size:.62rem;letter-spacing:.2em;color:#5a6b8c;font-weight:500;margin-top:.16rem;}
+.gd-index-list{display:flex;gap:1.05rem;flex-wrap:wrap;}
+.gd-index-link{position:relative;font-size:.9rem;color:#39496b;padding-bottom:.2rem;}
+.gd-index-link i{font-style:normal;color:#8b9ab5;margin-right:.3rem;font-size:.76rem;}
+.gd-index-link:hover,.gd-index-link.active{color:var(--gd-accent);}
+.gd-index-link.active{font-weight:600;}
+.gd-index-side{margin-left:auto;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;}
+.gd-channel{font-size:.76rem;color:#5b6b8c;white-space:nowrap;}
+.gd-lang-switch{display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(16,35,84,.06);}
+.gd-lang-btn{appearance:none;border:0;background:transparent;color:#5b6b8c;font:inherit;font-size:.78rem;font-weight:600;padding:.3rem .68rem;border-radius:999px;cursor:pointer;line-height:1.35;}
+.gd-lang-btn.is-on{background:#fff;color:var(--gd-accent);box-shadow:0 1px 4px rgba(16,35,84,.14);}
+.gd-sec{padding:clamp(2.2rem,4.5vw,3.5rem) 0;}
+.gd-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.7rem;}
 .gd-overline{font-size:.76rem;letter-spacing:.16em;color:#7a88a6;margin-bottom:.45rem;}
 .gd-overline b{color:var(--gd-accent);margin-right:.5rem;}
-.gd-sec-title{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;color:#102354;}
-.gd-sec-sub{margin-top:.5rem;color:#5b6b8c;font-size:.97rem;}
-.gd-more{display:inline-flex;align-items:center;gap:.35rem;font-size:.9rem;color:var(--gd-accent);font-weight:600;}
-.gd-model{margin-bottom:1.6rem;}
-.gd-model-title{font-size:1.05rem;font-weight:700;color:#102354;margin-bottom:.85rem;padding-left:.7rem;border-left:3px solid var(--gd-accent);}
-.gd-grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:1rem;}
-.gd-cap{display:block;padding:1.15rem 1.25rem;border:1px solid rgba(16,35,84,.08);border-radius:14px;background:#fff;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;}
-.gd-cap:hover{transform:translateY(-6px);border-color:rgba(30,86,160,.28);box-shadow:0 14px 34px rgba(16,35,84,.12);}
-.gd-cap-ico{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:9px;background:rgba(30,86,160,.09);color:var(--gd-accent);margin-bottom:.7rem;}
-.gd-cap h3{font-size:1rem;font-weight:700;color:#132244;line-height:1.45;}
-.gd-cap p{margin-top:.4rem;font-size:.83rem;color:#6a7899;}
-.gd-tips-panel{padding:clamp(1.4rem,3vw,2.2rem);border-radius:16px;background:#fff;border:1px solid rgba(16,35,84,.09);box-shadow:0 10px 30px rgba(16,35,84,.06);}
-.gd-tips-panel h3{font-size:1.1rem;font-weight:700;color:#102354;margin-bottom:.9rem;}
-.gd-tips-panel h4{font-size:.98rem;font-weight:700;color:#102354;margin:1.1rem 0 .5rem;}
-.gd-tips-panel p{margin:.5rem 0;color:#33415f;}
+.gd-sec-title{font-size:clamp(1.45rem,2.4vw,2rem);font-weight:800;color:var(--gd-deep);}
+.gd-sec-sub{margin-top:.5rem;color:var(--gd-mut);font-size:.95rem;}
+.gd-more{display:inline-flex;align-items:center;gap:.35rem;font-size:.88rem;color:var(--gd-accent);font-weight:600;}
+.gd-model{margin-bottom:1.5rem;}
+.gd-model-title{font-size:1.02rem;font-weight:700;color:var(--gd-deep);margin-bottom:.8rem;padding-left:.68rem;border-left:3px solid var(--gd-accent);}
+.gd-grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap: .95rem;}
+.gd-cap{display:block;padding:1.05rem 1.15rem;border:1px solid var(--gd-line);border-radius:14px;background:#fff;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;}
+.gd-cap:hover{transform:translateY(-5px);border-color:rgba(30,86,160,.28);box-shadow:0 14px 34px rgba(16,35,84,.12);}
+.gd-cap-ico{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:9px;background:rgba(30,86,160,.09);color:var(--gd-accent);margin-bottom:.65rem;}
+.gd-cap h3{font-size:.96rem;font-weight:700;color:var(--gd-ink);line-height:1.45;}
+.gd-cap p{margin-top:.38rem;font-size:.8rem;color:#6a7899;}
+.gd-tips-panel{padding:clamp(1.3rem,2.8vw,2rem);border-radius:16px;background:#fff;border:1px solid rgba(16,35,84,.09);box-shadow:0 10px 30px rgba(16,35,84,.06);}
+.gd-tips-panel h3{font-size:1.06rem;font-weight:700;color:var(--gd-deep);margin-bottom:.85rem;}
+.gd-tips-panel h4{font-size:.96rem;font-weight:700;color:var(--gd-deep);margin:1.05rem 0 .45rem;}
+.gd-tips-panel p{margin:.45rem 0;color:#33415f;}
 .gd-tips-panel ol{margin:.6rem 0 0;padding-left:1.2rem;list-style:decimal;}
-.gd-tips-panel ol li{margin:.45rem 0;color:#33415f;}
-.gd-tips-panel blockquote{margin:.9rem 0;padding:.7rem 1rem;border-left:3px solid var(--gd-accent);background:rgba(30,86,160,.05);color:#41506f;font-size:.92rem;}
-.gd-tips-panel strong{color:#102354;}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
-.reveal.in{opacity:1;transform:none;}
+.gd-tips-panel ol li{margin:.42rem 0;color:#33415f;}
+.gd-tips-panel blockquote{margin:.85rem 0;padding:.68rem 1rem;border-left:3px solid var(--gd-accent);background:rgba(30,86,160,.05);color:#41506f;font-size:.9rem;}
+.gd-tips-panel strong{color:var(--gd-deep);}
 section[id]{scroll-margin-top:8.75rem;}
-@media(max-width:768px){.gd-index{top:0;}.gd-hero{padding:2.6rem 0;}.gd-sec-head{align-items:flex-start;}}
+@media(max-width:768px){.gd-index{top:0;}.gd-index-side{margin-left:0;width:100%;justify-content:space-between;}.gd-hero{border-radius:18px;}.gd-grid3{grid-template-columns:1fr;}}
 </style>
-<section class="gd-hero gd-bleed gd-bleed--hero">
+<section class="gd-hero gd-bleed">
 <div class="gd-hero-field" aria-hidden="true"></div>
 <div class="gd-hero-glow" aria-hidden="true"></div>
-<div class="gd-hero-flex">
-<div class="gd-container">
 <div class="gd-hero-copy">
 <p class="gd-hero-over">TECHNICAL SUPPORT</p>
-<h1 class="gd-hero-h1">固得卡技术支持</h1>
-<p class="gd-hero-sub">请根据您的打印机型号，查看相对应的使用教程</p>
+<h1 class="gd-hero-h1"><span class="gd-zh">固得卡技术支持</span><span class="gd-en">Gudecard Technical Support</span></h1>
+<p class="gd-hero-sub"><span class="gd-zh">请根据您的打印机型号，查看相对应的使用教程</span><span class="gd-en">Find setup guides, troubleshooting and FAQs for your printer model.</span></p>
 <div class="gd-hero-cta">
-<a href="#gxm" class="cta-btn-primary">按型号查教程 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-<a href="#tips" class="cta-btn-ghost">使用规范</a>
-</div>
-</div>
+<a href="#gxm" class="gd-cta gd-cta-primary"><span class="gd-zh">按型号查教程</span><span class="gd-en">Browse by model</span> <span aria-hidden="true">→</span></a>
+<a href="#tips" class="gd-cta gd-cta-ghost"><span class="gd-zh">使用规范</span><span class="gd-en">Printing standard</span></a>
 </div>
 </div>
 </section>
 <div class="gd-index">
-<div class="gd-container gd-index-in">
-<span class="gd-index-brand">技术支持<i>SUPPORT</i></span>
+<div class="gd-index-in">
+<span class="gd-index-brand"><span class="gd-zh">技术支持<i>SUPPORT</i></span><span class="gd-en">SUPPORT<i>GUDECARD</i></span></span>
 <nav class="gd-index-list" aria-label="页面分区导航">
-<a class="gd-index-link" href="#general"><i>01</i>通用支持</a>
-<a class="gd-index-link" href="#gxm"><i>02</i>GXM 系列</a>
-<a class="gd-index-link" href="#epa"><i>03</i>EPA 系列</a>
-<a class="gd-index-link" href="#tips"><i>04</i>使用规范</a>
-<span class="gd-index-ink" aria-hidden="true"></span>
+<a class="gd-index-link" href="#general"><i>01</i><span class="gd-zh">通用支持</span><span class="gd-en">General</span></a>
+<a class="gd-index-link" href="#gxm"><i>02</i><span class="gd-zh">GXM 系列</span><span class="gd-en">GXM Series</span></a>
+<a class="gd-index-link" href="#epa"><i>03</i><span class="gd-zh">EPA 系列</span><span class="gd-en">EPA Series</span></a>
+<a class="gd-index-link" href="#tips"><i>04</i><span class="gd-zh">使用规范</span><span class="gd-en">Standard</span></a>
 </nav>
+<div class="gd-index-side">
+<span class="gd-channel"><span class="gd-zh">国内通道 · 飞书知识库</span><span class="gd-en">International · GitHub Docs</span></span>
+<div class="gd-lang-switch" role="group" aria-label="Language">
+<button type="button" class="gd-lang-btn" data-gd-lang="zh" aria-pressed="true">中文</button>
+<button type="button" class="gd-lang-btn" data-gd-lang="en" aria-pressed="false">EN</button>
+</div>
+</div>
 </div>
 </div>
 <div class="gd-container">
 <section id="general" class="gd-sec">
-<div class="gd-sec-head reveal">
+<div class="gd-sec-head">
 <div>
 <p class="gd-overline"><b>01</b>GENERAL</p>
-<h2 class="gd-sec-title">通用技术支持</h2>
-<p class="gd-sec-sub">打印软件教程、通用故障与下载入口</p>
+<h2 class="gd-sec-title"><span class="gd-zh">通用技术支持</span><span class="gd-en">General Support</span></h2>
+<p class="gd-sec-sub"><span class="gd-zh">打印软件教程、通用故障与下载入口</span><span class="gd-en">Software guides, common troubleshooting and download entry points</span></p>
 </div>
-<a class="gd-more" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/general" target="_blank" rel="noopener">查看全部 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+<a class="gd-more gd-zh" href="https://gudecard.feishu.cn/wiki/OkujwHySWi9Oi6kwCyjcC7kfn0p" target="_blank" rel="noopener">查看全部 <span aria-hidden="true">→</span></a>
+<a class="gd-more gd-en" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/en/general" target="_blank" rel="noopener">View all <span aria-hidden="true">→</span></a>
 </div>
+<div class="gd-zh">
 <div class="gd-model">
 <h4 class="gd-model-title">GoodCard Studio</h4>
 <div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/general/goodcard-studio/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/VFxHwh5Boi9z4Gk9LOqcfFCAnnf" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>GoodCard Studio 打印软件教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/general/goodcard-studio/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/H2N0wTMlsidLmUkYEqwcGKuYnwh" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>固得卡软件及打印常见故障</h3>
-<p>故障排查 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">通用</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/ABIEwp7tgiBTT1k1oBKcHroqnic" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>进卡失败/进不了卡</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Ky3mwPRpJirGOokGB6jcgN5bn8g" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>驱动安装失败/安装不上</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/MxusdoaIUoZl1DxWg35c7UsVnNb" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>通用FAQ</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/BzlRwFq8HiX8jPkWX5kcZy8Ln4z" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>色带断裂</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+</div>
+</div>
+</div>
+<div class="gd-en">
+<div class="gd-model">
+<h4 class="gd-model-title">GoodCard Studio</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/goodcard-studio/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>GoodCard Studio Installation &amp; User Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/goodcard-studio/troubleshooting.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>GoodCard Studio &amp; Printing Common Issues</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">General</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/card-feed.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>Card Feed Failure / Card Not Feeding</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/driver-install.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>Driver Installation Failure</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/general.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>General FAQ</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/ribbon-break.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>Ribbon Break</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
 </div>
 </div>
 </section>
 <section id="gxm" class="gd-sec">
-<div class="gd-sec-head reveal">
+<div class="gd-sec-head">
 <div>
 <p class="gd-overline"><b>02</b>GXM SERIES</p>
-<h2 class="gd-sec-title">GXM 系列技术支持</h2>
-<p class="gd-sec-sub">XR260D_K 系列 · GS200_PRO 系列 · MC660 热转印系列</p>
+<h2 class="gd-sec-title"><span class="gd-zh">GXM 系列技术支持</span><span class="gd-en">GXM Series Support</span></h2>
+<p class="gd-sec-sub"><span class="gd-zh">XR260D_K 系列 · GS200_PRO 系列 · MC660 热转印系列</span><span class="gd-en">XR260D_K · GS200_PRO · MC660 thermal transfer series</span></p>
 </div>
-<a class="gd-more" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/gxm" target="_blank" rel="noopener">查看全部 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+<a class="gd-more gd-zh" href="https://gudecard.feishu.cn/wiki/OkujwHySWi9Oi6kwCyjcC7kfn0p" target="_blank" rel="noopener">查看全部 <span aria-hidden="true">→</span></a>
+<a class="gd-more gd-en" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/en/gxm" target="_blank" rel="noopener">View all <span aria-hidden="true">→</span></a>
+</div>
+<div class="gd-zh">
+<div class="gd-model">
+<h4 class="gd-model-title">XR260D_K</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/AhMOwYKYnipHifknGNZcFUd3nte" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K 系列快速使用教程</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Ii5twrMDbiztvckDP4Ncu2SBnyc" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K 系列进阶使用教程</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Yfz6wtFldiSiTIkBuJkc80aHnyg" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K 系列常见故障解决方法</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/JWm9wmiXWi4wW0kensScMmdFnjf" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>X系列FAQ</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/L6EuwtXDIi98jHka4UUc8mmenHe" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K 系列故障代码对照表</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+</div>
 </div>
 <div class="gd-model">
 <h4 class="gd-model-title">GS200_PRO</h4>
 <div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/gs200-pro/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/NpJ8wvCDQiYiaHkqWxDcJ6f9nFg" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>GS200PRO 快速使用教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/gs200-pro/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Y4VZwQxijiA9SxkUqWucg6gVnve" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>GS200PRO 进阶使用教程</h3>
-<p>进阶教程 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/gs200-pro/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/VpRjwuCSTi6grZkwXnVcRE53nab" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>GS200PRO 常见故障解决方法</h3>
-<p>故障排查 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Nc3MwQuVAiP4oXkK4qZcFOKSnVc" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>G系列FAQ</h3>
+<p>飞书文档 · 在线阅读</p>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <h4 class="gd-model-title">MC660</h4>
 <div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/mc660/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/TwiXwp8uZinVxjkiZvCcPLdXnLb" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>MC660 快速使用教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/mc660/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/MjJAwLQ0FiTmLukjBescvt73nvf" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>MC660 进阶使用教程</h3>
-<p>进阶教程 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/mc660/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/UTsKwnXMAiia23kooP7cYFnyncW" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>MC660 常见打印问题解决方法</h3>
-<p>故障排查 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
+</a>
+</div>
+</div>
+</div>
+<div class="gd-en">
+<div class="gd-model">
+<h4 class="gd-model-title">XR260D_K</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K Series Quick Start Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/advanced.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K Series Advanced Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/troubleshooting.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K Series Troubleshooting</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/faq.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>X Series FAQ</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/error-codes.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>XR260D_K Series Error Code Reference</h3>
+<p>GitHub Docs · Read online</p>
 </a>
 </div>
 </div>
 <div class="gd-model">
-<h4 class="gd-model-title">XR260D_K</h4>
+<h4 class="gd-model-title">GS200_PRO</h4>
 <div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/xr260d-k/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-<h3>XR260D_K 系列快速使用教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>GS200_PRO Series Quick Start Guide</h3>
+<p>GitHub Docs · Read online</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/xr260d-k/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-<h3>XR260D_K 系列进阶使用教程</h3>
-<p>进阶教程 · GitHub 在线阅读</p>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/advanced.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>GS200PRO Advanced Driver Guide</h3>
+<p>GitHub Docs · Read online</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/gxm/xr260d-k/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-<h3>XR260D_K 系列常见故障解决方法</h3>
-<p>故障排查 · GitHub 在线阅读</p>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/troubleshooting.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>GS200PRO Series Troubleshooting</h3>
+<p>GitHub Docs · Read online</p>
 </a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/faq.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>G Series FAQ</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">MC660</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>MC660 Series Quick Start Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/advanced.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>MC660 Advanced Driver Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/troubleshooting.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>MC660 Series Troubleshooting</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
 </div>
 </div>
 </section>
 <section id="epa" class="gd-sec">
-<div class="gd-sec-head reveal">
+<div class="gd-sec-head">
 <div>
 <p class="gd-overline"><b>03</b>EPA SERIES</p>
-<h2 class="gd-sec-title">EPA 系列技术支持</h2>
-<p class="gd-sec-sub">APTEO 经济单面 · EPX200 高速单面 · EPX300 高速双面 · AGILIA 超清热转印</p>
+<h2 class="gd-sec-title"><span class="gd-zh">EPA 系列技术支持</span><span class="gd-en">EPA Series Support</span></h2>
+<p class="gd-sec-sub"><span class="gd-zh">APTEO 经济单面 · EPX200 高速单面 · EPX300 高速双面 · AGILIA 超清热转印</span><span class="gd-en">APTEO entry-level · EPX200 high-speed single-sided · EPX300 high-speed duplex · AGILIA ultra-HD thermal transfer</span></p>
 </div>
-<a class="gd-more" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/epa" target="_blank" rel="noopener">查看全部 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+<a class="gd-more gd-zh" href="https://gudecard.feishu.cn/wiki/OkujwHySWi9Oi6kwCyjcC7kfn0p" target="_blank" rel="noopener">查看全部 <span aria-hidden="true">→</span></a>
+<a class="gd-more gd-en" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/en/epa" target="_blank" rel="noopener">View all <span aria-hidden="true">→</span></a>
 </div>
-<div class="gd-model">
-<h4 class="gd-model-title">AGILIA</h4>
-<div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/agilia/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-<h3>AGILIA 快速使用教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
-</a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/agilia/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-<h3>AGILIA 进阶使用教程</h3>
-<p>进阶教程 · GitHub 在线阅读</p>
-</a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/agilia/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-<h3>AGILIA 常见打印问题解决方法</h3>
-<p>故障排查 · GitHub 在线阅读</p>
-</a>
-</div>
-</div>
+<div class="gd-zh">
 <div class="gd-model">
 <h4 class="gd-model-title">APTEO</h4>
 <div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/apteo/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/IbEywdcViiQG1Ck1ZL3cemxCn2g" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>APTEO 快速使用教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/apteo/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/IycWwDfCgilgGWkkZZrcevoJnAd" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>APTEO 进阶使用教程</h3>
-<p>进阶教程 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <h4 class="gd-model-title">EPX200_ZN2</h4>
 <div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/epx200-zn2/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/OZKiwSK9SieHZWkg5CIcmshHnye" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>EPX200 快速使用教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/epx200-zn2/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/E4rXwLwcdilCR6kc547cOaMZnIf" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>EPX200 进阶使用教程</h3>
-<p>进阶教程 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <h4 class="gd-model-title">EPX300_EP2</h4>
 <div class="gd-grid3">
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/epx300-ep2/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/VDVGwmz2FiATTFkzPulc6Uq4nQD" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>EPX300 快速使用教程</h3>
-<p>快速上手 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
-<a class="gd-cap reveal" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/epa/epx300-ep2/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Zb3jwJeseiWt4vkLdP5c96lRnG9" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
 <h3>EPX300 进阶使用教程</h3>
-<p>进阶教程 · GitHub 在线阅读</p>
+<p>飞书文档 · 在线阅读</p>
 </a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">AGILIA</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/ViJcwN3VniSHnJkRTqKchg4wnzg" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>AGILIA 快速使用教程</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/AsmPwKfu3ibH2Skrc7RcLZZqnrc" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>AGILIA 进阶使用教程</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/M6u1wdffCiy4k7kcCWlcJMt3nr3" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>AGILIA 常见打印问题解决方法</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">EPA系列</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Dwe4wd4DPiHIkTkLqAcc4aGrnoe" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>EPA系列故障排查</h3>
+<p>飞书文档 · 在线阅读</p>
+</a>
+</div>
+</div>
+</div>
+<div class="gd-en">
+<div class="gd-model">
+<h4 class="gd-model-title">APTEO</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/apteo/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>APTEO Series Quick Start Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/apteo/advanced.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>APTEO Advanced Driver Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">EPX200_ZN2</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx200-zn2/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>EPX200 Series Quick Start Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx200-zn2/advanced.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>EPX200_ZN2 Advanced Driver Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">EPX300_EP2</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx300-ep2/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>EPX300 Series Quick Start Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx300-ep2/advanced.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>EPX300_EP2 Advanced Driver Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">AGILIA</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/quickstart.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>AGILIA Series Quick Start Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/advanced.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>AGILIA Advanced Driver Guide</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/troubleshooting.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>AGILIA Series Troubleshooting</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
+</div>
+<div class="gd-model">
+<h4 class="gd-model-title">EPA Series</h4>
+<div class="gd-grid3">
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/troubleshooting.md" target="_blank" rel="noopener">
+<span class="gd-cap-ico" aria-hidden="true">≡</span>
+<h3>EPA Series Troubleshooting</h3>
+<p>GitHub Docs · Read online</p>
+</a>
+</div>
 </div>
 </div>
 </section>
 <section id="tips" class="gd-sec">
-<div class="gd-sec-head reveal">
+<div class="gd-sec-head">
 <div>
 <p class="gd-overline"><b>04</b>STANDARD</p>
-<h2 class="gd-sec-title">重要使用提示</h2>
-<p class="gd-sec-sub">以下规范与固得卡官方技术支持资料同步</p>
+<h2 class="gd-sec-title"><span class="gd-zh">重要使用提示</span><span class="gd-en">Important Usage Tips</span></h2>
+<p class="gd-sec-sub"><span class="gd-zh">以下规范与固得卡官方技术支持资料同步</span><span class="gd-en">These guidelines match the official Gudecard technical support documentation.</span></p>
 </div>
 </div>
-<div class="gd-tips-panel reveal">
+<div class="gd-tips-panel gd-zh">
 <h3>卡片质量与打印规范</h3>
 <blockquote>以下规范与官网 <a href="https://gudecard.com/support" target="_blank" rel="noopener">gudecard.com/support</a> 第 04 分区同步。</blockquote>
 <blockquote><strong>打印前请务必阅读</strong>——多数硬件故障并非打印机本身问题，而是卡片与耗材使用不当所致。</blockquote>
@@ -293,27 +553,90 @@ section[id]{scroll-margin-top:8.75rem;}
 <h3>问题反馈</h3>
 <p>遇到与本规范相关的问题，请提 <a href="https://github.com/gudecard/Gudecard-Support/issues" target="_blank" rel="noopener">Issue</a>。<br>官方售后电话：<strong>020-38207273</strong></p>
 </div>
+<div class="gd-tips-panel gd-en">
+<h3>Card Quality &amp; Printing Standard</h3>
+<blockquote>This standard is kept in sync with section 04 of <a href="https://gudecard.com/support" target="_blank" rel="noopener">gudecard.com/support</a>.</blockquote>
+<blockquote><strong>Please read before printing</strong> — most hardware faults are not caused by the printer itself, but by improper use of cards and consumables.</blockquote>
+<p>---</p>
+<h3>1. Card Quality</h3>
+<p>The card surface must be flat, with no bumps, pits or particles; the card edges must be smooth, without burrs, deformation or warping.</p>
+<p><strong>Card quality determines the service life of the printer.</strong> Use genuine Gudecard cards whenever possible.<br>See <a href="../../general/goodcard-studio/troubleshooting.md" target="_blank" rel="noopener">Card Quality Issues Summary</a>.</p>
+<h3>2. Handling Cards</h3>
+<p><strong>Only hold a card by its two edges</strong> — never touch the card surface.<br>Fingerprints and sweat stains will <strong>seriously degrade print quality</strong>.</p>
+<h3>3. Storing Cards</h3>
+<p>Cards must be kept sealed; after taking a card out, put it into the card hopper or seal it again immediately.<br>This prevents static electricity from attracting dust.</p>
+<h3>4. Special Cases</h3>
+<p>A card contaminated by dust or scratches <strong>should be discarded</strong>. Forcing it into the printer will <strong>damage the printhead</strong>.</p>
+<p>If such a card must be used, clean it with a lint-free cloth (high-density cloth for glasses or screens) and high-purity alcohol, and <strong>wait until the alcohol has completely evaporated</strong> before printing.</p>
+<h3>5. Important Notice</h3>
+<blockquote>⚠️ <strong>Because of the irreversible nature of the printing process, colour printing cannot be erased once completed.</strong></blockquote>
+<blockquote>Under no circumstances <strong>re-print on a card that has already been printed</strong> — doing so will inevitably cause a card jam or a broken ribbon.</blockquote>
+<blockquote><strong>Please take note!</strong></blockquote>
+<p>---</p>
+<h3>Related</h3>
+<ul><li><a href="../../general/goodcard-studio/troubleshooting.md" target="_blank" rel="noopener">GoodCard Studio &amp; Printing Common Issues</a></li>
+<li><a href="../../../release/manifest.json" target="_blank" rel="noopener">Driver &amp; Software Version Manifest</a></li></ul>
+<h3>Feedback</h3>
+<p>If you find an issue related to this standard, please open an <a href="https://github.com/gudecard/Gudecard-Support/issues" target="_blank" rel="noopener">Issue</a>.<br>Official after-sales hotline: <strong>020-38207273</strong></p>
+</div>
 </section>
 </div>
 <script>
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.gd-index-link[href^="#"]'));
-  var secs=links.map(function(c){return document.getElementById(c.getAttribute('href').slice(1));});
+  var root=document.getElementById('gd-support');
+  if(!root)return;
+  var KEY='gd-lang';
+  var buttons=[].slice.call(root.querySelectorAll('[data-gd-lang]'));
+  function norm(v){return v==='en'?'en':(v==='zh'?'zh':null);}
+  var params=null;
+  try{params=new URLSearchParams(window.location.search);}catch(e){}
+  var paramLang=norm(params?params.get('lang'):null);
+  var saved=null;
+  try{saved=norm(window.localStorage.getItem(KEY));}catch(e){}
+  var nav=((navigator.languages&&navigator.languages[0])||navigator.language||'');
+  var auto=/^zh/i.test(nav)?'zh':'en';
+  var current=paramLang||saved||auto;
+  function setLang(l){
+    current=norm(l)||'zh';
+    root.setAttribute('data-lang',current);
+    root.setAttribute('lang',current==='zh'?'zh-CN':'en');
+    buttons.forEach(function(b){
+      var on=b.getAttribute('data-gd-lang')===current;
+      b.classList.toggle('is-on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var l=norm(b.getAttribute('data-gd-lang'))||'zh';
+      try{window.localStorage.setItem(KEY,l);}catch(e){}
+      setLang(l);
+      try{
+        if(params){
+          params.set('lang',l);
+          var q=params.toString();
+          window.history.replaceState(null,'',window.location.pathname+(q?'?'+q:'')+window.location.hash);
+        }
+      }catch(e){}
+    });
+  });
+  setLang(current);
+
+  // 分区导航高亮 + 平滑滚动
+  var links=[].slice.call(root.querySelectorAll('.gd-index-link[href^="#"]'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
   function upd(){
-    var y=window.scrollY+140,cur=0;
-    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+    var y=(window.scrollY||window.pageYOffset||0)+150,cur=0;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
     links.forEach(function(l,i){l.classList.toggle('active',i===cur);});
-    var ink=document.querySelector('.gd-index-ink');
-    if(ink&&links[cur]){
-      var r=links[cur];
-      ink.style.left=r.offsetLeft+'px';ink.style.width=r.offsetWidth+'px';
-    }
   }
   window.addEventListener('scroll',upd,{passive:true});upd();
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{threshold:.08});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  links.forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);
+      if(el){ev.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
 })();
 </script>
 </div>
