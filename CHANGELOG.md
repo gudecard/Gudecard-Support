@@ -16,6 +16,7 @@
 - 页面样式改为基于官网主题底层样式：使用主题变量（`--color-base-content`、`--color-base-100`、`--font-display`、`--rounded-box`）与官网蓝 `#2563eb`，恢复全宽深色 Hero、吸顶分区索引和官网卡片质感；覆盖主题单页容器宽度并隐藏默认页面头，使草稿预览自带官网头部/页脚与字体
 - 停用 AI 页面工坊 iframe 预览方案：其预览外壳 `sandbox` 无 `allow-popups` / `allow-top-navigation` 导致教程卡片点击无反应，且 `themeLayout:false` 会丢失官网头部/页脚
 - 支持页按官网产品页体系重做：复用官方 Hero 横幅图（`/upload/banner3-ByMD.webp`）与深蓝工程场，不再使用假卡片视觉；左侧文档目录 + 右侧白色资料面板（双栏型号分组、无彩色图标堆叠）；「重要使用提示」改为深蓝提示条 + 2×2 白底规范表，并删除尾部「相关文档 / 问题反馈 / 售后电话」区块
+- **2026-12-29 王总验收通过并批准上线**：新版技术支持页已发布到 Halo 单页 `/support`（name `019fa6af-a515-76c8-ac27-a7747d8a1f18`，version 109，releaseSnapshot `706f12e7-f4f5-4834-9b09-8884edc8e2e7`；回滚基线 `74ac2b5e-ec02-47ae-b199-50da8ace7b43`），内网 `http://192.168.1.201:8090/support` 与公网 `https://gudecard.com/support` 均已返回新版；官方 Hero 图、双语切换（中文 28 条教程→飞书 / 英文 28 条→GitHub `docs/en`）与新版重要提示版式在线生效。`site/.publish-locked` 保留，后续官网发布仍需王总逐次明确批准
 
 ### Changed（2026-12-29 · 首页型号整合 + 视频在线联动）
 

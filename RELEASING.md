@@ -80,7 +80,7 @@
 | 中文教程正文（27 篇：20 篇机型教程 + 6 篇 FAQ + EPA 系列故障排查） | 飞书（编辑台） | 飞书 → GitHub：`node scripts/sync-from-feishu.mjs` 每日巡检（`lark-cli docs +fetch --as user`；巡检报告写 `release/feishu-sync-report.json`，不写 `site/`）；有差异时人工审阅后用 `node scripts/convert-from-feishu.mjs .migration docs --only=<key>` 转换并按 `RELEASING.md` 修正链接（飞书 wiki 链接 → 仓库内相对链接、飞书文件链接 → GitHub stable Release），GitHub 侧只做镜像与格式修正 |
 | 图片 / 视频 / 驱动 / 软件等二进制资产 | 飞书云盘 | 飞书 → GitHub：`node scripts/release.mjs mirror` + `publish` 逐字节镜像到 stable Release（SHA256 一致 + ASCII 资产名） |
 | 英文文档 `docs/en/` | GitHub | AI 翻译 + 数值/故障码复核后单独维护，不改中文正文；`validate-en.mjs` 校验覆盖度与数值一致 |
-| 官网 `site/support-page.html` | 由 `docs/` 生成 | **发布锁止中**（`site/.publish-locked`），须王总明确批准才能解除；本轮未做任何改动 |
+| 官网 `site/support-page.html` | 由 `docs/` 生成 | **发布锁止保留**（`site/.publish-locked`）：一般发布仍须王总明确批准；2026-12-29 已获批准单独上线新版 `/support`（Halo version 109，releaseSnapshot `706f12e7…`） |
 
 ---
 
@@ -92,7 +92,7 @@
 4. `validate-links.mjs`：`docs/` 正文禁止出现 `feishu.cn` 链接（零登录可达）；仓库内相对链接必须存在；GitHub Release 下载直链做 HEAD 检查（必须 HTTP 200，`--no-external` 可跳过）。
 5. `validate-changelog.mjs`：改动 `docs/` 必须在 `CHANGELOG.md` 的 `[Unreleased]` 留痕。
 6. `validate-assets.mjs`：stable 资产 sha256/size 与飞书镜像一致、资产名 ASCII、Release 状态合法（`state=published`、非 draft/prerelease）、docs/README 只引用 stable 且全部登记、beta 必须 prerelease + BETA 标记 + `beta-` 前缀。
-7. `build-support-page.mjs` + `validate-render.mjs`：用 `docs/` 生成支持页并校验保真（仅生成 `site/support-page.html` 供校验；**官网发布锁止，本轮不提交 `site/` 改动**）。
+7. `build-support-page.mjs` + `validate-render.mjs`：用 `docs/` 生成支持页并校验保真（2026-12-29 王总批准后已上线 `/support`；后续再发布仍需王总逐次批准并走锁止确认流程）。
 8. `validate-en.mjs`：英文文档覆盖度（29 篇中文内容文档 ↔ `docs/en/` 一一对应）、元数据（`lang: en`/`source_of_truth: github`/`translated_from`）、正文不得含中文或飞书链接、相对链接/图片存在、版本号/Release 标签/资产文件名与中文版一致、故障码表 184 条与章节数完全一致。
 9. `release.mjs verify --offline`：版本账本闸 —— manifest 双通道结构与大小/哈希/SHA256 合计、downloadUrl 对齐 tag、docs/README 引用全部为已登记 stable、beta 保持 draft+prerelease+`beta-*` 草稿；本地另跑 `node scripts/release.mjs verify` 做 GitHub 在线核对（含草稿 beta 的 draft/prerelease 状态与全部资产大小）。
 

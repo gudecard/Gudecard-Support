@@ -19,7 +19,7 @@
 | 飞书外链（中文 docs 正文） | 0 | ✅ 教程/FAQ 全部零登录可达（相对链接 + GitHub Release 直链） |
 | 故障代码表 | 184 个错误码（35 章） | ✅ 中文 `docs/gxm/xr260d-k/error-codes.md` 与英文 `docs/en/.../error-codes.md` 逐条对齐 |
 | 飞书 ↔ GitHub 正文巡检 | 27 篇映射 | ✅ 一致 19 + 公共区块已展开 8，差异 0，抓取失败 0；每日 09:30 计划任务 `Gudecard-Feishu-Sync` 自动巡检 |
-| 官网 `site/` | 未改动 | 🔒 发布锁止（`site/.publish-locked`），等王总明确批准 |
+| 官网 `site/` | 新版支持页已上线 `/support`（Halo version 109，releaseSnapshot `706f12e7…`，2026-12-29 王总批准） | ✅ 上线；`site/.publish-locked` 保留，其余发布仍锁止 |
 
 ---
 
@@ -76,7 +76,7 @@
 
 ## 五、遗留与后续
 
-- 🔒 **官网按王总要求未做任何改动**：`site/` 工作树保持干净，`site/.publish-locked` 锁止；`scripts/build-support-page.mjs` 已支持 FAQ/英文目录排除（生成校验后已还原），待王总批准后再切换分流与发布。
+- ✅ **官网技术支持页已上线**（2026-12-29 王总验收批准）：新版 `site/support-page.html` 已发布到 Halo `/support`（version 109，releaseSnapshot `706f12e7-f4f5-4834-9b09-8884edc8e2e7`），公网 `https://gudecard.com/support` 与内网均生效；旧版快照 `74ac2b5e-ec02-47ae-b199-50da8ace7b43` 及 raw 备份保留作回滚。`site/.publish-locked` 发布锁止保留，后续发布仍需王总逐次明确批准。
 - 🕐 定时同步：已配置并实测 —— Windows 计划任务 `Gudecard-Feishu-Sync` 每日 09:30 运行 `scripts/feishu-sync-task.mjs`（本机 lark-cli user 授权 + `~/.lark-cli/bin/lark-cli.exe` 持久副本）；有差异自动建/评 GitHub Issue「飞书双源巡检」，无差异还原报告保持工作树干净；GitHub Actions `Inspect Feishu Sync` 每日 12:00 复核已提交报告。配置方法见 `RELEASING.md` 第十节。
 - 🧩 SDK 目录与 Release 命名约定已固化在 `docs/sdk/README.md` 与 `RELEASING.md`，当前无 SDK 发布。
 - 📌 后续打印软件 / 驱动 / 迭代：飞书更新 → `stable-mirror-map.cjs` 登记 → `release.mjs mirror/publish/relink/verify` → 同步 `docs/` 与 `docs/en/` → 过九道闸 → PR 合入 `main`。
