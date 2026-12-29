@@ -97,3 +97,29 @@
 9. `release.mjs verify --offline`：版本账本闸 —— manifest 双通道结构与大小/哈希/SHA256 合计、downloadUrl 对齐 tag、docs/README 引用全部为已登记 stable、beta 保持 draft+prerelease+`beta-*` 草稿；本地另跑 `node scripts/release.mjs verify` 做 GitHub 在线核对（含草稿 beta 的 draft/prerelease 状态与全部资产大小）。
 
 > 另：`scripts/sync-from-feishu.mjs` 为飞书 ↔ GitHub 双源巡检（27 篇映射，`--as user`），报告写入 `release/feishu-sync-report.json`；`.github/workflows/inspect-feishu.yml` 每日读取该报告并在有差异时告警。
+
+---
+
+## 十、每日自动巡检（定时同步）
+
+- **Windows 计划任务 `Gudecard-Feishu-Sync`**：每日 09:30（本机时间）触发，执行 `"C:\Program Files\nodejs\node.exe" "D:\AI\编程\Gudecard-Support\scripts\feishu-sync-task.mjs"`（工作目录 = 仓库根）。已在本机注册并手动实测通过（首次 2026-12-29，`LastTaskResult=0`）。
+- **`scripts/feishu-sync-task.mjs` 做四件事**：
+  1. 调用 `scripts/sync-from-feishu.mjs --apply` 抓取飞书 27 篇映射文档并刷新 `release/feishu-sync-report.json`；
+  2. 巡检日志追加写入 `.migration/logs/feishu-sync-<日期>.log`（`.migration/` 已 gitignore）；
+  3. 检出差异（`changed` / `newDocs` / `failed` 任一 > 0）时，通过 GitHub API 在 `gudecard/Gudecard-Support` 新建「飞书双源巡检」Issue 或在已有 open Issue 下追加评论提醒（凭据取 `GITHUB_TOKEN` 或 `git credential`）；
+  4. 无差异时还原仅时间戳变化的报告文件，保持工作树干净。
+- **前提**：本机 `lark-cli` 用户身份已授权（`PATH` 或 `~/.lark-cli/bin/` 下有 `lark-cli.exe`，本机已放置一份持久副本）；GitHub 凭据存在于本机凭据管理器。
+- 如换机重建计划任务（PowerShell）：
+
+```powershell
+$action = New-ScheduledTaskAction -Execute 'C:\Program Files\nodejs\node.exe' `
+  -Argument '"D:\AI\编程\Gudecard-Support\scripts\feishu-sync-task.mjs"' `
+  -WorkingDirectory 'D:\AI\编程\Gudecard-Support'
+$trigger = New-ScheduledTaskTrigger -Daily -At 09:30
+$principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+Register-ScheduledTask -TaskName 'Gudecard-Feishu-Sync' -Action $action -Trigger $trigger -Principal $principal `
+  -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) `
+  -Description 'Gudecard 飞书→GitHub 每日双源巡检' -Force
+```
+
+- **仓库侧同日防护**：GitHub `main` 已设分支保护 —— 必须通过 `validate` 状态检查（Validate 工作流九道闸）才能合并，禁止 force push 与删除；`enforce_admins=false` 保留王总直推权限。

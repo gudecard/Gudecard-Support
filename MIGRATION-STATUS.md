@@ -18,7 +18,7 @@
 | **测试版 Release（beta）** | 1 个 Release / 3 个资产 | ✅ `beta-driver-v1.0.1`（本机封装 GXM/EPA/Cleanup），`draft=true` + `prerelease=true`，标题带【测试版 BETA·非正式发布】 |
 | 飞书外链（中文 docs 正文） | 0 | ✅ 教程/FAQ 全部零登录可达（相对链接 + GitHub Release 直链） |
 | 故障代码表 | 184 个错误码（35 章） | ✅ 中文 `docs/gxm/xr260d-k/error-codes.md` 与英文 `docs/en/.../error-codes.md` 逐条对齐 |
-| 飞书 ↔ GitHub 正文巡检 | 27 篇映射 | ✅ 一致 19 + 公共区块已展开 8，差异 0，抓取失败 0 |
+| 飞书 ↔ GitHub 正文巡检 | 27 篇映射 | ✅ 一致 19 + 公共区块已展开 8，差异 0，抓取失败 0；每日 09:30 计划任务 `Gudecard-Feishu-Sync` 自动巡检 |
 | 官网 `site/` | 未改动 | 🔒 发布锁止（`site/.publish-locked`），等王总明确批准 |
 
 ---
@@ -48,6 +48,7 @@
 | `scripts/release.mjs relink [--check]` | docs / README 的 Release 下载链接按 manifest 对齐到正确 stable tag；拒绝 beta / 未登记链接 |
 | `scripts/release.mjs verify [--offline]` | manifest × GitHub Releases × docs 引用 × 本地缓存 SHA256 全链路核对 |
 | `scripts/sync-from-feishu.mjs` | 飞书 27 篇正文巡检（`--as user`，报告 `release/feishu-sync-report.json`） |
+| `scripts/feishu-sync-task.mjs` | 每日定时任务入口：巡检 + 写日志 + 检出差异自动建/评 GitHub Issue 提醒（Windows 计划任务 `Gudecard-Feishu-Sync` 每日 09:30 调用） |
 | `scripts/convert-from-feishu.mjs` | 飞书原文 → 仓库 Markdown（`--only=<key>` 按需转换） |
 | `scripts/stable-mirror-map.cjs` | 飞书 token ↔ ASCII 资产名 ↔ Release 组映射 + `ROOTS` + `EXCLUDED`（微软组件按许可不转存） |
 | `scripts/validate-en.mjs` | 英文文档第 8 道闸（覆盖度 / 元数据 / 纯净度 / 链接 / 数值与故障码一致） |
@@ -69,11 +70,13 @@
 8. `validate-en.mjs` — 英文文档覆盖度与数值/故障码一致性
 9. `release.mjs verify --offline` — 版本账本闸
 
+> 分支保护：`main` 已开启保护（required status check：`validate`，禁止 force push / 删除，非管理员也需通过校验；`enforce_admins=false`）；commit `7ea8782` 的 Validate 与 Inspect Feishu Sync 工作流均已跑通（九道闸全绿）。
+
 ---
 
 ## 五、遗留与后续
 
 - 🔒 **官网按王总要求未做任何改动**：`site/` 工作树保持干净，`site/.publish-locked` 锁止；`scripts/build-support-page.mjs` 已支持 FAQ/英文目录排除（生成校验后已还原），待王总批准后再切换分流与发布。
-- 🕐 定时同步：仓库侧已修复 `sync-from-feishu.mjs`（`--as user`、27 篇、报告写 `release/`）与 `inspect-feishu.yml` 读取路径；本机/云主机的定时巡检任务建议在持飞书 user 授权（lark-cli）的机器上配置（见交付说明）。
+- 🕐 定时同步：已配置并实测 —— Windows 计划任务 `Gudecard-Feishu-Sync` 每日 09:30 运行 `scripts/feishu-sync-task.mjs`（本机 lark-cli user 授权 + `~/.lark-cli/bin/lark-cli.exe` 持久副本）；有差异自动建/评 GitHub Issue「飞书双源巡检」，无差异还原报告保持工作树干净；GitHub Actions `Inspect Feishu Sync` 每日 12:00 复核已提交报告。配置方法见 `RELEASING.md` 第十节。
 - 🧩 SDK 目录与 Release 命名约定已固化在 `docs/sdk/README.md` 与 `RELEASING.md`，当前无 SDK 发布。
 - 📌 后续打印软件 / 驱动 / 迭代：飞书更新 → `stable-mirror-map.cjs` 登记 → `release.mjs mirror/publish/relink/verify` → 同步 `docs/` 与 `docs/en/` → 过九道闸 → PR 合入 `main`。

@@ -21,6 +21,8 @@
 - **联动发布脚本 `scripts/release.mjs`**（长期工具）：`mirror`（飞书云盘 → 本地镜像缓存 `.release-cache/stable`，魔数+SHA256 校验，重建 manifest）→ `publish`（草稿 → 上传 → 校验 → 发布）→ `relink`（docs/README 链接对齐 stable tag）→ `verify`（manifest × GitHub × docs × 缓存全链路核对），支持 `--tag` / `--dry-run` / `--check` / `--offline`
 - **新增两道校验闸（CI 共九道）**：`scripts/validate-en.mjs`（英文文档覆盖度/元数据/纯净度/链接/数值与故障码一致）与 `release.mjs verify --offline`（版本账本闸），已接入 `.github/workflows/validate.yml`
 - **SDK 与后续迭代约定**：`docs/sdk/README.md` 固化 SDK 文档目录、Release 命名（`sdk-<平台>-v<版本>` / `beta-sdk-...`）与联动更新流程；`RELEASING.md` 更新为长期脚本流程
+- **每日自动巡检任务 `scripts/feishu-sync-task.mjs`**：定时调用 `sync-from-feishu.mjs --apply`，日志写入 `.migration/logs/feishu-sync-<日期>.log`；检出差异时自动在 GitHub 新建「飞书双源巡检」Issue 或追加评论，无差异时还原报告保持工作树干净。Windows 计划任务 `Gudecard-Feishu-Sync` 每日 09:30 已注册并实测通过
+- **`main` 分支保护**：要求通过 `validate` 状态检查（Validate 工作流九道闸）才可合并，禁止 force push 与删除（`enforce_admins=false`）；`scripts/sync-from-feishu.mjs` 报告新增 `changedKeys` 字段供差异提醒使用
 
 ### Changed
 

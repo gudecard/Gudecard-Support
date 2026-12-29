@@ -207,7 +207,7 @@ function repoFingerprint(file) {
 
 console.log(`飞书 → GitHub 同步巡检${APPLY ? '（--apply 写入模式）' : '（只读巡检）'}\n`);
 
-const report = { checked: 0, ok: 0, changed: 0, expanded: 0, richer: 0, failed: [], newDocs: [], titleChanged: [] };
+const report = { checked: 0, ok: 0, changed: 0, expanded: 0, richer: 0, failed: [], newDocs: [], titleChanged: [], changedKeys: [] };
 
 for (const [key, relPath, docId, title] of MAP) {
   report.checked++;
@@ -248,6 +248,7 @@ for (const [key, relPath, docId, title] of MAP) {
         console.log(`  ≈ ${relPath}  仓库内容更完整（飞书原标签包裹的标题已保留，飞书 rev ${res.rev}）`);
       } else {
         report.changed++;
+        report.changedKeys.push(relPath);
         console.log(`  ~ ${relPath}  内容有差异（飞书 rev ${res.rev}）`);
       }
     }
@@ -268,7 +269,7 @@ if (report.changed || report.newDocs.length) {
   console.log('\n  → 有内容差异。处置方式：');
   console.log('     ① 飞书为编辑台：技术人员在飞书改完后，用本脚本抓回最新原文（.migration/<key>.raw）；');
   console.log('     ② 人工审阅后执行 node scripts/convert-from-feishu.mjs .migration docs --only=<key> 生成/更新 GitHub 中文文档；');
-  console.log('     ③ 同步翻译英文版 docs/en/，提交 PR 走 CI 八道闸，合并到 main；官网发布保持锁止。');
+  console.log('     ③ 同步翻译英文版 docs/en/，提交 PR 走 CI 九道闸，合并到 main；官网发布保持锁止。');
   if (!APPLY) {
     console.log('\n  （本次为只读巡检，未写入任何文件）');
   }
