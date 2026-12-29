@@ -12,7 +12,9 @@
 
 - `scripts/build-support-page.mjs` 支持页升级为**双语分流**：中文用户默认看到中文界面，教程卡片指向飞书知识库（按文档注释中的飞书 token 生成 `gudecard.feishu.cn/wiki/...`）；国际用户默认英文界面，卡片指向 GitHub `docs/en`；浏览器语言自动识别，顶部提供 `中文 / EN` 手动切换并记忆选择，`?lang=zh|en` 可强制预览语言；使用规范正文与标题同步双语；新增 `--bundle` 输出供 Halo AI 页面构建器预览的 `{html,css,js}` 包
 - `scripts/validate-render.mjs` 升级渲染闸：校验双语按钮、浏览器语言识别与中文→飞书 / 英文→GitHub 链接数量，不再把飞书链接视为“迁移未完成”
-- 在 Halo 创建未发布的预览草稿页 `support-preview`（仅生成预览链接，不发布、不绑定菜单、不改动锁止的官网 `/support`）
+- 在 Halo 创建**未发布的自定义页面草稿** `support-bilingual-preview`（与线上 `/support` 同为单页体系，预览走 Halo 原生单页预览 `/preview/singlepages/support-bilingual-preview`，需已登录 Halo 后台；不发布、不绑定菜单、不改动锁止的官网 `/support`）
+- 页面样式改为基于官网主题底层样式：使用主题变量（`--color-base-content`、`--color-base-100`、`--font-display`、`--rounded-box`）与官网蓝 `#2563eb`，恢复全宽深色 Hero、吸顶分区索引和官网卡片质感；覆盖主题单页容器宽度并隐藏默认页面头，使草稿预览自带官网头部/页脚与字体
+- 停用 AI 页面工坊 iframe 预览方案：其预览外壳 `sandbox` 无 `allow-popups` / `allow-top-navigation` 导致教程卡片点击无反应，且 `themeLayout:false` 会丢失官网头部/页脚
 
 ### Changed（2026-12-29 · 首页型号整合 + 视频在线联动）
 
