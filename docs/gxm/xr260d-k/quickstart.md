@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [XR260D_K]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -24,13 +24,13 @@ supersedes: null
 
 ## 安装驱动
 
-> **安装驱动下载：https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.GXM.Printer.Win_driver_v1.0.1.exe**
+> **安装驱动下载：https://github.com/gudecard/Gudecard-Support/releases/download/driver-xr260d-k-v3.1.3.1099/XR260D-K_Win_Driver_v3.1.3.1099_MPD-3209_win10_win11.zip**
 
 ①点击下载驱动的链接下载XR260D_K系列驱动
 
 ![图片展示的是固得技术支持中心中X系列技术支持下的XR260D_K系列驱动页面。页面上方有云盘、新建文档开始协作、上传本地文件、添加云文档快捷方式等选项。下方有名称排序选项，显示有Mac驱动、Windows驱动、麒麟系统驱动等驱动类型。其中Windows驱动被红色框线突出显示，并有红色箭头指向，旁边有文字说明“通常下载Windows版本驱动”，表明在安装驱动时应选择Windows版本。](assets/BGppbDOmmouPvtxuHQncgEl7npW.png)
 
-![图片展示的是云盘中“XR260D_K系列驱动（支持X系列全系机型）> Windows驱动”文件夹内容。其中包含两个压缩包文件，上方文件“X_MA_3.1.3.1099 \[MPD-3209\]\[#1\] (win_xp_7_8_10手动安装).zip”适用于win xp、7、10；下方文件“X_MA_3.1.3.1099 \[MPD-3209\]\[#1\] (win10_win11).zip”适用于win10、11。底部有“请根据Windows版本选择安装”的提示。该图片与文档中“安装驱动”部分相关，指导用户下载并选择合适的驱动版本进行安装。](https://feishu.cn/file/JCP8bqpykoZoDBxe6cOcqJHhnSg)
+![图片展示的是云盘中“XR260D_K系列驱动（支持X系列全系机型）> Windows驱动”文件夹内容。其中包含两个压缩包文件，上方文件“X_MA_3.1.3.1099 \[MPD-3209\]\[#1\] (win_xp_7_8_10手动安装).zip”适用于win xp、7、10；下方文件“X_MA_3.1.3.1099 \[MPD-3209\]\[#1\] (win10_win11).zip”适用于win10、11。底部有“请根据Windows版本选择安装”的提示。该图片与文档中“安装驱动”部分相关，指导用户下载并选择合适的驱动版本进行安装。](assets/JCP8bqpykoZoDBxe6cOcqJHhnSg.png)
 
 **若此版本安装出现这个提示，请下载备用版本安装：**
 

@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [XR260D_K]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -77,11 +77,11 @@ supersedes: null
 
 **驱动首选项设置**
 务必注意选择与您磁条卡匹配的编码属性，否则将无法读写出现报错
-![图片展示了固得卡XR260D打印机的驱动首选项设置界面。在“编码”选项卡下，有“写 addCriterion驱动首选项设置**\[block_sep\]务必注意选择与您磁条卡匹配的编码属性，否则将无法读写出现报错\[block_sep\]\[block_sep\]**磁 addCriterion通常我们可以在打印机属性——编码，快速完成部分编码测试\[block_sep\]\[block_sep\]**GoodCard addCriterion卡的正面卡的背面图像高级保存磁条编码示例与调试**\[block_sep\]通常我们可以在打印机属性——编码，快速完成大部分编码测试\[block_sep\]\[block_sep\]**GoodCard软件——打印——打印机属性——首选项——高级步\[block_sep\]\[block_sep\]**打印机驱动恢复出厂设置\[content\]**GoodCard软件——打印——打印机属性——首选项——保存**\[block_sep\]\[block_sep\]**](https://feishu.cn/file/HL1SbL2wKoJ5zxxQEzMcXJOyned)
+![图片展示了固得卡XR260D打印机的驱动首选项设置界面。在“编码”选项卡下，有“写 驱动首选项设置**务必注意选择与您磁条卡匹配的编码属性，否则将无法读写出现报错**磁 通常我们可以在打印机属性——编码，快速完成部分编码测试**GoodCard 卡的正面卡的背面图像高级保存磁条编码示例与调试**通常我们可以在打印机属性——编码，快速完成大部分编码测试**GoodCard软件——打印——打印机属性——首选项——高级步**打印机驱动恢复出厂设置**GoodCard软件——打印——打印机属性——首选项——保存****](assets/HL1SbL2wKoJ5zxxQEzMcXJOyned.png)
 
 **磁条编码示例与调试**
 通常我们可以在打印机属性——编码，快速完成大部分编码测试
-![图片展示了 addCriterion</ addCriterion>](assets/Tu9Vbr3M1ofnZVxrk8rctUI3nTf.png)
+![图片展示了 </ >](assets/Tu9Vbr3M1ofnZVxrk8rctUI3nTf.png)
 
 ### 高级与擦写打印设置
 

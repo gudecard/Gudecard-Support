@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [MC660]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -35,7 +35,7 @@ supersedes: null
 
 ![图片展示了GoodCard Studio 2.0软件界面及MC660打印机属性窗口。左侧是设计界面，有打印图标等工具栏。右侧是打印机属性窗口，有常规、共享、端口、高级、颜色管理、安全等选项卡。图片中用红色框和箭头标注了三个关键操作步骤：①点击打印图标；②点击打印机属性；③点击首选项。这些操作步骤与文档中“UV/珠光防伪打印设置”部分相关，指导用户进行相关设置操作。](assets/W4YiburOHoIjb4xqIcWctsgBnWf.png)
 
-![图片展示了MC660打印机的打印首选项界面。左侧有General、Layer、K、UV/SC、PO等选项，其中Layer和UV/SC addCriterion图片ID：](assets/YfzZbDfYxo4dEwxwZWecvYoEnle.png)
+![图片展示了MC660打印机的打印首选项界面。左侧有General、Layer、K、UV/SC、PO等选项，其中Layer和UV/SC 图片ID：](assets/YfzZbDfYxo4dEwxwZWecvYoEnle.png)
 
 ### UV色带打印特别说明
 
@@ -57,7 +57,7 @@ supersedes: null
 ![图片展示的是MC660添加网络打印机过程中的 “Configure device 1” 界面。界面中 “Model” 显示为 “MC660” 。端口选项处，已勾选 “LAN” 。右侧 “Address” 下方有输入框，箭头指向此处并提示输入打印机显示的IP地址。该图片与上文 “添加网络打印机” 的内容相关，是添加网络打印机操作步骤中的一部分，指导用户在特定界面设置网络连接相关参数以完成打印机添加。](assets/Jlb4bcVmBoh80rxovZbcWQi6nYb.png)
 ⑤
 
-![图片展示的是EDIsurec Device Configurator v1.0.303 addCriterion3.11软件界面。左侧有“分组”“配置文件”“Encoding Setup”“选项”“关于...”等选项卡，其中“分组”选项被红色框线突出显示。右侧是打印机列表，显示“MC 6 series Gudecard MC660”等信息。图片中“Printer Wizard”和“New Printer”选项被红色箭头指向，提示点击添加，与上下文“在菜单栏，找到Matica/Device Configurator打开（打印机驱动，必装）”及“添加添加网络打印机”等内容相关，指引用户进行网络打印机添加操作。](assets/OmTMbj0mOoNn0DxBcJYcQ6vZn1f.png)
+![图片展示的是EDIsurec Device Configurator v1.0.303 3.11软件界面。左侧有“分组”“配置文件”“Encoding Setup”“选项”“关于...”等选项卡，其中“分组”选项被红色框线突出显示。右侧是打印机列表，显示“MC 6 series Gudecard MC660”等信息。图片中“Printer Wizard”和“New Printer”选项被红色箭头指向，提示点击添加，与上下文“在菜单栏，找到Matica/Device Configurator打开（打印机驱动，必装）”及“添加添加网络打印机”等内容相关，指引用户进行网络打印机添加操作。](assets/OmTMbj0mOoNn0DxBcJYcQ6vZn1f.png)
 ②
 ![图片](assets/LYgJbFWa8okZZnxnZYwcYCx1nef.png)
 ④

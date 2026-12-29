@@ -13,8 +13,8 @@ import path from 'node:path';
 const DOCS = 'docs';
 const REQUIRED = ['id', 'title', 'series', 'model', 'type', 'version',
   'applies_to', 'last_reviewed', 'review_cycle', 'source_of_truth', 'supersedes'];
-const SERIES = new Set(['gxm', 'epa', 'general']);
-const TYPES = new Set(['quickstart', 'advanced', 'troubleshooting', 'standard', 'index', 'reference']);
+const SERIES = new Set(['gxm', 'epa', 'general', 'sdk']);
+const TYPES = new Set(['quickstart', 'advanced', 'troubleshooting', 'standard', 'index', 'reference', 'faq']);
 
 const errors = [];
 const warnings = [];
@@ -80,9 +80,9 @@ function check(file) {
     errors.push(`${rel}：review_cycle = \`${fm.review_cycle}\`，应为天数`);
   }
 
-  // 事实源标记
-  if (fm.source_of_truth && fm.source_of_truth !== 'github') {
-    warnings.push(`${rel}：source_of_truth = \`${fm.source_of_truth}\`，迁移后应为 github`);
+  // 事实源标记：中文正文的权威编辑台是飞书（GitHub 为镜像）；镜像源由镜像流程生成时可为 github
+  if (fm.source_of_truth && !['feishu', 'github'].includes(fm.source_of_truth)) {
+    warnings.push(`${rel}：source_of_truth = \`${fm.source_of_truth}\`，应为 feishu（中文权威源）或 github（仅镜像）`);
   }
 
   // 正文必须以标题开头（front-matter 后不能是注释直接跟 ##）

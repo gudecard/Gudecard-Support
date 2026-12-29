@@ -41,7 +41,8 @@ function collect(dir, series) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...collect(p, series));
+    // docs/en 为英文镜像文档，不参与中文官网支持页生成
+    if (e.isDirectory()) { if (e.name === 'en') continue; out.push(...collect(p, series)); }
     else if (e.name.endsWith('.md') && e.name !== 'index.md') {
       const { fm, body } = parseFm(p);
       if (fm.series === series) out.push({ path: p, fm, body, rel: p.replace(/\\/g, '/') });
@@ -131,11 +132,12 @@ for (const s of SECTIONS) {
   if (!docs.length) warnings.push(`分区 ${s.id} 没有文档`);
 
   const blocks = Object.entries(byModel).map(([model, list]) => {
-    const typeOrder = { quickstart: 0, advanced: 1, troubleshooting: 2, standard: 3 };
+    const typeOrder = { quickstart: 0, advanced: 1, troubleshooting: 2, faq: 3, standard: 4 };
     list.sort((a, b) => (typeOrder[a.fm.type] ?? 9) - (typeOrder[b.fm.type] ?? 9));
     const items = list.map((d) => {
       const helper = d.fm.type === 'troubleshooting' ? '故障排查 · GitHub 在线阅读'
         : d.fm.type === 'advanced' ? '进阶教程 · GitHub 在线阅读'
+        : d.fm.type === 'faq' ? '常见问题 FAQ · GitHub 在线阅读'
         : d.fm.type === 'standard' ? '使用规范 · GitHub 在线阅读'
         : '快速上手 · GitHub 在线阅读';
       return card(d, helper);

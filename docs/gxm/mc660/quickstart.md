@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [MC660]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -24,7 +24,7 @@ supersedes: null
 
 ## 安装驱动
 
-> **驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.GXM.Printer.Win_driver_v1.0.1.exe**
+> **驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-mc660-v303.19/MC660_Win_Driver_English_v303.19.zip**
 
 ①点击下载驱动的链接下载**MC660驱动**
 
@@ -56,7 +56,7 @@ supersedes: null
 
 ③添加打印机
 
-![图片展示的是EDIsurec Device Configurator v1.0.303.11软件界面，左侧有“分组”“配置文件”“Encoding Setup”“选项”“关于...”等选项卡，其中“分组”选项卡被选中。在左侧列表中，“Printer Wizard”和“New addCriterionNew Printer”被红色箭头指向，右侧显示“MC 6 series Gudecard MC660”打印机信息。该图片与文档中“安装软件 - 驱动设置 - 添加打印机”步骤相关，用于指导用户在该软件中点击“New Printer”以添加打印机。](assets/J4dBbkGf1okUIex8qT3cjSFVn1b.png)
+![图片展示的是EDIsurec Device Configurator v1.0.303.11软件界面，左侧有“分组”“配置文件”“Encoding Setup”“选项”“关于...”等选项卡，其中“分组”选项卡被选中。在左侧列表中，“Printer Wizard”和“New New Printer”被红色箭头指向，右侧显示“MC 6 series Gudecard MC660”打印机信息。该图片与文档中“安装软件 - 驱动设置 - 添加打印机”步骤相关，用于指导用户在该软件中点击“New Printer”以添加打印机。](assets/J4dBbkGf1okUIex8qT3cjSFVn1b.png)
 1
 ![这张图片是MC660快速使用教程里驱动设置环节的操作界面，展示的是“Configure device 1”的设置窗口。界面中Model栏已显示型号为MC660，端口选项处有红色箭头指引选择USB，端口栏被红框标注，需设置为“8”；窗口底部的“Next”按钮也被红框标注，对应设置完成后点击下一步的操作指引，帮助完成该设备的配置步骤。](assets/XjLgbYZ7oo4ZHKxPQDdcF4r6nmb.png)
 3

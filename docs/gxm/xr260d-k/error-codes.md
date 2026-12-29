@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [XR260D_K]
 last_reviewed: 2026-12-25
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -1210,7 +1210,7 @@ WRONG FILM TYPE
 
 > 错误的色带类型，大概率使用了兼容替代耗材，是否使用兼容色带看 Format，如果是2,9大概率兼容色带；
 
-![图片展示的是打印机格式信息，其中“Format : 2,9”以红色框突出显示。该图片与文档中“31:COLOUR_DISABLED//彩色已禁用”错误代码相关，当错误代码为31:11时，提示错误的色带类型，大概率使用了兼容替代耗材，是否兼容色带需看Format，如果是2,9大概率兼容色带。此图片为判断色带兼容性提供了格式信息参考。](https://feishu.cn/file/S1dHbi9qDoi1rMxxZVicbBCInpf)
+![图片展示的是打印机格式信息，其中“Format : 2,9”以红色框突出显示。该图片与文档中“31:COLOUR_DISABLED//彩色已禁用”错误代码相关，当错误代码为31:11时，提示错误的色带类型，大概率使用了兼容替代耗材，是否兼容色带需看Format，如果是2,9大概率兼容色带。此图片为判断色带兼容性提供了格式信息参考。](assets/S1dHbi9qDoi1rMxxZVicbBCInpf.png)
 
 ## 32: DPI600_DISABLED//600DPI 已禁用
 

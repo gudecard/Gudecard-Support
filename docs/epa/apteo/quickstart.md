@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [APTEO]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -23,7 +23,7 @@ supersedes: null
 
 ## 安装驱动
 
-**驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.EPA.Printer.Win_driver_v1.0.1.exe**
+**驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-apteo-v6.36.0.1749/APTEO_Win_Driver_Evolis_Premium_Suite_6.36.0.1749.exe**
 
 > ①点击下载驱动的链接下载Apteo驱动
 

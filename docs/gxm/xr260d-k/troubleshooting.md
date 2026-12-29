@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [XR260D_K]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -21,22 +21,22 @@ supersedes: null
 
 > 解决方法：卸载杀毒软件，同时驱动也卸载，卸载之后重启电脑重新安装驱动
 
-![图片展示了展示了Windows系统中“控制面板 - 程序 - 程序和功能”下的卸载 addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion addCriterion](assets/XhqBbwUvaoQ9uexGlQgcRXGXnzc.png)
+![图片展示了展示了Windows系统中“控制面板 - 程序 - 程序和功能”下的卸载 ](assets/XhqBbwUvaoQ9uexGlQgcRXGXnzc.png)
 
 ### 打印机在未指定设备里不能自动装上驱动，需要手动指认（通常在win7和winxp出现）
 
 > 解决方法：查看设备管理器中其它设备有没有出现打印机，如果有，则下载**手动安装版本驱动**，再根据教程手动指认驱动
-> 驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.GXM.Printer.Win_driver_v1.0.1.exe
+> 驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-xr260d-k-v3.1.3.1099/XR260D-K_Win_Driver_v3.1.3.1099_MPD-3209_win10_win11.zip
 
 ![图片展示了电脑“设备和打印机”界面下的“添加打印机”界面。界面上方有“添加设备”“添加打印机”选项 ，下方显示“打印机（4）”“设备（2）”“未指定（1）”等内容，其中“未指定（1）”](assets/TXfDbOjEdog6I7xynBLc4ZYBn1g.png)
 
-![图片 addCriterion图片展示了在Windows系统中更新打印机驱动的步骤。首先，右键“此电脑”选择“管理”进入设备管理器；其次，右键XR260D打印机，选择“更新驱动”；然后，点击“浏览计算机查找驱动”；最后，点击“浏览”选到驱动文件夹，点击“下一步”完成安装。此图与文档中“打印机在未指定设备里不能自动装上驱动，需要手动 addCriterion图片展示了在Windows系统中更新打印机驱动的步骤。首先，右键“此电脑”选择“管理”进入设备管理器；其次，右键XR260D打印机，选择“更新驱动”；然后，点击“浏览计算机查找驱动”；最后，点击“浏览”选到驱动文件夹，点击“下一步”完成安装。此图与文档中“打印机在未指定设备里不能自动装上驱动，需要手动指认（通常在win7和winxp出现）”的解决方法相关，直观呈现了手动更新驱动的具体操作步骤。](assets/DXg1bkRkUodbYuxj0uWcXJTfnxf.jpg)
+![图片 图片展示了在Windows系统中更新打印机驱动的步骤。首先，右键“此电脑”选择“管理”进入设备管理器；其次，右键XR260D打印机，选择“更新驱动”；然后，点击“浏览计算机查找驱动”；最后，点击“浏览”选到驱动文件夹，点击“下一步”完成安装。此图与文档中“打印机在未指定设备里不能自动装上驱动，需要手动 图片展示了在Windows系统中更新打印机驱动的步骤。首先，右键“此电脑”选择“管理”进入设备管理器；其次，右键XR260D打印机，选择“更新驱动”；然后，点击“浏览计算机查找驱动”；最后，点击“浏览”选到驱动文件夹，点击“下一步”完成安装。此图与文档中“打印机在未指定设备里不能自动装上驱动，需要手动指认（通常在win7和winxp出现）”的解决方法相关，直观呈现了手动更新驱动的具体操作步骤。](assets/DXg1bkRkUodbYuxj0uWcXJTfnxf.jpg)
 
 ### 电脑系统版本低不支持（最新驱动版本安装会报错）
 
 > 解决方法：安装备用驱动3.0.1.966版本
 
-![图片展示的是Magicard Printer Driver安装程序信息窗口，背景在文档中“电脑系统版本低不支持（最新驱动版本安装会报错）”故障解决方法对应内容。窗口显示“Magicard Printer Driver requires Windows 10 21H1 or Windows Server 2019 or later.”，意为该驱动需Windows 10 21H1或Windows Server 2019或更高版本。下方 addCriterionGuidId](assets/OWRbbNv5XoLt82xDlUScPuDknGm.png)
+![图片展示的是Magicard Printer Driver安装程序信息窗口，背景在文档中“电脑系统版本低不支持（最新驱动版本安装会报错）”故障解决方法对应内容。窗口显示“Magicard Printer Driver requires Windows 10 21H1 or Windows Server 2019 or later.”，意为该驱动需Windows 10 21H1或Windows Server 2019或更高版本。下方 GuidId](assets/OWRbbNv5XoLt82xDlUScPuDknGm.png)
 
 ![图片展示的是飞书云盘界面，显示“XR260D_K系列驱动（支持X系列全系机型）>Windows驱动”文件夹内容。其中，“X系列备用驱动”文件被红色框线和箭头突出显示，表明这是文档中“电脑系统版本低不支持，安装备用驱动3.0.1.966版本”故障解决方法中提到的驱动文件。该图片与上下文紧密相关，直观呈现了备用驱动文件在云盘中的位置，方便用户下载安装。](assets/XvwYbBPmtoxvrVxSxZscIpHNnkf.png)
 
@@ -121,7 +121,7 @@ supersedes: null
 
 > 解决方法：重新安装好蓝色清洁轮和橙色清洁轮，卡到对应的凹槽
 
-![图片展示了位 addCriterion图片位于“清洁轮脱位”故障解决方法部分，用于展示正确的清洁轮安装位置。图片中，打印机内部结构被打开，蓝色清洁轮和橙色清洁轮被红色圆圈标识突出显示，它们分别卡在对应的凹槽中。该图片与上下文紧密相关，直观呈现了正确安装清洁轮的状态，帮助用户在遇到清洁轮脱位问题时，明确清洁轮应安装的位置，便于进行故障排查和修复。](assets/AEzEbeAsoonkepx2TDtcTuuAnbc.png)
+![图片展示了位 图片位于“清洁轮脱位”故障解决方法部分，用于展示正确的清洁轮安装位置。图片中，打印机内部结构被打开，蓝色清洁轮和橙色清洁轮被红色圆圈标识突出显示，它们分别卡在对应的凹槽中。该图片与上下文紧密相关，直观呈现了正确安装清洁轮的状态，帮助用户在遇到清洁轮脱位问题时，明确清洁轮应安装的位置，便于进行故障排查和修复。](assets/AEzEbeAsoonkepx2TDtcTuuAnbc.png)
 ![图片展示了XR260D打印机内部结构，重点突出蓝色清洁轮和橙色清洁轮。蓝色清洁轮位于左侧，橙色清洁轮位于右侧，两者均卡在对应的凹槽中。该图片与文档中“清洁轮脱位”故障解决方法相关，用于说明正确安装清洁轮时，蓝色和橙色清洁轮应卡入凹槽的示例，帮助用户了解清洁轮的正确安装位置。](assets/R1CqbPGOaoddL6xQcjXcTzz7nzd.png)
 清洁轮脱位
 
@@ -133,7 +133,7 @@ supersedes: null
 
 > 解决方法：色带取出，关上上盖排出卡片，把机器断电，用棉签沾点酒精，擦一下三个传感器，再把色带用透明胶粘起来装回去测试打印
 
-![图片展示了 addCriterion图片 addCriterion](assets/S46bbmATXocEG6xOxdOcKLxPnCe.png)
+![图片展示了 图片 ](assets/S46bbmATXocEG6xOxdOcKLxPnCe.png)
 
 ### 刚开始打印就断色带
 
@@ -143,7 +143,7 @@ supersedes: null
 
 > 解决方法：请务必用回原装电源打印机才能正常工作
 
-![图片 addCriterion图片 addCriterion图片展示的是XR260D打印机的原装电源。电源为黑色，正面有“SUNPOWER”品牌标识，型号为EA0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 addCriterion addCriterion图片展示的是XR260D打印机的原装电源，型号为EA0000000000000000000000000000000000000000000](assets/YP6SbIHqmoyZNAxPeuWc4Qu7n3g.png)
+![图片 图片 图片展示的是XR260D打印机的原装电源。电源为黑色，正面有“SUNPOWER”品牌标识，型号为EA0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 图片展示的是XR260D打印机的原装电源，型号为EA0000000000000000000000000000000000000000000](assets/YP6SbIHqmoyZNAxPeuWc4Qu7n3g.png)
 
 原装电源
 

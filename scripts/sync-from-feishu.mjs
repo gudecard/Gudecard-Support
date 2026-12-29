@@ -3,17 +3,17 @@
  * 飞书 → GitHub 同步（D1：飞书保留为编辑台）
  *
  * 职责：
- * 1. 抓取飞书 20 篇教程 + 公共区块（bot 身份已验证可读）
+ * 1. 抓取飞书 27 篇教程 + 7 篇 FAQ/EPA 排障 + 公共区块（user 身份读取；bot 身份在当前应用未开通）
  * 2. 与仓库现有内容做差异比对
- * 3. 输出巡检报告（新增 / 缺失 / 标题变更 / 区块变更）
- * 4. 可选：--apply 时自动转换并写入 docs/
+ * 3. 输出巡检报告（一致 / 内容有差异 / 区块已展开 / 仓库更完整 / 需新增 / 抓取失败）到 release/feishu-sync-report.json
+ * 4. 抓回的飞书原文缓存到 .migration/<key>.raw，供 scripts/convert-from-feishu.mjs --only=<key> 人工审阅后转换
  *
  * 用法：
- *   node scripts/sync-from-feishu.mjs            # 仅巡检，输出报告
- *   node scripts/sync-from-feishu.mjs --apply    # 巡检 + 写入 docs/
+ *   node scripts/sync-from-feishu.mjs            # 仅巡检，输出报告（不写 docs/）
+ *   node scripts/sync-from-feishu.mjs --apply    # 巡检 + 抓取最新原文缓存（仍不覆盖 docs/，转换需显式调用 convert-from-feishu.mjs）
  *
- * 前置：lark-cli 已在 PATH 且 bot 身份可用
- *   lark-cli auth status  →  identities.bot.status 应为 ready
+ * 前置：lark-cli 已在 PATH 且 user 身份已授权
+ *   lark-cli auth status  →  identities.user.status 应为 ready
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +45,14 @@ const MAP = [
   ['agilia_quickstart',     'epa/agilia/quickstart.md',                    'ViJcwN3VniSHnJkRTqKchg4wnzg', 'AGILIA 快速使用教程'],
   ['agilia_advanced',       'epa/agilia/advanced.md',                      'AsmPwKfu3ibH2Skrc7RcLZZqnrc', 'AGILIA 进阶使用教程'],
   ['agilia_trouble',        'epa/agilia/troubleshooting.md',               'M6u1wdffCiy4k7kcCWlcJMt3nr3', 'AGILIA 常见打印问题解决方法'],
+  // ── 2026-12-29 补齐的 7 篇（6 篇 FAQ + EPA 系列故障排查）──
+  ['faq_general',           'general/faq/general.md',                      'MxusdoaIUoZl1DxWg35c7UsVnNb', '通用FAQ'],
+  ['faq_x',                 'gxm/xr260d-k/faq.md',                         'JWm9wmiXWi4wW0kensScMmdFnjf', 'X系列FAQ'],
+  ['faq_g',                 'gxm/gs200-pro/faq.md',                        'Nc3MwQuVAiP4oXkK4qZcFOKSnVc', 'G系列FAQ'],
+  ['faq_cardfeed',          'general/faq/card-feed.md',                    'ABIEwp7tgiBTT1k1oBKcHroqnic', '进卡失败/进不了卡'],
+  ['faq_driver',            'general/faq/driver-install.md',               'Ky3mwPRpJirGOokGB6jcgN5bn8g', '驱动安装失败/安装不上'],
+  ['faq_ribbon',            'general/faq/ribbon-break.md',                 'BzlRwFq8HiX8jPkWX5kcZy8Ln4z', '色带断裂'],
+  ['epa_troubleshoot',      'epa/troubleshooting.md',                      'Dwe4wd4DPiHIkTkLqAcc4aGrnoe', 'EPA系列故障排查'],
 ];
 
 const LARK_ENV = {
@@ -98,7 +106,7 @@ function fetchDoc(docId, outFile) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   try {
     const raw = execFileSync(LARK_CLI, [
-      'docs', '+fetch', '--doc', docId, '--doc-format', 'markdown', '--as', 'bot',
+      'docs', '+fetch', '--doc', docId, '--doc-format', 'markdown', '--as', 'user',
     ], {
       encoding: 'utf8', env: LARK_ENV, timeout: 120000,
       maxBuffer: 64 * 1024 * 1024, shell: LARK_SHELL,
@@ -124,16 +132,20 @@ function normalize(content) {
   return content
     .replace(/^---[\s\S]*?^---/m, ' ')               // 去 front-matter
     .replace(/<!--[\s\S]*?-->/g, ' ')                 // 去 HTML 注释
+    .replace(/\\?\[(?:block_?sep|content)\\?\]/gi, ' ') // 去飞书导出残留标记 [blocksep] / [content]（须在图片剥离之前，否则 alt 内残留会破坏图片匹配）
+    .replace(/addCriterion/g, ' ')                    // 去飞书导出残留标记 addCriterion
     .replace(/<cite\b([^>]*)><\/cite>/g, (_, tag) => { // 飞书引用 → 标题文字
       const m = tag.match(/title="([^"]*)"/);
       return m ? m[1] : ' ';
     })
     // ★ URL 整体剥离（含后续中文说明），只比文字内容。
     //   迁移后教程里的链接已从飞书改为 GitHub Release，若保留 URL 文本会全篇误报差异。
-    .replace(/https?:\/\/[^\s\)\（，。、]+(?:\s*[（(][^）)]*[）)])?/g, ' ')
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')         // 图片只留 alt
+    .replace(/https?:\/\/[^\s\)\（，。、"'\<>]+(?:\s*[（(][^）)]*[）)])?/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')          // 图片整体忽略（alt 已人工清洗，飞书原 alt 为 AI 长描述，不代表正文差异）
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')           // 链接只留文字
     .replace(/<\/?[a-zA-Z][^>]*>/g, ' ')              // 去所有 HTML/飞书标签
+    .replace(/\\?\[(?:block_?sep|content)\\?\]/gi, ' ') // 去飞书导出残留标记 [blocksep] / [content]
+    .replace(/addCriterion/g, ' ')                    // 去飞书导出残留标记 addCriterion
     .replace(/\{[^{}]*\}/g, ' ')                      // 去 JSON/YAML 片段
     .replace(/[`*_>#|-]/g, ' ')                       // 去 markdown 修饰符
     .replace(/\s+/g, '')                            // 去全部空白
@@ -254,18 +266,18 @@ if (report.failed.length) {
 
 if (report.changed || report.newDocs.length) {
   console.log('\n  → 有内容差异。处置方式：');
-  console.log('     ① 飞书为编辑台：技术人员在飞书改完，用本脚本 --apply 生成 GitHub 草稿，');
-  console.log('     ② 提交 PR，走 CI 六道闸，人工审阅后 merge → 官网自动更新；');
-  console.log('     ③ GitHub 版本比飞书新时属预期（迁移过渡期），以 GitHub 为准并反向同步飞书。');
+  console.log('     ① 飞书为编辑台：技术人员在飞书改完后，用本脚本抓回最新原文（.migration/<key>.raw）；');
+  console.log('     ② 人工审阅后执行 node scripts/convert-from-feishu.mjs .migration docs --only=<key> 生成/更新 GitHub 中文文档；');
+  console.log('     ③ 同步翻译英文版 docs/en/，提交 PR 走 CI 八道闸，合并到 main；官网发布保持锁止。');
   if (!APPLY) {
     console.log('\n  （本次为只读巡检，未写入任何文件）');
   }
 }
 
-// 巡检结果落盘，供 CI 差异检测使用
-fs.mkdirSync('site', { recursive: true });
-fs.writeFileSync('site/feishu-sync-report.json', JSON.stringify({
+// 巡检结果落盘到 release/（不写 site/：官网处于发布锁止状态，site/ 目录保持零改动）
+fs.mkdirSync('release', { recursive: true });
+fs.writeFileSync('release/feishu-sync-report.json', JSON.stringify({
   checkedAt: new Date().toISOString(),
   ...report,
 }, null, 2), 'utf8');
-console.log('\n  报告已写入 site/feishu-sync-report.json');
+console.log('\n  报告已写入 release/feishu-sync-report.json');

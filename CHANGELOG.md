@@ -8,6 +8,34 @@
 
 ## [Unreleased]
 
+### Added（2026-12-29 · 正式版/测试版双通道 + 英文文档 + 联动发布）
+
+- **正式版（Stable）飞书逐字节镜像落地**：GitHub 发布 7 个正式版 Release（共 69 个资产，全部 `draft=false, prerelease=false`）：
+  - 5 个机型驱动 Release：`driver-xr260d-k-v3.1.3.1099`（23 资产）、`driver-gs200-pro-v1.0.0.0`（3）、`driver-mc660-v303.19`（1）、`driver-apteo-v6.36.0.1749`（1）、`driver-epx-agilia-v9.4.0.33906`（8）
+  - `software-v2.0.6.4`（7 资产）与 `tutorials-v1.0`（26 资产）去草稿转为正式发布；修复旧 multipart 上传把封装字节写进资产的问题（远端体积比源文件大 ~440B），删除后以原始二进制流重传，远端大小与 SHA256 全部与飞书源一致
+  - 全部资产来自飞书云盘正式目录（公开索引 <https://gudecard.feishu.cn/wiki/OkujwHySWi9Oi6kwCyjcC7kfn0p>），仅规范资产名为 ASCII
+- **测试版（Beta）通道独立**：原 `driver-v1.0.1`（本机上传的封装测试包，安装器外壳未签名）改名 `beta-driver-v1.0.1`，保持 `draft=true` + `prerelease=true`，标题标注【测试版 BETA·非正式发布】；README/docs 下载入口禁止引用 beta（由资产闸与版本账本闸双重拦截）
+- **版本账本 v2 双通道**：`release/manifest.json` 升级 `manifestVersion: "2.0"`，`channels.stable` 登记每个资产的 `feishuToken/feishuPath/sha256/size/downloadUrl`，`channels.beta` 仅登记本地构建测试版；微软官方组件（.NET Framework 4 / Access Database Engine）按许可不转存并登记在 `excluded`
+- **中文文档补齐 7 篇**：4 篇通用 FAQ（`general/faq/general`、`card-feed`、`driver-install`、`ribbon-break`）、X 系列 FAQ、G 系列 FAQ、EPA 系列故障排查（`epa/troubleshooting`），新增 47 张操作截图（全站 302 张）；清理飞书导出残留（`blocksep`/`addCriterion` 等）；8 篇文档里的旧测试版驱动链接改到对应机型 stable Release
+- **英文文档 `docs/en/` 32 篇**：29 篇正文与中文内容文档一一对应（quickstart / advanced / troubleshooting / FAQ / 184 条故障码 / 打印规范）+ 3 篇系列索引；故障码表与中文版 184 条逐条对齐
+- **联动发布脚本 `scripts/release.mjs`**（长期工具）：`mirror`（飞书云盘 → 本地镜像缓存 `.release-cache/stable`，魔数+SHA256 校验，重建 manifest）→ `publish`（草稿 → 上传 → 校验 → 发布）→ `relink`（docs/README 链接对齐 stable tag）→ `verify`（manifest × GitHub × docs × 缓存全链路核对），支持 `--tag` / `--dry-run` / `--check` / `--offline`
+- **新增两道校验闸（CI 共九道）**：`scripts/validate-en.mjs`（英文文档覆盖度/元数据/纯净度/链接/数值与故障码一致）与 `release.mjs verify --offline`（版本账本闸），已接入 `.github/workflows/validate.yml`
+- **SDK 与后续迭代约定**：`docs/sdk/README.md` 固化 SDK 文档目录、Release 命名（`sdk-<平台>-v<版本>` / `beta-sdk-...`）与联动更新流程；`RELEASING.md` 更新为长期脚本流程
+
+### Changed
+
+- `scripts/sync-from-feishu.mjs`：抓取身份 `--as bot` → `--as user`（当前应用仅 user 授权可用）；映射 20 篇 → 27 篇；归一化剥离飞书导出残留标记并改进 URL/图片剥离；巡检报告改写到 `release/feishu-sync-report.json`（不写 `site/`，避免触碰官网锁止目录）。实测 27 篇：一致 19、公共区块已展开 8、差异 0、抓取失败 0
+- `scripts/validate-assets.mjs`、`scripts/validate-links.mjs` 重写为 manifest v2 双通道校验；`scripts/validate-structure.mjs` 支持 `type: faq`、`series: sdk`；全部中文文档 `source_of_truth` 统一为 `feishu`（镜像源），英文版为 `github`
+- `README.md` 重写：双通道规则表、资料一览（32 篇中文 + 32 篇英文 / 302 图 / 26 视频 / 184 故障码 / 7 个正式版 Release）、按机型教程表（含 FAQ）、正式版下载表、英文文档入口
+- `MIGRATION-STATUS.md` 更新为 2026-12-29 真实状态；`RELEASING.md` 改为 `scripts/release.mjs` 长期流程与九道闸说明
+- `.github/workflows/inspect-feishu.yml` 改为读取 `release/feishu-sync-report.json`
+
+### Fixed
+
+- 飞书大文件下载偶发把错误文本写成文件：`release.mjs mirror` 统一加魔数校验与 3 次重试，失败不入清单
+- 英文故障码表 65 条 `Error code` 全角冒号与 11 条 Reason 行尾残留中文「原因：」已清洗，现 184 条与中文完全一致
+- 英文文档 `mc660/troubleshooting.md` 一处图片扩展名错误（`.jpg` → `.png`）已修正
+
 ### Added
 - **教程图片全部落地**：255 张操作截图从飞书迁入本仓库，**255/255 成功、零失败**
   - 格式：213 PNG + 42 JPG，总计 125.6 MB，按机型分目录存放（`docs/<机型>/assets/`）

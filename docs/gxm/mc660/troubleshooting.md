@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [MC660]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 

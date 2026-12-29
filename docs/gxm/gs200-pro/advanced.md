@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [GS200_PRO]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -21,7 +21,7 @@ supersedes: null
 
 > **GoodCard软件——打印——打印机属性——首选项——工具**
 
-![图片展示了GS系列استفاستفاستف addCriterion](assets/YZTMbwueMo6hGhxpNjmcFdZ6ngh.png)
+![图片展示了GS系列استفاستفاستف ](assets/YZTMbwueMo6hGhxpNjmcFdZ6ngh.png)
 
 ### 打印颜色优化
 
@@ -45,7 +45,7 @@ supersedes: null
 
 **打开控制面板，打印机设备，右键GS200PRO点击打印机属性**
 
-![图片展示了Windows系统中“设备和打印机”界面，选中 addCriterion择了“Gudecard GS200PRO”打印机，右键菜单中“打印机属性”选项被红色框突出显示。该 addCriterion图片与文档中“GS200PRO网络安装教程（适用网线连接）”步骤②相关，对应操作为“打开控制面板，打印机设备，右键GS200PRO点击打印机属性”，此图直观呈现了该操作的界面位置，是后续设置IP端口等操作的前置步骤。](assets/RtjKbXSneo6sg6xGfZFcbt0knUe.png)
+![图片展示了Windows系统中“设备和打印机”界面，选中 择了“Gudecard GS200PRO”打印机，右键菜单中“打印机属性”选项被红色框突出显示。该 图片与文档中“GS200PRO网络安装教程（适用网线连接）”步骤②相关，对应操作为“打开控制面板，打印机设备，右键GS200PRO点击打印机属性”，此图直观呈现了该操作的界面位置，是后续设置IP端口等操作的前置步骤。](assets/RtjKbXSneo6sg6xGfZFcbt0knUe.png)
 
 **切换到端口，点击添加端口**
 

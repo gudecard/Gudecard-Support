@@ -1,7 +1,7 @@
 # 迁移状态台账
 
-> 本文件跟踪飞书 → GitHub 教程正文的迁移进度。
-> 最后更新：2026-12-24
+> 本文件跟踪飞书技术支持中心 ↔ GitHub `gudecard/Gudecard-Support` 的双源同步与双通道发布状态。
+> 最后更新：2026-12-29
 
 ---
 
@@ -9,103 +9,71 @@
 
 | 项 | 数量 | 状态 |
 |---|---|---|
-| 教程条目总数（对应官网 28 个条目） | 20 | ✅ 正文已全部迁入 |
-| 分区索引页 | 3 | ✅ 已建 |
-| 使用规范（卡片质量与打印规范） | 1 | ✅ 已迁入（正文完整） |
-| 教程正文真实文字 | 853 行 / 94,789 字符 | ✅ 已迁入 |
-| **图片资源** | **255 张** | ✅ **已迁移 255/255，零失败**（213 PNG + 42 JPG，125.6 MB，按机型分目录） |
-| **视频资源** | **26 个 mp4** | ✅ **已托管**（1,194 MB → `tutorials-v1.0` Release；6 个超限改 1080P 转码版） |
-| **软件包** | **9 个** | ✅ **已托管**（7 个自有 → `software-v2.0.6.4`；2 个微软组件走官方源） |
-| **飞书外链** | 26 → **0** | ✅ **已清零**（教程内容全部零登录可达） |
-| **故障代码表** | 184 个错误码 | ✅ **已迁入**（`docs/gxm/xr260d-k/error-codes.md`） |
-| **synced_reference 引用块** | **32 处** | ⛔ **待补全**（内容在飞书公共区块，需逐一抓取） |
+| 中文内容文档（教程 + FAQ + 故障排查 + 规范） | 29 篇（+ 3 篇系列索引 + SDK 目录约定） | ✅ 全部迁入 `docs/`，`source_of_truth: feishu`（镜像自飞书） |
+| 英文文档 `docs/en/` | 32 篇（29 篇正文 + 3 篇系列索引） | ✅ 与中文内容文档一一对应，`validate-en` 0 错误 0 警告 |
+| 图片资源 | 302 张（156.1 MB） | ✅ 全部落地 `docs/<series>/<model>/assets/`，孤儿图片 0 警告待复核 |
+| 教学视频 | 26 个（1,194 MB） | ✅ 托管于 `tutorials-v1.0`（stable，draft=false / prerelease=false） |
+| 正式版驱动 / 软件 | 43 个文件（36 驱动 + 7 软件） | ✅ 全部为飞书云盘逐字节镜像（SHA256 一致），镜像缓存 `.release-cache/stable/` |
+| **稳定版 Release（stable）** | **7 个 Release / 69 个资产** | ✅ 全部已发布并在线校验通过 |
+| **测试版 Release（beta）** | 1 个 Release / 3 个资产 | ✅ `beta-driver-v1.0.1`（本机封装 GXM/EPA/Cleanup），`draft=true` + `prerelease=true`，标题带【测试版 BETA·非正式发布】 |
+| 飞书外链（中文 docs 正文） | 0 | ✅ 教程/FAQ 全部零登录可达（相对链接 + GitHub Release 直链） |
+| 故障代码表 | 184 个错误码（35 章） | ✅ 中文 `docs/gxm/xr260d-k/error-codes.md` 与英文 `docs/en/.../error-codes.md` 逐条对齐 |
+| 飞书 ↔ GitHub 正文巡检 | 27 篇映射 | ✅ 一致 19 + 公共区块已展开 8，差异 0，抓取失败 0 |
+| 官网 `site/` | 未改动 | 🔒 发布锁止（`site/.publish-locked`），等王总明确批准 |
 
 ---
 
-## 二、迁移质量自检
+## 二、正式版 / 测试版双通道（2026-12-29 落地）
 
-| 检查 | 结果 |
+- **正式版唯一权威源 = 飞书**：公开资料索引 <https://gudecard.feishu.cn/wiki/OkujwHySWi9Oi6kwCyjcC7kfn0p> + 飞书云盘 6 个正式目录（`general/software`、`gxm/xr260d-k`、`gxm/gs200-pro`、`gxm/mc660`、`epa/apteo`、`epa/epx-agilia`）。GitHub Release 只做逐字节镜像（`release/manifest.json` `channels.stable`，含 `feishuToken/feishuPath/sha256/size`）。
+- **测试版 = 本机/团队构建**：原 GitHub `driver-v1.0.1` 是本机上传的封装测试版（安装器外壳未签名），已改名 `beta-driver-v1.0.1` 并设为 draft + prerelease，仅内部灰度，**不进任何 README / docs / 官网下载入口**；原 `driver-v1.0.1` 的旧文档链接已全部重链到对应机型 stable Release（见 `.migration/relink-stable-drivers.cjs` 一次性迁移记录）。
+- **stable Release 清单**（全部 `draft=false, prerelease=false`）：
+  - `driver-xr260d-k-v3.1.3.1099`（23 资产 / 826.2 MB）
+  - `driver-gs200-pro-v1.0.0.0`（3 / 64.0 MB）
+  - `driver-mc660-v303.19`（1 / 86.0 MB）
+  - `driver-apteo-v6.36.0.1749`（1 / 44.1 MB）
+  - `driver-epx-agilia-v9.4.0.33906`（8 / 953.6 MB）
+  - `software-v2.0.6.4`（7 / 133 MB）
+  - `tutorials-v1.0`（26 / 1,194 MB）
+- **修复记录**：旧上传脚本用 multipart 包装导致 software 7 个 + tutorials 26 个资产远端体积比源文件大 ~440B；已删除旧资产并以原始二进制流重传，远端大小与 SHA256 全部一致（`verify` 通过）。
+
+---
+
+## 三、联动更新工具（长期脚本，不再依赖 `.migration/`）
+
+| 工具 | 作用 |
 |---|---|
-| 死链 | 0 ✅ |
-| front-matter 完整性与 id 一致性 | 24/24 ✅ |
-| series 字段大小写统一 | ✅（gxm/epa/general） |
-| 孤立 blockquote 残留 | 0 ✅ |
-| 图片 alt 描述完整保留 | ✅（255 张全保留原描述） |
-| 飞书专有语法残留 | 已清理：callout / grid+column / cite / readonly-block / figure / source |
+| `scripts/release.mjs mirror` | 枚举飞书云盘正式目录 → 下载新增/变更文件到 `.release-cache/stable/` → 魔数 + SHA256 校验 → 重建 `release/manifest.json`（stable 通道，未登记新文件会被拦截） |
+| `scripts/release.mjs publish [--tag] [--dry-run]` | 缓存 → GitHub Release（草稿 → 上传 → 校验远端大小 → 发布）；已发布 Release 只读复核不可变；上传前校验本地 SHA256 |
+| `scripts/release.mjs relink [--check]` | docs / README 的 Release 下载链接按 manifest 对齐到正确 stable tag；拒绝 beta / 未登记链接 |
+| `scripts/release.mjs verify [--offline]` | manifest × GitHub Releases × docs 引用 × 本地缓存 SHA256 全链路核对 |
+| `scripts/sync-from-feishu.mjs` | 飞书 27 篇正文巡检（`--as user`，报告 `release/feishu-sync-report.json`） |
+| `scripts/convert-from-feishu.mjs` | 飞书原文 → 仓库 Markdown（`--only=<key>` 按需转换） |
+| `scripts/stable-mirror-map.cjs` | 飞书 token ↔ ASCII 资产名 ↔ Release 组映射 + `ROOTS` + `EXCLUDED`（微软组件按许可不转存） |
+| `scripts/validate-en.mjs` | 英文文档第 8 道闸（覆盖度 / 元数据 / 纯净度 / 链接 / 数值与故障码一致） |
+| `scripts/release.mjs verify --offline` | 第 9 道闸（版本账本闸） |
+
+> 发布规范（通道定义、镜像步骤、转正流程、SDK 约定、九道闸）见 [RELEASING.md](RELEASING.md)；SDK 文档约定见 [docs/sdk/README.md](docs/sdk/README.md)。
 
 ---
 
-## 三、飞书图片与视频下载（已解决）
+## 四、校验闸（CI `.github/workflows/validate.yml`，九道）
 
-### 实际根因（此前判断有误，已更正）
-
-**不是**「应用缺 drive 权限」。实测 `lark-cli auth scopes` 显示 `drive:file:download` **早已开通**
-（应用共 224 项 scope，含 `drive:file:upload`、`docs:document:export`、`wiki:node:read` 等）。
-
-真正原因有两层：
-1. **user 身份令牌过期 + DPoP 密钥丢失**
-   （`tokenStatus: expired` 2026-11-18、`refreshExpiresAt` 2026-11-25 失效、`dpopKeyStatus: missing`）
-2. **bot 身份没有 drive 权限** —— `drive:file:download` 只对 user 身份生效
-
-### 已执行的修复（2026-12-25）
-
-```bash
-# 设备码授权，重新绑定 user 身份并重建 DPoP 密钥
-lark-cli auth login --scope "drive:file:download,drive:file:readonly,drive:drive:readonly,docs:document.content:read,wiki:node:read" --no-wait --json
-lark-cli auth login --device-code <device_code>
-```
-
-授权结果：`Successfully authorized — drive:file:download, drive:file:readonly, drive:drive:readonly,
-docs:document.content:read, wiki:node:read`
-
-### 关键调用要点
-
-| 要点 | 说明 |
-|---|---|
-| **用 `drive +preview` 而非 `+download`** | `+download` 直连返回 HTTP 403；`+preview --type source_file` 正常 |
-| **必须 `--as user`** | bot 身份报 `99991672 Access denied`（drive scope 仅对 user 生效） |
-| **大文件需重试** | 偶发 `INTERNAL_ERROR received from peer`（HTTP/2 流中断），重试即成功 |
-| **超大文件改用转码版** | `--type mp4_1080p` / `mp4_720p`，体积远小于原文件，适合全球分发 |
-| **扩展名靠魔数判定** | 飞书原文不带文件名后缀，须用 `detect-filetype.mjs` 判真实类型 |
-
-### 遗留
-
-- 部分 MC660 / EPX300 视频在飞书报 `90003030 file no exist`（源文件已失效），须人工确认是否重制
+1. `validate-structure.mjs` — front-matter / id / series（含 sdk）/ type（含 faq）
+2. `validate-compliance.mjs` — 口径与违禁词
+3. `validate-secrets.mjs` — 凭据 / 内网地址 / 密钥
+4. `validate-links.mjs` — 零登录（docs 禁飞书链接）、相对链接存在、Release 直链 HEAD 200
+5. `validate-changelog.mjs` — `[Unreleased]` 留痕
+6. `validate-assets.mjs` — 双通道 manifest v2、镜像 SHA256/size、仅引用 stable
+7. `build-support-page.mjs` + `validate-render.mjs` — 支持页生成与保真（校验后还原 `site/`，官网保持锁止）
+8. `validate-en.mjs` — 英文文档覆盖度与数值/故障码一致性
+9. `release.mjs verify --offline` — 版本账本闸
 
 ---
 
-## 四、synced_reference 待补全（32 处）
+## 五、遗留与后续
 
-飞书教程中的部分章节引用了**公共文档** `ADZ8dfNYtoz5rRxvqNcc7A3vnyf` 的区块，
-这些内容在不同机型文档间复用（典型如"安装软件""制作模板""注意事项"三节）。
-
-**处理方案**（不需要额外权限，bot 已可读该公共文档）：
-
-1. 用 `lark-cli docs +fetch --doc ADZ8dfNYtoz5rRxvqNcc7A3vnyf --scope range
-   --start-block-id <block> --end-block-id <block>` 逐块取回
-2. 展开为该机型文档的正文内容，替换占位标记
-3. 已取回的公共文档全文缓存于 `.migration/syncblocks.json`（revision 1349，8,040 字符）
-
-> 优先补全 `gxm/gs200-pro`、`gxm/mc660`、`epa/apteo`、`epa/epx300-ep2` 四个机型
-> （synced 引用数最多：4 / 4 / 4 / 6），其余按需。
-
----
-
-## 五、后续步骤（按优先级）
-
-1. ⛔ **打通飞书下载权限** → 迁移 255 张图片 + 30 个视频
-2. ⛔ **补全 32 处 synced_reference**
-3. ⛔ **改写 49 条飞书外链** → GitHub 内部链接 / Release 链接
-4. ⬜ 实现 `scripts/` 下 6 个校验脚本，让 CI 真正跑起来
-5. ⬜ 生成 `site/support-page.html`，P2 单分区试点
-
----
-
-## 六、仓库与远端
-
-| 项 | 值 |
-|---|---|
-| 仓库 | `https://github.com/gudecard/Gudecard-Support`（public，默认分支 `main`） |
-| 本地 | `D:\AI\编程\Gudecard-Support\` |
-| 初始提交 | `fe06922` — 建立技术支持资料仓库骨架与同步治理基线（36 文件） |
-| 备注 | 2026-12-24 GitHub 用户名由 `Dalaowang66` 改为 `gudecard`，仓库自动转移，内容完整继承；仓库内与台账中的引用已全部更新 |
+- 🔒 **官网按王总要求未做任何改动**：`site/` 工作树保持干净，`site/.publish-locked` 锁止；`scripts/build-support-page.mjs` 已支持 FAQ/英文目录排除（生成校验后已还原），待王总批准后再切换分流与发布。
+- 🕐 定时同步：仓库侧已修复 `sync-from-feishu.mjs`（`--as user`、27 篇、报告写 `release/`）与 `inspect-feishu.yml` 读取路径；本机/云主机的定时巡检任务建议在持飞书 user 授权（lark-cli）的机器上配置（见交付说明）。
+- 🧩 SDK 目录与 Release 命名约定已固化在 `docs/sdk/README.md` 与 `RELEASING.md`，当前无 SDK 发布。
+- 📌 后续打印软件 / 驱动 / 迭代：飞书更新 → `stable-mirror-map.cjs` 登记 → `release.mjs mirror/publish/relink/verify` → 同步 `docs/` 与 `docs/en/` → 过九道闸 → PR 合入 `main`。

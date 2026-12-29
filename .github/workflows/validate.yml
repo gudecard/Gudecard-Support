@@ -41,3 +41,9 @@ jobs:
         run: |
           node scripts/build-support-page.mjs
           node scripts/validate-render.mjs
+
+      - name: ⑧ 英文文档闸 — docs/en 覆盖率 / 数值与资产一致性 / 故障码逐条对齐
+        run: node scripts/validate-en.mjs
+
+      - name: ⑨ 版本账本闸 — manifest × docs 引用 × stable/beta 双通道结构（离线，不联网）
+        run: node scripts/release.mjs verify --offline

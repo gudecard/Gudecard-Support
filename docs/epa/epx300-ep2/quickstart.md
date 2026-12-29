@@ -8,7 +8,7 @@ version: v1.0
 applies_to: [EPX300_EP2]
 last_reviewed: 2026-12-24
 review_cycle: 180
-source_of_truth: github
+source_of_truth: feishu
 supersedes: null
 ---
 
@@ -28,7 +28,7 @@ supersedes: null
 
 ## 安装驱动
 
-> 驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-v1.0.1/Gudecard.EPA.Printer.Win_driver_v1.0.1.exe
+> 驱动下载链接：https://github.com/gudecard/Gudecard-Support/releases/download/driver-epx-agilia-v9.4.0.33906/EPX_AGILIA_Win_Driver_Evolis_Premium_Suite_2_9.4.0.33906.exe
 
 ①点击下载驱动的链接下载**EPX300驱动**
 

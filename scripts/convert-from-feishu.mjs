@@ -36,9 +36,44 @@ const MAP = [
   ['agilia_quickstart',     'epa/agilia/quickstart.md',                    'AGILIA',          'epa',     'quickstart',      'ViJcwN3VniSHnJkRTqKchg4wnzg', 'AGILIA 快速使用教程'],
   ['agilia_advanced',       'epa/agilia/advanced.md',                      'AGILIA',          'epa',     'advanced',        'AsmPwKfu3ibH2Skrc7RcLZZqnrc', 'AGILIA 进阶使用教程'],
   ['agilia_trouble',        'epa/agilia/troubleshooting.md',               'AGILIA',          'epa',     'troubleshooting', 'M6u1wdffCiy4k7kcCWlcJMt3nr3', 'AGILIA 常见打印问题解决方法'],
+  // ── 2026-12-29 补齐的 7 篇（6 篇 FAQ + EPA 系列故障排查）──
+  ['faq_general',           'general/faq/general.md',                      '通用',            'general', 'faq',             'MxusdoaIUoZl1DxWg35c7UsVnNb', '通用FAQ'],
+  ['faq_x',                 'gxm/xr260d-k/faq.md',                         'XR260D_K',        'gxm',     'faq',             'JWm9wmiXWi4wW0kensScMmdFnjf', 'X系列FAQ'],
+  ['faq_g',                 'gxm/gs200-pro/faq.md',                        'GS200_PRO',       'gxm',     'faq',             'Nc3MwQuVAiP4oXkK4qZcFOKSnVc', 'G系列FAQ'],
+  ['faq_cardfeed',          'general/faq/card-feed.md',                    '通用',            'general', 'faq',             'ABIEwp7tgiBTT1k1oBKcHroqnic', '进卡失败/进不了卡'],
+  ['faq_driver',            'general/faq/driver-install.md',               '通用',            'general', 'faq',             'Ky3mwPRpJirGOokGB6jcgN5bn8g', '驱动安装失败/安装不上'],
+  ['faq_ribbon',            'general/faq/ribbon-break.md',                 '通用',            'general', 'faq',             'BzlRwFq8HiX8jPkWX5kcZy8Ln4z', '色带断裂'],
+  ['epa_troubleshoot',      'epa/troubleshooting.md',                      'EPA系列',         'epa',     'troubleshooting', 'Dwe4wd4DPiHIkTkLqAcc4aGrnoe', 'EPA系列故障排查'],
 ];
 
-const TODAY = process.env.MIGRATION_DATE || '2026-12-24';
+const TODAY = process.env.MIGRATION_DATE || '2026-12-29';
+
+// 仅转换指定 key（逗号分隔），避免重跑时覆盖已人工校订的旧文档
+const ONLY = (() => {
+  const a = process.argv.find((x) => x.startsWith('--only='));
+  return a ? new Set(a.slice('--only='.length).split(',').filter(Boolean)) : null;
+})();
+
+// 飞书链接 → GitHub 站内/Release 链接（FAQ 文档专用改写表）
+const REL = 'https://github.com/gudecard/Gudecard-Support/releases/download';
+const LINK_REWRITES = {
+  faq_cardfeed: [
+    ['https://gudecard.feishu.cn/wiki/Yfz6wtFldiSiTIkBuJkc80aHnyg#Ha0HdmdepobHEkxtmlCcjpmknee', '../../gxm/xr260d-k/troubleshooting.md#进卡盒进不了卡机器报错0205'],
+    ['https://gudecard.feishu.cn/wiki/VpRjwuCSTi6grZkwXnVcRE53nab#SXwhdDkYQoEl3QxwtlYcKAe3nJg', '../../gxm/gs200-pro/troubleshooting.md#进不了卡机器报错进卡错误'],
+  ],
+  faq_driver: [
+    ['https://gudecard.feishu.cn/wiki/Yfz6wtFldiSiTIkBuJkc80aHnyg#ZCrodJT5IozNEcxgUXSc82uyn9e', '../../gxm/xr260d-k/troubleshooting.md#驱动安装不上解决方法'],
+    ['https://gudecard.feishu.cn/wiki/VpRjwuCSTi6grZkwXnVcRE53nab#M4Lfddk7NojIs7x6pskci7nLnof', '../../gxm/gs200-pro/troubleshooting.md#驱动安装不上解决方法'],
+  ],
+  faq_ribbon: [
+    ['https://gudecard.feishu.cn/wiki/Yfz6wtFldiSiTIkBuJkc80aHnyg#KSlQdqqMZoSC66x8edBcI1eJnmh', '../../gxm/xr260d-k/troubleshooting.md#色带断裂机器报错out-of-film-05xx'],
+    ['https://gudecard.feishu.cn/wiki/VpRjwuCSTi6grZkwXnVcRE53nab#Cm1idaDbVo5RYPx4pLcc7uNqnqe', '../../gxm/gs200-pro/troubleshooting.md#色带断裂机器报错色带错误'],
+  ],
+  faq_x: [
+    ['https://gudecard.feishu.cn/file/Xm9gbxAJHoIv2AxXt64cuNUgnHb', `${REL}/driver-xr260d-k-v3.1.3.1099/XR260D-K_Backup_Driver_v3.1.2.1096_MPD-3042_half_grid_test.zip`],
+    ['https://gudecard.feishu.cn/file/C9CzbBZbKoIJYXxItFjc9bnanPh', `${REL}/driver-xr260d-k-v3.1.3.1099/XR260D-K_Backup_Driver_v3.1.3.1099_MPD-3190_half_grid.zip`],
+  ],
+};
 
 // ── 工具 ──
 const dec = (s) => s
@@ -167,8 +202,12 @@ function convert(raw, meta) {
       ? `\n\n<!-- 飞书内嵌视频 token: ${m[1]}（已收录至 tutorials-v1.0 Release）-->\n\n`
       : '\n';
   });
-  //    ② button 内含可见文字 → 保留文字，只去标签
-  c = c.replace(/<button[^>]*>([\s\S]*?)<\/button>/g, (_, inner) => inner);
+  //    ② button 内含可见文字 → 保留文字与链接；只去标签
+  c = c.replace(/<button([^>]*)>([\s\S]*?)<\/button>/g, (_, attrs, inner) => {
+    const src = attrs.match(/src="([^"]+)"/);
+    const clean = inner.replace(/<[^>]+>/g, '').trim();
+    return src ? `[${clean}](${dec(src[1])})` : clean;
+  });
   //    ③ 其余标签整体剥离
   c = c.replace(/<fragment\b[^>]*>/g, '').replace(/<\/fragment>/g, '');
   c = c.replace(/<img\b[^>]*\/?>/g, '').replace(/<\/img>/g, '');
@@ -185,6 +224,9 @@ function convert(raw, meta) {
   // 11) 去掉首行 H1（已由 front-matter title 承担）
   c = c.replace(/^#\s+.*\n+/, '');
 
+  // 12) 文档专用链接改写（飞书 wiki 锚点 / 附件 → GitHub 站内链接 / Release 资产）
+  for (const [from, to] of LINK_REWRITES[meta[0]] || []) c = c.split(from).join(to);
+
   return { body: c.trim(), synced, imgCount };
 }
 
@@ -192,7 +234,7 @@ function convert(raw, meta) {
 function buildDoc(meta, converted) {
   const [key, relPath, model, series, type, docId, title] = meta;
   const id = relPath.replace(/^docs\//, '').replace(/\.md$/, '');
-  const applies = model === 'GoodCard Studio' ? '[]' : `[${model}]`;
+  const applies = (model === 'GoodCard Studio' || model === '通用' || model === 'EPA系列') ? '[]' : `[${model}]`;
 
   const fm = [
     '---',
@@ -205,12 +247,12 @@ function buildDoc(meta, converted) {
     `applies_to: ${applies}`,
     `last_reviewed: ${TODAY}`,
     'review_cycle: 180',
-    'source_of_truth: github',
+    'source_of_truth: feishu',
     'supersedes: null',
     '---',
     '',
-    `<!-- 迁移自飞书文档 \`${docId}\`（${title}）。原始内容保留自飞书权威版本；`,
-    `     图片与视频资产待迁移到本仓库 Release（见 release/manifest.json）。`,
+    `<!-- 迁移自飞书文档 \`${docId}\`（${title}）。中文正文唯一权威源为飞书技术支持中心，本仓库为逐字节镜像；`,
+    `     图片与视频资产托管在本仓库 Release（见 release/manifest.json）。`,
     `     迁移日期：${TODAY} -->`,
     '',
   ].join('\n');
@@ -225,6 +267,7 @@ const assetsManifest = [];
 
 for (const meta of MAP) {
   const [key] = meta;
+  if (ONLY && !ONLY.has(key)) continue;
   const rawFile = path.join(RAW_DIR, `${key}.raw`);
   if (!fs.existsSync(rawFile)) { skipped++; report.push(`SKIP  ${key}（无 raw）`); continue; }
 
