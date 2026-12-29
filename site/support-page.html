@@ -1,6 +1,6 @@
 <div id="gd-support" class="gd-support" data-lang="zh" lang="zh-CN">
 <style>
-.gd-support{--gd-accent:#2563eb;--gd-cyan:#06b6d4;--gd-navy:#0b1d3d;--gd-ink:var(--color-base-content,#111827);--gd-muted:#64748b;--gd-line:rgba(15,23,42,.08);--gd-surface:var(--color-base-100,#fff);font-family:var(--font-body,var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif));color:var(--gd-ink);line-height:1.6;margin-bottom:-2.5rem;}
+.gd-support{--gd-accent:#1d4ed8;--gd-navy:#0b1f3f;--gd-ink:var(--color-base-content,#0f172a);--gd-muted:#64748b;--gd-line:#e2e9f3;--gd-surface:var(--color-base-100,#fff);--gd-canvas:#f5f7fb;font-family:var(--font-body,var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif));color:var(--gd-ink);line-height:1.6;margin-bottom:-2.5rem;background:var(--gd-canvas);}
 .gd-support *{box-sizing:border-box;}
 .gd-support p{margin:0;line-height:1.7;}
 .gd-support h1,.gd-support h2,.gd-support h3,.gd-support h4{margin:0;font-weight:inherit;line-height:1.25;}
@@ -8,7 +8,7 @@
 .gd-support li{margin:0;padding:0;}
 .gd-support a{color:inherit;text-decoration:none;}
 .gd-support strong{font-weight:700;}
-.gd-support img{max-width:100%;height:auto;border-radius:8px;}
+.gd-support img{max-width:100%;height:auto;border-radius:0;}
 .gd-support[data-lang="zh"] .gd-en{display:none !important;}
 .gd-support[data-lang="en"] .gd-zh{display:none !important;}
 .gd-support .gd-container{width:100%;max-width:1200px;margin-inline:auto;padding-inline:1rem;}
@@ -19,166 +19,175 @@
 article:has(.gd-support){max-width:none!important;padding:0!important;}
 article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!important;}
 
-/* ── Hero ── */
-.gd-hero{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 85% 10%,#164e8e 0%,transparent 55%),linear-gradient(145deg,#081528 0%,#0c2141 48%,#10345f 100%);color:#fff;padding:clamp(3.2rem,6vw,5.25rem) 0 clamp(3.2rem,6vw,5rem);}
-.gd-hero-field{position:absolute;inset:0;opacity:.8;background-image:repeating-radial-gradient(circle at 68% 42%,#ffffff08 0 1px,transparent 1px 64px),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;}
-.gd-hero-glow{position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(40% 55% at 72% 38%,rgba(56,189,248,.22),transparent 70%),radial-gradient(30% 45% at 15% 85%,rgba(37,99,235,.25),transparent 72%);}
-.gd-hero-flex{position:relative;z-index:2;}
-.gd-hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:2rem;align-items:center;}
-.gd-hero-copy{max-width:39rem;}
-.gd-hero-over{display:inline-flex;align-items:center;gap:.55rem;padding:.34rem .72rem;margin-bottom:1.05rem;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.05);font-family:var(--font-display,inherit);font-size:.7rem;font-weight:700;letter-spacing:.2em;color:#a9c8ff;}
-.gd-hero-dot{width:6px;height:6px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18);}
-.gd-hero-h1{font-family:var(--font-display,inherit);font-size:clamp(2.25rem,4.4vw,3.55rem);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.24);}
-.gd-hero-sub{margin-top:1rem;max-width:33rem;font-size:clamp(.98rem,1.3vw,1.08rem);line-height:1.75;color:rgba(219,234,254,.82);}
-.gd-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.9rem;}
-.gd-cta{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.55rem;border-radius:.65rem;font-size:.9rem;font-weight:650;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;}
-.gd-support .gd-cta-primary{color:#0b2545;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.16);}
-.gd-support .gd-cta-primary:hover{background:#eef6ff;transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.22);}
-.gd-support .gd-cta-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.32);background:rgba(255,255,255,.03);}
-.gd-support .gd-cta-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);}
-.gd-hero-stats{display:flex;flex-wrap:wrap;gap:1.75rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);}
-.gd-stat strong{display:block;font-family:var(--font-display,inherit);font-size:1.28rem;font-weight:800;line-height:1.1;color:#fff;letter-spacing:-.01em;}
-.gd-stat>span{display:block;margin-top:.25rem;font-size:.76rem;color:rgba(191,215,255,.62);}
-.gd-hero-visual{position:relative;height:310px;min-width:0;}
-.gd-vis-card{position:absolute;border-radius:1.1rem;}
-.gd-vis-card--a{right:2.8rem;top:2.5rem;width:250px;height:210px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);transform:rotate(7deg);}
-.gd-vis-card--b{right:.4rem;top:1.1rem;width:280px;height:225px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);transform:rotate(-5deg);}
-.gd-vis-card--main{right:1.5rem;top:50%;width:min(310px,92%);padding:1.35rem 1.35rem 1.1rem;background:linear-gradient(155deg,#ffffff 0%,#eef5ff 100%);color:#0b1d3d;transform:translateY(-50%) rotate(-2deg);box-shadow:0 26px 60px rgba(2,12,27,.42),0 2px 0 rgba(255,255,255,.7) inset;overflow:hidden;}
-.gd-vis-stripe{position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,#2563eb,#06b6d4);}
-.gd-vis-head{display:flex;align-items:center;justify-content:space-between;margin-top:.15rem;}
-.gd-vis-logo{font-family:var(--font-display,inherit);font-size:.72rem;font-weight:800;letter-spacing:.12em;color:#1d4ed8;}
-.gd-vis-badge{padding:.18rem .45rem;border-radius:.35rem;background:#eff6ff;color:#2563eb;font-family:var(--font-display,inherit);font-size:.55rem;font-weight:800;letter-spacing:.12em;}
-.gd-vis-title{margin-top:1.25rem;font-family:var(--font-display,inherit);font-size:1.3rem;font-weight:800;letter-spacing:-.01em;color:#0b1d3d;}
-.gd-vis-kicker{margin-top:.2rem;font-family:var(--font-display,inherit);font-size:.58rem;font-weight:700;letter-spacing:.18em;color:#94a3b8;}
-.gd-vis-rows{display:flex;flex-direction:column;gap:.42rem;margin-top:1rem;}
-.gd-vis-rows span{display:block;height:.42rem;border-radius:999px;background:#e2e8f0;}
-.gd-vis-rows span:nth-child(1){width:88%;background:#dbeafe;}
-.gd-vis-rows span:nth-child(2){width:66%;}
-.gd-vis-rows span:nth-child(3){width:76%;}
-.gd-vis-chips{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:1rem;}
-.gd-vis-chips span{padding:.22rem .5rem;border-radius:.4rem;background:#f1f5f9;border:1px solid #e2e8f0;font-family:var(--font-display,inherit);font-size:.58rem;font-weight:700;letter-spacing:.06em;color:#475569;}
-.gd-vis-foot{display:flex;align-items:center;gap:.4rem;margin-top:1rem;padding-top:.8rem;border-top:1px solid #e2e8f0;font-size:.66rem;font-weight:600;color:#64748b;}
-.gd-vis-pulse{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.14);}
+/* ── Hero：与官网 /support 同款官方产品横幅 + 工程场 ── */
+.gd-hero{position:relative;overflow:hidden;display:flex;min-height:clamp(24rem,34vw,35rem);margin-top:-2.5rem;background:linear-gradient(160deg,#0a1a31 0%,#0f2948 52%,#153f69 100%);color:#fff;}
+.gd-hero-field{position:absolute;inset:0;background-image:repeating-radial-gradient(circle at 62% 46%,#ffffff09 0 1px,transparent 1px 64px),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;}
+.gd-hero-glow{position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(42% 60% at 70% 38%,rgba(56,150,220,.28),transparent 70%),radial-gradient(34% 50% at 18% 82%,rgba(40,140,205,.2),transparent 72%);}
+.gd-hero-photo{position:absolute;top:0;bottom:0;right:0;width:47%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);}
+.gd-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% center;filter:saturate(.74) brightness(.78) contrast(1.05);}
+.gd-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,49,.98) 0%,rgba(11,29,54,.68) 36%,rgba(11,29,54,.3) 72%,rgba(9,24,46,.48) 100%);}
+.gd-hero-flex{position:relative;z-index:2;display:flex;align-items:center;width:100%;padding:clamp(3.4rem,5.5vw,5rem) 0;}
+.gd-hero-copy{max-width:35rem;}
+.gd-support .gd-hero-over{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem;font-family:var(--font-display,inherit);font-size:.74rem;font-weight:700;letter-spacing:.28em;color:rgba(255,255,255,.72);}
+.gd-hero-over::before{content:"";width:2.2rem;height:1px;background:rgba(255,255,255,.5);}
+.gd-support .gd-hero-h1{font-family:var(--font-display,inherit);font-size:clamp(2.3rem,4.6vw,3.75rem);font-weight:800;letter-spacing:-.01em;line-height:1.12;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.3);}
+.gd-support .gd-hero-sub{margin-top:1rem;max-width:29rem;font-size:clamp(1rem,1.35vw,1.125rem);line-height:1.7;color:rgba(232,241,252,.88);text-shadow:0 1px 12px rgba(0,0,0,.45);}
+.gd-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;margin-top:1.85rem;}
+.gd-cta{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.45rem;border-radius:.55rem;font-size:.9rem;font-weight:650;white-space:nowrap;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+.gd-support .gd-cta-primary{color:#0b2545;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.16);}
+.gd-support .gd-cta-primary:hover{background:#eef6ff;transform:translateY(-1px);}
+.gd-support .gd-cta-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.34);background:rgba(255,255,255,.04);}
+.gd-support .gd-cta-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.58);}
+.gd-support .gd-hero-note{margin-top:1.4rem;font-size:.77rem;line-height:1.6;letter-spacing:.01em;color:rgba(198,216,242,.62);}
 
-/* ── 吸顶索引栏 ── */
-.gd-index{position:sticky;top:65px;z-index:40;margin-inline:calc(50% - 50vw);background:rgba(255,255,255,.9);background:color-mix(in oklab,var(--gd-surface) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--gd-line);}
-.gd-index-in{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;min-height:3.75rem;padding-block:.55rem;}
-.gd-support .gd-index-brand{flex:0 0 auto;display:flex;align-items:center;gap:.6rem;color:var(--gd-ink);line-height:1.1;}
-.gd-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:1.9rem;height:1.9rem;border-radius:.55rem;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-family:var(--font-display,inherit);font-size:.92rem;font-weight:800;box-shadow:0 4px 12px rgba(37,99,235,.25);}
-.gd-support .gd-brand-text{display:flex;align-items:baseline;gap:.2rem;font-family:var(--font-display,inherit);font-size:.86rem;font-weight:800;letter-spacing:.02em;}
-.gd-support .gd-brand-text i{font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.2em;color:var(--gd-accent);margin-left:.4rem;}
-.gd-support .gd-index-list{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;flex:1 1 auto;min-width:0;}
-.gd-support .gd-index-link{display:inline-flex;align-items:center;gap:.38rem;padding:.42rem .72rem;border-radius:999px;font-size:.84rem;font-weight:600;color:var(--gd-ink);opacity:.62;white-space:nowrap;transition:background .2s ease,color .2s ease,opacity .2s ease;}
-.gd-support .gd-index-link i{font-style:normal;font-family:var(--font-display,inherit);font-size:.6rem;font-weight:800;letter-spacing:.04em;color:var(--gd-muted);}
-.gd-support .gd-index-link:hover{opacity:1;background:rgba(37,99,235,.06);color:var(--gd-accent);}
-.gd-support .gd-index-link:hover i{color:var(--gd-accent);}
-.gd-support .gd-index-link.active{opacity:1;background:rgba(37,99,235,.1);color:var(--gd-accent);}
-.gd-support .gd-index-link.active i{color:var(--gd-accent);}
-.gd-index-side{margin-left:auto;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;}
-.gd-support .gd-channel{display:inline-flex;align-items:center;gap:.4rem;padding:.34rem .65rem;border:1px solid var(--gd-line);border-radius:999px;background:rgba(15,23,42,.03);font-size:.72rem;font-weight:600;color:var(--gd-muted);white-space:nowrap;}
-.gd-support .gd-channel::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.14);}
-.gd-lang-switch{display:inline-flex;align-items:center;padding:2px;border-radius:999px;border:1px solid var(--gd-line);background:rgba(15,23,42,.04);}
-.gd-lang-btn{appearance:none;border:0;background:transparent;color:var(--gd-ink);font:inherit;font-size:.76rem;font-weight:600;padding:.28rem .68rem;border-radius:999px;cursor:pointer;line-height:1.35;opacity:.62;transition:all .2s ease;}
-.gd-lang-btn:hover{opacity:.9;}
-.gd-lang-btn.is-on{background:var(--gd-surface);color:var(--gd-accent);opacity:1;box-shadow:0 1px 4px rgba(15,23,42,.12);}
+/* ── 顶栏：面包屑 + 通道 + 中文/EN ── */
+.gd-index{position:sticky;top:65px;z-index:40;background:rgba(255,255,255,.93);background:color-mix(in oklab,#ffffff 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--gd-line);}
+.gd-index-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;min-height:3.4rem;padding-block:.45rem;}
+.gd-support .gd-crumb{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--font-display,inherit);font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--gd-accent);white-space:nowrap;}
+.gd-support .gd-crumb i{font-style:normal;font-weight:500;color:#9db3d1;}
+.gd-index-side{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}
+.gd-support .gd-channel{font-size:.74rem;font-weight:500;color:var(--gd-muted);white-space:nowrap;}
+.gd-lang-switch{display:inline-flex;align-items:center;border:1px solid #cfdaea;border-radius:.42rem;overflow:hidden;background:#fff;}
+.gd-lang-btn{appearance:none;border:0;background:transparent;color:#5b6b82;font:inherit;font-size:.74rem;font-weight:600;line-height:1.35;padding:.28rem .7rem;cursor:pointer;transition:background .18s ease,color .18s ease;}
+.gd-lang-btn + .gd-lang-btn{border-left:1px solid #cfdaea;}
+.gd-lang-btn:hover{color:var(--gd-accent);}
+.gd-lang-btn.is-on{background:var(--gd-accent);color:#fff;}
 
-/* ── 分区与资源面板 ── */
-.gd-support .gd-sec{padding:clamp(2.7rem,5vw,4rem) 0;}
-.gd-support .gd-sec + .gd-sec{border-top:1px solid rgba(15,23,42,.06);}
-.gd-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.75rem;}
-.gd-support .gd-overline{display:inline-flex;align-items:center;gap:.55rem;margin-bottom:.55rem;font-family:var(--font-display,inherit);font-size:.68rem;font-weight:700;letter-spacing:.18em;color:var(--gd-muted);}
-.gd-support .gd-overline b{display:inline-flex;align-items:center;justify-content:center;min-width:1.85rem;height:1.45rem;padding:0 .42rem;border-radius:999px;background:rgba(37,99,235,.1);color:var(--gd-accent);font-size:.68rem;font-weight:800;letter-spacing:.04em;}
-.gd-support .gd-sec-title{font-family:var(--font-display,inherit);font-size:clamp(1.55rem,2.5vw,2.05rem);font-weight:800;letter-spacing:-.02em;color:var(--gd-ink);}
-.gd-support .gd-sec-sub{margin-top:.42rem;font-size:.92rem;color:var(--gd-muted);}
-.gd-sec-actions{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;}
-.gd-sec-count{font-size:.76rem;font-weight:500;color:var(--gd-muted);}
-.gd-support .gd-more{display:inline-flex;align-items:center;gap:.38rem;padding:.48rem .9rem;border:1px solid var(--gd-line);border-radius:999px;background:var(--gd-surface);font-size:.8rem;font-weight:600;color:var(--gd-accent);box-shadow:0 2px 8px rgba(15,23,42,.04);transition:transform .2s ease,border-color .2s ease,background .2s ease;}
-.gd-support .gd-more:hover{background:#eff6ff;border-color:rgba(37,99,235,.28);transform:translateY(-1px);}
-.gd-support .gd-models{column-count:2;column-gap:1.1rem;}
-.gd-support .gd-model{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 1.1rem;padding:1.1rem 1.1rem 1.15rem;background:var(--gd-surface);border:1px solid var(--gd-line);border-radius:1.1rem;box-shadow:0 10px 28px rgba(15,23,42,.045);}
-.gd-model-head{display:flex;align-items:center;gap:.72rem;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid rgba(15,23,42,.06);}
-.gd-model-mark{display:inline-flex;align-items:center;justify-content:center;width:2.3rem;height:2.3rem;border-radius:.68rem;flex:0 0 auto;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1px solid rgba(37,99,235,.14);color:#1d4ed8;font-family:var(--font-display,inherit);font-size:.66rem;font-weight:800;letter-spacing:.02em;}
-.gd-model-info{min-width:0;}
-.gd-support .gd-model-title{font-size:.98rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--gd-ink);}
-.gd-model-count{display:block;margin-top:.14rem;font-size:.72rem;color:var(--gd-muted);}
-.gd-res-list{display:flex;flex-direction:column;gap:.28rem;}
-.gd-support .gd-cap{display:flex;align-items:center;gap:.7rem;padding:.62rem .58rem;border:1px solid transparent;border-radius:.78rem;background:transparent;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
-.gd-support .gd-cap:hover{background:#f4f8ff;border-color:rgba(37,99,235,.15);transform:translateX(2px);}
-.gd-cap-ico{display:inline-flex;align-items:center;justify-content:center;width:2.05rem;height:2.05rem;border-radius:.6rem;flex:0 0 auto;font-family:var(--font-display,inherit);font-size:.82rem;font-weight:800;background:#eff6ff;color:#2563eb;}
-.gd-t-advanced .gd-cap-ico{background:#f3e8ff;color:#7c3aed;}
-.gd-t-troubleshooting .gd-cap-ico{background:#fff7ed;color:#d97706;}
-.gd-t-faq .gd-cap-ico{background:#ecfdf5;color:#059669;}
-.gd-t-reference .gd-cap-ico{background:#f1f5f9;color:#475569;}
-.gd-t-standard .gd-cap-ico{background:#eef2ff;color:#4f46e5;}
-.gd-cap-main{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;}
-.gd-support .gd-cap h3{font-size:.88rem;font-weight:600;line-height:1.42;letter-spacing:-.005em;color:var(--gd-ink);}
-.gd-cap-meta{display:flex;align-items:center;gap:.35rem;margin-top:.18rem;font-size:.7rem;color:var(--gd-muted);}
-.gd-cap-meta::before{content:"";width:5px;height:5px;border-radius:50%;background:#93c5fd;}
-.gd-t-advanced .gd-cap-meta::before{background:#c4b5fd;}
-.gd-t-troubleshooting .gd-cap-meta::before{background:#fdba74;}
-.gd-t-faq .gd-cap-meta::before{background:#6ee7b7;}
-.gd-t-reference .gd-cap-meta::before{background:#94a3b8;}
-.gd-t-standard .gd-cap-meta::before{background:#a5b4fc;}
-.gd-cap-go{display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;border-radius:50%;flex:0 0 auto;font-size:0;color:#94a3b8;transition:background .2s ease,color .2s ease,transform .2s ease;}.gd-cap-go::before{content:"";width:.4rem;height:.4rem;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-.12rem;}
-.gd-support .gd-cap:hover .gd-cap-go{background:var(--gd-accent);color:#fff;transform:translateX(1px);}
+/* ── 文档站式布局：左侧目录 + 右侧正文 ── */
+.gd-layout{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:start;padding-top:clamp(2.2rem,4vw,3.2rem);padding-bottom:clamp(3rem,6vw,5rem);}
+.gd-rail{position:sticky;top:8.9rem;}
+.gd-support .gd-rail-title{display:flex;align-items:center;gap:.55rem;margin-bottom:.85rem;font-family:var(--font-display,inherit);font-size:.66rem;font-weight:700;letter-spacing:.2em;color:#8595ab;}
+.gd-rail-title span{font-size:.7rem;font-weight:600;letter-spacing:.08em;color:#a0aec0;}
+.gd-rail-nav{display:flex;flex-direction:column;border-left:1px solid #dbe4f0;}
+.gd-support .gd-rail-link{position:relative;display:flex;gap:.65rem;padding:.72rem .2rem .72rem 1rem;margin-left:-1px;border-left:2px solid transparent;line-height:1.35;transition:border-color .18s ease,background .18s ease;}
+.gd-rail-num{flex:0 0 auto;padding-top:.08rem;font-family:var(--font-display,inherit);font-size:.62rem;font-weight:700;letter-spacing:.06em;color:#9aabc1;transition:color .18s ease;}
+.gd-rail-label{display:flex;flex-direction:column;min-width:0;}
+.gd-support .gd-rail-label strong{font-size:.88rem;font-weight:650;color:#334155;transition:color .18s ease;}
+.gd-rail-desc{margin-top:.16rem;font-size:.7rem;line-height:1.4;color:#8fa0b5;}
+.gd-rail-short{display:none;}
+.gd-support .gd-rail-link:hover{background:linear-gradient(90deg,rgba(29,78,216,.045),transparent);}
+.gd-support .gd-rail-link:hover strong{color:var(--gd-accent);}
+.gd-support .gd-rail-link.active{border-left-color:var(--gd-accent);background:linear-gradient(90deg,rgba(29,78,216,.075),transparent);}
+.gd-support .gd-rail-link.active .gd-rail-num,.gd-support .gd-rail-link.active strong{color:var(--gd-accent);}
+.gd-rail-note{margin-top:1.75rem;padding-top:1.1rem;border-top:1px solid #dbe4f0;}
+.gd-rail-note-t{display:block;margin-bottom:.45rem;font-family:var(--font-display,inherit);font-size:.6rem;font-weight:700;letter-spacing:.16em;color:#9aabc1;}
+.gd-support .gd-rail-note p{font-size:.72rem;line-height:1.65;color:#7e8fa5;}
 
-/* ── 重要使用提示 ── */
-.gd-support .gd-tips-panel{display:flex;flex-direction:column;gap:1rem;}
-.gd-support .gd-alert{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:1rem;padding:1.35rem 1.5rem;border-radius:1.1rem;background:radial-gradient(120% 140% at 90% 0%,rgba(37,99,235,.5),transparent 55%),linear-gradient(135deg,#0a1930 0%,#102f56 62%,#174582 100%);color:#fff;box-shadow:0 16px 38px rgba(11,29,61,.18);}
-.gd-support .gd-alert::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);}
-.gd-alert-icon{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:2.35rem;height:2.35rem;border-radius:.72rem;flex:0 0 auto;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.42);color:#fbbf24;font-family:var(--font-display,inherit);font-size:1.2rem;font-weight:800;}
-.gd-alert-copy{position:relative;z-index:1;min-width:0;}
-.gd-alert-tag{display:inline-block;margin-bottom:.32rem;font-family:var(--font-display,inherit);font-size:.66rem;font-weight:700;letter-spacing:.16em;color:#fbbf24;}
-.gd-support .gd-alert-title{font-family:var(--font-display,inherit);font-size:clamp(1rem,1.7vw,1.18rem);font-weight:700;line-height:1.45;color:#fff;}
-.gd-alert-copy p{margin-top:.3rem;font-size:.86rem;line-height:1.7;color:rgba(219,234,254,.78);}
-.gd-alert-copy strong{color:#fff;font-weight:700;}
-.gd-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem;}
-.gd-rule{padding:1.15rem 1.25rem;background:var(--gd-surface);border:1px solid var(--gd-line);border-radius:1rem;box-shadow:0 8px 24px rgba(15,23,42,.04);}
-.gd-rule-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem;}
-.gd-rule-num{display:inline-flex;align-items:center;justify-content:center;min-width:1.95rem;height:1.5rem;padding:0 .38rem;border-radius:999px;background:#eff6ff;color:#2563eb;font-family:var(--font-display,inherit);font-size:.68rem;font-weight:800;}
-.gd-support .gd-rule h3{font-size:.95rem;font-weight:700;color:var(--gd-ink);}
-.gd-support .gd-rule-body p{font-size:.85rem;line-height:1.75;color:#475569;}
-.gd-support .gd-rule-body p + p{margin-top:.3rem;}
-.gd-support .gd-rule-body strong{color:var(--gd-ink);font-weight:700;}
+/* ── 分区标题 ── */
+.gd-main{min-width:0;}
+.gd-support .gd-sec{padding-bottom:clamp(2.6rem,4.5vw,3.75rem);}
+.gd-support .gd-sec + .gd-sec{padding-top:clamp(2.6rem,4.5vw,3.75rem);border-top:1px solid var(--gd-line);}
+.gd-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.gd-sec-lead{min-width:0;}
+.gd-support .gd-overline{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem;font-family:var(--font-display,inherit);font-size:.68rem;font-weight:700;letter-spacing:.17em;line-height:1.4;color:var(--gd-accent);}
+.gd-support .gd-overline span{display:inline-block;padding-right:.6rem;border-right:1px solid rgba(29,78,216,.25);letter-spacing:.06em;}
+.gd-support .gd-sec-title{font-family:var(--font-display,inherit);font-size:clamp(1.6rem,2.5vw,2.05rem);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:#0b1f3f;}
+.gd-support .gd-sec-sub{margin-top:.5rem;font-size:.9rem;line-height:1.65;color:var(--gd-muted);}
+.gd-sec-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-bottom:.15rem;}
+.gd-sec-count{font-size:.76rem;color:#8a99ad;white-space:nowrap;}
+.gd-support .gd-more{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:var(--gd-accent);white-space:nowrap;}
+.gd-support .gd-more span{display:inline-block;transition:transform .18s ease;}
+.gd-support .gd-more:hover{color:#123a9e;}
+.gd-support .gd-more:hover span{transform:translateX(3px);}
 
-.gd-support section[id]{scroll-margin-top:8.75rem;}
-@media(max-width:980px){.gd-hero-grid{grid-template-columns:1fr;}.gd-hero-visual{display:none;}}
-@media(max-width:820px){.gd-support .gd-models{column-count:1;}.gd-rules{grid-template-columns:1fr;}}
-@media(max-width:768px){.gd-index{top:0;}.gd-hero{padding:2.6rem 0 2.8rem;}.gd-hero-stats{gap:1.2rem;}.gd-index-side{margin-left:0;width:100%;justify-content:space-between;}.gd-sec-actions{width:100%;justify-content:space-between;}}
+/* ── 教程目录：统一的白色资料面板 + 双栏型号分组 ── */
+.gd-board{padding:clamp(1.15rem,2.2vw,1.85rem) clamp(1.05rem,2.4vw,2rem);background:var(--gd-surface);border:1px solid var(--gd-line);border-radius:1rem;box-shadow:0 1px 2px rgba(15,23,42,.025),0 18px 40px -32px rgba(15,23,42,.22);}
+.gd-support .gd-models{column-count:2;column-gap:clamp(1.5rem,3vw,2.6rem);column-rule:1px solid #e8eef6;}
+.gd-support .gd-model{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:1.45rem;}
+.gd-support .gd-model:last-child{margin-bottom:0;}
+.gd-model-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.35rem;padding-bottom:.55rem;border-bottom:1px solid #e3ebf5;}
+.gd-support .gd-model-title{display:flex;align-items:center;gap:.5rem;font-family:var(--font-display,inherit);font-size:.9rem;font-weight:700;letter-spacing:.01em;line-height:1.3;color:#0f2747;}
+.gd-model-title::before{content:"";flex:0 0 auto;width:3px;height:.82em;border-radius:2px;background:var(--gd-accent);}
+.gd-model-count{font-size:.7rem;color:#8a99ad;white-space:nowrap;letter-spacing:.01em;}
+.gd-res-list{display:flex;flex-direction:column;}
+.gd-support .gd-cap{display:flex;align-items:center;gap:.65rem;margin:0 -.45rem;padding:.56rem .45rem;border-radius:.5rem;transition:background .16s ease;}
+.gd-support .gd-cap:hover{background:#f3f7fd;}
+.gd-cap-main{flex:1 1 auto;min-width:0;}
+.gd-support .gd-cap h3{margin:0;font-family:var(--font-body,inherit);font-size:.865rem;font-weight:600;line-height:1.45;letter-spacing:0;color:#25364c;transition:color .16s ease;}
+.gd-support .gd-cap:hover h3{color:var(--gd-accent);text-decoration:none;}
+.gd-cap-type{flex:0 0 auto;padding:.1rem .42rem;border:1px solid #e2eaf4;border-radius:.28rem;background:#f7f9fc;font-size:.63rem;font-weight:600;line-height:1.5;color:#72849b;white-space:nowrap;}
+.gd-cap-go{flex:0 0 auto;width:.9rem;text-align:center;font-size:.82rem;color:#b3c0d1;transition:transform .16s ease,color .16s ease;}
+.gd-support .gd-cap:hover .gd-cap-go{color:var(--gd-accent);transform:translateX(2px);}
+
+/* ── 重要使用提示：深蓝提示条 + 白底 2×2 规范表 ── */
+.gd-support .gd-tips-panel{display:flex;flex-direction:column;gap:.95rem;}
+.gd-support .gd-notice{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:1rem;padding:1.35rem 1.6rem;border-radius:1rem;background:linear-gradient(125deg,#0a1b33 0%,#0f2b4f 58%,#153d69 100%);color:#fff;}
+.gd-notice::after{content:"";position:absolute;right:-4.5rem;top:-4.5rem;width:15rem;height:15rem;border-radius:50%;border:1px solid rgba(255,255,255,.09);pointer-events:none;}
+.gd-notice-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:2.15rem;height:2.15rem;border-radius:50%;border:1.5px solid rgba(251,191,36,.62);font-family:var(--font-display,inherit);font-size:1.05rem;font-weight:800;line-height:1;color:#fbbf24;}
+.gd-notice-copy{min-width:0;}
+.gd-notice-tag{display:block;margin-bottom:.25rem;font-family:var(--font-display,inherit);font-size:.63rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#fbbf24;}
+.gd-support .gd-notice-title{font-family:var(--font-display,inherit);font-size:clamp(1.02rem,1.6vw,1.16rem);font-weight:700;line-height:1.45;color:#fff;}
+.gd-notice-copy p{margin-top:.28rem;font-size:.855rem;line-height:1.72;color:rgba(213,228,247,.82);}
+.gd-notice-copy strong{color:#fff;font-weight:700;}
+.gd-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--gd-surface);border:1px solid var(--gd-line);border-radius:1rem;overflow:hidden;box-shadow:0 18px 40px -32px rgba(15,23,42,.22);}
+.gd-rule{padding:1.35rem 1.55rem 1.45rem;}
+.gd-rule:nth-child(odd){border-right:1px solid #e6edf6;}
+.gd-rule:nth-child(-n+2){border-bottom:1px solid #e6edf6;}
+.gd-rule-head{display:flex;align-items:baseline;gap:.65rem;margin-bottom:.5rem;}
+.gd-rule-num{font-family:var(--font-display,inherit);font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--gd-accent);}
+.gd-support .gd-rule h3{font-family:var(--font-display,inherit);font-size:.96rem;font-weight:700;color:#0f2747;}
+.gd-support .gd-rule-body p{font-size:.845rem;line-height:1.75;color:#556579;}
+.gd-support .gd-rule-body p + p{margin-top:.28rem;}
+.gd-support .gd-rule-body strong{font-weight:700;color:#1e293b;}
+
+.gd-support section[id]{scroll-margin-top:8.9rem;}
+
+/* ── 响应式 ── */
+@media(max-width:960px){
+  .gd-layout{display:block;padding-top:0;}
+  .gd-rail{position:static;margin:0 -1rem 1.5rem;padding:0 1rem;background:rgba(255,255,255,.94);border-bottom:1px solid var(--gd-line);}
+  .gd-support .gd-rail-title,.gd-rail-note{display:none;}
+  .gd-rail-nav{flex-direction:row;gap:.1rem;border-left:0;overflow-x:auto;scrollbar-width:none;}
+  .gd-rail-nav::-webkit-scrollbar{display:none;}
+  .gd-support .gd-rail-link{flex:0 0 auto;align-items:center;gap:.36rem;margin:0;padding:.8rem .55rem;border-left:0;border-bottom:2px solid transparent;}
+  .gd-rail-num{padding-top:0;}
+  .gd-rail-desc{display:none;}
+  .gd-support .gd-rail-link.active{border-left-color:transparent;border-bottom-color:var(--gd-accent);background:transparent;}
+  .gd-support .gd-rail-label strong{font-size:.84rem;}
+}
+@media(max-width:820px){
+  .gd-support .gd-models{column-count:1;}
+  .gd-rules{grid-template-columns:1fr;}
+  .gd-rule:nth-child(odd){border-right:0;}
+  .gd-rule:nth-child(-n+3){border-bottom:1px solid #e6edf6;}
+  .gd-rule:nth-child(4){border-bottom:0;}
+}
+@media(max-width:768px){
+  .gd-index{top:0;}
+  .gd-index-in{padding-right:3.6rem;}
+  .gd-hero{flex-direction:column;min-height:0;}
+  .gd-hero-flex{order:1;padding:2.9rem 0 2.7rem;}
+  .gd-hero-photo{display:none;}
+  .gd-support .gd-crumb{font-size:.64rem;letter-spacing:.1em;}
+  .gd-index-in{min-height:3.1rem;}
+  .gd-support section[id]{scroll-margin-top:7rem;}
+}
+@media(max-width:520px){
+  .gd-support .gd-crumb-brand{display:none;}
+  .gd-support .gd-channel{display:none;}
+  .gd-support .gd-rail-link{gap:.26rem;padding:.74rem .3rem;}
+  .gd-rail-num{font-size:.58rem;}
+  .gd-support .gd-rail-label strong{font-size:.8rem;}
+  .gd-rail-full{display:none;}
+  .gd-rail-short{display:inline;}
+  .gd-sec-actions{width:100%;justify-content:space-between;}
+}
 </style>
 <section class="gd-hero gd-bleed gd-bleed--hero">
 <div class="gd-hero-field" aria-hidden="true"></div>
 <div class="gd-hero-glow" aria-hidden="true"></div>
+<div class="gd-hero-photo" aria-hidden="true"><img src="/upload/banner3-ByMD.webp" alt="" width="1920" height="800" fetchpriority="high"></div>
 <div class="gd-hero-flex">
 <div class="gd-container">
-<div class="gd-hero-grid">
 <div class="gd-hero-copy">
-<p class="gd-hero-over"><span class="gd-hero-dot" aria-hidden="true"></span>TECHNICAL SUPPORT</p>
+<p class="gd-hero-over">TECHNICAL SUPPORT</p>
 <h1 class="gd-hero-h1"><span class="gd-zh">固得卡技术支持</span><span class="gd-en">Gudecard Technical Support</span></h1>
-<p class="gd-hero-sub"><span class="gd-zh">按打印机型号快速找到安装、使用、故障排查与打印规范。</span><span class="gd-en">Find setup guides, troubleshooting and printing standards for your printer model.</span></p>
+<p class="gd-hero-sub"><span class="gd-zh">按打印机型号查找安装、使用与故障排查教程。</span><span class="gd-en">Find setup, usage and troubleshooting guides for your printer model.</span></p>
 <div class="gd-hero-cta">
 <a href="#gxm" class="gd-cta gd-cta-primary"><span class="gd-zh">按型号查教程</span><span class="gd-en">Browse by model</span> <span aria-hidden="true">→</span></a>
 <a href="#tips" class="gd-cta gd-cta-ghost"><span class="gd-zh">使用规范</span><span class="gd-en">Printing standard</span></a>
 </div>
-<div class="gd-hero-stats">
-<div class="gd-stat"><strong>04</strong><span><span class="gd-zh">大分区</span><span class="gd-en">Sections</span></span></div>
-<div class="gd-stat"><strong><span class="gd-zh">28</span><span class="gd-en">28</span></strong><span><span class="gd-zh">篇教程</span><span class="gd-en">Guides</span></span></div>
-<div class="gd-stat"><strong>中 / EN</strong><span><span class="gd-zh">双语支持</span><span class="gd-en">Bilingual</span></span></div>
-</div>
-</div>
-<div class="gd-hero-visual" aria-hidden="true">
-<div class="gd-vis-card gd-vis-card--a"></div>
-<div class="gd-vis-card gd-vis-card--b"></div>
-<div class="gd-vis-card gd-vis-card--main">
-<div class="gd-vis-stripe"></div>
-<div class="gd-vis-head"><span class="gd-vis-logo">GUDECARD</span><span class="gd-vis-badge">SUPPORT</span></div>
-<div class="gd-vis-title"><span class="gd-zh">技术资料库</span><span class="gd-en">Technical Library</span></div>
-<div class="gd-vis-kicker">TECHNICAL LIBRARY</div>
-<div class="gd-vis-rows"><span></span><span></span><span></span></div>
-<div class="gd-vis-chips"><span>GXM</span><span>EPA</span><span>FAQ</span><span>GUIDE</span></div>
-<div class="gd-vis-foot"><span class="gd-vis-pulse"></span><span class="gd-zh">飞书知识库 · GitHub Docs</span><span class="gd-en">Feishu Wiki · GitHub Docs</span></div>
-</div>
-</div>
+<p class="gd-hero-note"><span class="gd-zh">中文教程托管于飞书知识库 · 英文文档位于 GitHub</span><span class="gd-en">Chinese guides on Feishu Wiki · English docs on GitHub</span></p>
 </div>
 </div>
 </div>
@@ -186,18 +195,9 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 <div class="gd-index">
 <div class="gd-container">
 <div class="gd-index-in">
-<span class="gd-index-brand">
-<span class="gd-brand-mark" aria-hidden="true">G</span>
-<span class="gd-brand-text"><span class="gd-zh">技术支持<i>SUPPORT</i></span><span class="gd-en">SUPPORT<i>GUDECARD</i></span></span>
-</span>
-<nav class="gd-index-list" aria-label="页面分区导航">
-<a class="gd-index-link" href="#general"><i>01</i><span class="gd-zh">通用支持</span><span class="gd-en">General</span></a>
-<a class="gd-index-link" href="#gxm"><i>02</i><span class="gd-zh">GXM 系列</span><span class="gd-en">GXM Series</span></a>
-<a class="gd-index-link" href="#epa"><i>03</i><span class="gd-zh">EPA 系列</span><span class="gd-en">EPA Series</span></a>
-<a class="gd-index-link" href="#tips"><i>04</i><span class="gd-zh">使用规范</span><span class="gd-en">Standard</span></a>
-</nav>
+<span class="gd-crumb"><span class="gd-crumb-brand">GUDECARD <i>/</i> </span>TECHNICAL SUPPORT</span>
 <div class="gd-index-side">
-<span class="gd-channel"><span class="gd-zh">国内 · 飞书知识库</span><span class="gd-en">International · GitHub Docs</span></span>
+<span class="gd-channel"><span class="gd-zh">中文频道 · 飞书知识库</span><span class="gd-en">EN channel · GitHub Docs</span></span>
 <div class="gd-lang-switch" role="group" aria-label="Language">
 <button type="button" class="gd-lang-btn is-on" data-gd-lang="zh" aria-pressed="true">中文</button>
 <button type="button" class="gd-lang-btn" data-gd-lang="en" aria-pressed="false">EN</button>
@@ -206,11 +206,50 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 </div>
 </div>
 </div>
-<div class="gd-container">
+<div class="gd-container gd-layout">
+<aside class="gd-rail" aria-label="页面目录">
+<p class="gd-rail-title">CONTENTS <span class="gd-zh">目录</span><span class="gd-en">Index</span></p>
+<nav class="gd-rail-nav">
+<a class="gd-index-link gd-rail-link active" href="#general">
+<span class="gd-rail-num">01</span>
+<span class="gd-rail-label">
+<strong class="gd-zh"><span class="gd-rail-full">通用支持</span><span class="gd-rail-short">通用支持</span></strong><strong class="gd-en"><span class="gd-rail-full">General Support</span><span class="gd-rail-short">General Support</span></strong>
+<span class="gd-rail-desc gd-zh">软件教程 · 常见故障</span><span class="gd-rail-desc gd-en">Software & common issues</span>
+</span>
+</a>
+<a class="gd-index-link gd-rail-link" href="#gxm">
+<span class="gd-rail-num">02</span>
+<span class="gd-rail-label">
+<strong class="gd-zh"><span class="gd-rail-full">GXM 系列</span><span class="gd-rail-short">GXM 系列</span></strong><strong class="gd-en"><span class="gd-rail-full">GXM Series</span><span class="gd-rail-short">GXM Series</span></strong>
+<span class="gd-rail-desc gd-zh">XR260D_K · GS200_PRO · MC660</span><span class="gd-rail-desc gd-en">XR260D_K · GS200_PRO · MC660</span>
+</span>
+</a>
+<a class="gd-index-link gd-rail-link" href="#epa">
+<span class="gd-rail-num">03</span>
+<span class="gd-rail-label">
+<strong class="gd-zh"><span class="gd-rail-full">EPA 系列</span><span class="gd-rail-short">EPA 系列</span></strong><strong class="gd-en"><span class="gd-rail-full">EPA Series</span><span class="gd-rail-short">EPA Series</span></strong>
+<span class="gd-rail-desc gd-zh">APTEO · EPX200 · EPX300 · AGILIA</span><span class="gd-rail-desc gd-en">APTEO · EPX200 · EPX300 · AGILIA</span>
+</span>
+</a>
+<a class="gd-index-link gd-rail-link" href="#tips">
+<span class="gd-rail-num">04</span>
+<span class="gd-rail-label">
+<strong class="gd-zh"><span class="gd-rail-full">重要使用提示</span><span class="gd-rail-short">使用提示</span></strong><strong class="gd-en"><span class="gd-rail-full">Printing Standard</span><span class="gd-rail-short">Standard</span></strong>
+<span class="gd-rail-desc gd-zh">卡片质量与打印规范</span><span class="gd-rail-desc gd-en">Card quality & printing standard</span>
+</span>
+</a>
+</nav>
+<div class="gd-rail-note">
+<span class="gd-rail-note-t">LANGUAGE CHANNEL</span>
+<p class="gd-zh">中文教程：飞书知识库<br>英文文档：GitHub docs/en</p>
+<p class="gd-en">Chinese guides: Feishu Wiki<br>English docs: GitHub docs/en</p>
+</div>
+</aside>
+<main class="gd-main">
 <section id="general" class="gd-sec">
 <div class="gd-sec-head">
-<div>
-<p class="gd-overline"><b>01</b>GENERAL</p>
+<div class="gd-sec-lead">
+<p class="gd-overline"><span>01</span>GENERAL</p>
 <h2 class="gd-sec-title"><span class="gd-zh">通用技术支持</span><span class="gd-en">General Support</span></h2>
 <p class="gd-sec-sub"><span class="gd-zh">打印软件教程、通用故障与下载入口</span><span class="gd-en">Software guides, common troubleshooting and download entry points</span></p>
 </div>
@@ -220,73 +259,50 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 <a class="gd-more gd-en" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/en/general" target="_blank" rel="noopener">View all <span aria-hidden="true">→</span></a>
 </div>
 </div>
+<div class="gd-board">
 <div class="gd-models gd-zh">
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">GC</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">GoodCard Studio</h4>
 <span class="gd-model-count">2 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/VFxHwh5Boi9z4Gk9LOqcfFCAnnf" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>GoodCard Studio 打印软件教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/VFxHwh5Boi9z4Gk9LOqcfFCAnnf" target="_blank" rel="noopener" title="GoodCard Studio 打印软件教程 · 飞书文档">
+<span class="gd-cap-main"><h3>GoodCard Studio 打印软件教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://gudecard.feishu.cn/wiki/H2N0wTMlsidLmUkYEqwcGKuYnwh" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>固得卡软件及打印常见故障</h3>
-<span class="gd-cap-meta">故障排查 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/H2N0wTMlsidLmUkYEqwcGKuYnwh" target="_blank" rel="noopener" title="固得卡软件及打印常见故障 · 飞书文档">
+<span class="gd-cap-main"><h3>固得卡软件及打印常见故障</h3></span>
+<span class="gd-cap-type">故障排查</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">GEN</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">通用</h4>
 <span class="gd-model-count">4 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-faq" href="https://gudecard.feishu.cn/wiki/ABIEwp7tgiBTT1k1oBKcHroqnic" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>进卡失败/进不了卡</h3>
-<span class="gd-cap-meta">常见问题 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/ABIEwp7tgiBTT1k1oBKcHroqnic" target="_blank" rel="noopener" title="进卡失败/进不了卡 · 飞书文档">
+<span class="gd-cap-main"><h3>进卡失败/进不了卡</h3></span>
+<span class="gd-cap-type">常见问题</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://gudecard.feishu.cn/wiki/Ky3mwPRpJirGOokGB6jcgN5bn8g" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>驱动安装失败/安装不上</h3>
-<span class="gd-cap-meta">常见问题 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Ky3mwPRpJirGOokGB6jcgN5bn8g" target="_blank" rel="noopener" title="驱动安装失败/安装不上 · 飞书文档">
+<span class="gd-cap-main"><h3>驱动安装失败/安装不上</h3></span>
+<span class="gd-cap-type">常见问题</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://gudecard.feishu.cn/wiki/MxusdoaIUoZl1DxWg35c7UsVnNb" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>通用FAQ</h3>
-<span class="gd-cap-meta">常见问题 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/MxusdoaIUoZl1DxWg35c7UsVnNb" target="_blank" rel="noopener" title="通用FAQ · 飞书文档">
+<span class="gd-cap-main"><h3>通用FAQ</h3></span>
+<span class="gd-cap-type">常见问题</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://gudecard.feishu.cn/wiki/BzlRwFq8HiX8jPkWX5kcZy8Ln4z" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>色带断裂</h3>
-<span class="gd-cap-meta">常见问题 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/BzlRwFq8HiX8jPkWX5kcZy8Ln4z" target="_blank" rel="noopener" title="色带断裂 · 飞书文档">
+<span class="gd-cap-main"><h3>色带断裂</h3></span>
+<span class="gd-cap-type">常见问题</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
@@ -295,80 +311,57 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 <div class="gd-models gd-en">
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">GC</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">GoodCard Studio</h4>
 <span class="gd-model-count">2 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/goodcard-studio/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>GoodCard Studio Installation &amp; User Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/goodcard-studio/quickstart.md" target="_blank" rel="noopener" title="GoodCard Studio Installation &amp; User Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>GoodCard Studio Installation &amp; User Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/goodcard-studio/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>GoodCard Studio &amp; Printing Common Issues</h3>
-<span class="gd-cap-meta">Troubleshooting · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/goodcard-studio/troubleshooting.md" target="_blank" rel="noopener" title="GoodCard Studio &amp; Printing Common Issues · GitHub Docs">
+<span class="gd-cap-main"><h3>GoodCard Studio &amp; Printing Common Issues</h3></span>
+<span class="gd-cap-type">Troubleshooting</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">GEN</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">General</h4>
 <span class="gd-model-count">4 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-faq" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/card-feed.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>Card Feed Failure / Card Not Feeding</h3>
-<span class="gd-cap-meta">FAQ · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/card-feed.md" target="_blank" rel="noopener" title="Card Feed Failure / Card Not Feeding · GitHub Docs">
+<span class="gd-cap-main"><h3>Card Feed Failure / Card Not Feeding</h3></span>
+<span class="gd-cap-type">FAQ</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/driver-install.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>Driver Installation Failure</h3>
-<span class="gd-cap-meta">FAQ · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/driver-install.md" target="_blank" rel="noopener" title="Driver Installation Failure · GitHub Docs">
+<span class="gd-cap-main"><h3>Driver Installation Failure</h3></span>
+<span class="gd-cap-type">FAQ</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/general.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>General FAQ</h3>
-<span class="gd-cap-meta">FAQ · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/general.md" target="_blank" rel="noopener" title="General FAQ · GitHub Docs">
+<span class="gd-cap-main"><h3>General FAQ</h3></span>
+<span class="gd-cap-type">FAQ</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/ribbon-break.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>Ribbon Break</h3>
-<span class="gd-cap-meta">FAQ · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/general/faq/ribbon-break.md" target="_blank" rel="noopener" title="Ribbon Break · GitHub Docs">
+<span class="gd-cap-main"><h3>Ribbon Break</h3></span>
+<span class="gd-cap-type">FAQ</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
+</div>
 </div>
 </div>
 </div>
 </section>
 <section id="gxm" class="gd-sec">
 <div class="gd-sec-head">
-<div>
-<p class="gd-overline"><b>02</b>GXM SERIES</p>
+<div class="gd-sec-lead">
+<p class="gd-overline"><span>02</span>GXM SERIES</p>
 <h2 class="gd-sec-title"><span class="gd-zh">GXM 系列技术支持</span><span class="gd-en">GXM Series Support</span></h2>
 <p class="gd-sec-sub"><span class="gd-zh">XR260D_K 系列 · GS200_PRO 系列 · MC660 热转印系列</span><span class="gd-en">XR260D_K · GS200_PRO · MC660 thermal transfer series</span></p>
 </div>
@@ -378,132 +371,88 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 <a class="gd-more gd-en" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/en/gxm" target="_blank" rel="noopener">View all <span aria-hidden="true">→</span></a>
 </div>
 </div>
+<div class="gd-board">
 <div class="gd-models gd-zh">
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">XR</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">XR260D_K</h4>
 <span class="gd-model-count">5 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/AhMOwYKYnipHifknGNZcFUd3nte" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>XR260D_K 系列快速使用教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/AhMOwYKYnipHifknGNZcFUd3nte" target="_blank" rel="noopener" title="XR260D_K 系列快速使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>XR260D_K 系列快速使用教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://gudecard.feishu.cn/wiki/Ii5twrMDbiztvckDP4Ncu2SBnyc" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>XR260D_K 系列进阶使用教程</h3>
-<span class="gd-cap-meta">进阶教程 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Ii5twrMDbiztvckDP4Ncu2SBnyc" target="_blank" rel="noopener" title="XR260D_K 系列进阶使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>XR260D_K 系列进阶使用教程</h3></span>
+<span class="gd-cap-type">进阶教程</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://gudecard.feishu.cn/wiki/Yfz6wtFldiSiTIkBuJkc80aHnyg" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>XR260D_K 系列常见故障解决方法</h3>
-<span class="gd-cap-meta">故障排查 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Yfz6wtFldiSiTIkBuJkc80aHnyg" target="_blank" rel="noopener" title="XR260D_K 系列常见故障解决方法 · 飞书文档">
+<span class="gd-cap-main"><h3>XR260D_K 系列常见故障解决方法</h3></span>
+<span class="gd-cap-type">故障排查</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://gudecard.feishu.cn/wiki/JWm9wmiXWi4wW0kensScMmdFnjf" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>X系列FAQ</h3>
-<span class="gd-cap-meta">常见问题 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/JWm9wmiXWi4wW0kensScMmdFnjf" target="_blank" rel="noopener" title="X系列FAQ · 飞书文档">
+<span class="gd-cap-main"><h3>X系列FAQ</h3></span>
+<span class="gd-cap-type">常见问题</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-reference" href="https://gudecard.feishu.cn/wiki/L6EuwtXDIi98jHka4UUc8mmenHe" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">#</span>
-<span class="gd-cap-main">
-<h3>XR260D_K 系列故障代码对照表</h3>
-<span class="gd-cap-meta">参考手册 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/L6EuwtXDIi98jHka4UUc8mmenHe" target="_blank" rel="noopener" title="XR260D_K 系列故障代码对照表 · 飞书文档">
+<span class="gd-cap-main"><h3>XR260D_K 系列故障代码对照表</h3></span>
+<span class="gd-cap-type">参考手册</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">GS</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">GS200_PRO</h4>
 <span class="gd-model-count">4 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/NpJ8wvCDQiYiaHkqWxDcJ6f9nFg" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>GS200PRO 快速使用教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/NpJ8wvCDQiYiaHkqWxDcJ6f9nFg" target="_blank" rel="noopener" title="GS200PRO 快速使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>GS200PRO 快速使用教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://gudecard.feishu.cn/wiki/Y4VZwQxijiA9SxkUqWucg6gVnve" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>GS200PRO 进阶使用教程</h3>
-<span class="gd-cap-meta">进阶教程 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Y4VZwQxijiA9SxkUqWucg6gVnve" target="_blank" rel="noopener" title="GS200PRO 进阶使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>GS200PRO 进阶使用教程</h3></span>
+<span class="gd-cap-type">进阶教程</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://gudecard.feishu.cn/wiki/VpRjwuCSTi6grZkwXnVcRE53nab" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>GS200PRO 常见故障解决方法</h3>
-<span class="gd-cap-meta">故障排查 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/VpRjwuCSTi6grZkwXnVcRE53nab" target="_blank" rel="noopener" title="GS200PRO 常见故障解决方法 · 飞书文档">
+<span class="gd-cap-main"><h3>GS200PRO 常见故障解决方法</h3></span>
+<span class="gd-cap-type">故障排查</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://gudecard.feishu.cn/wiki/Nc3MwQuVAiP4oXkK4qZcFOKSnVc" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>G系列FAQ</h3>
-<span class="gd-cap-meta">常见问题 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Nc3MwQuVAiP4oXkK4qZcFOKSnVc" target="_blank" rel="noopener" title="G系列FAQ · 飞书文档">
+<span class="gd-cap-main"><h3>G系列FAQ</h3></span>
+<span class="gd-cap-type">常见问题</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">MC</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">MC660</h4>
 <span class="gd-model-count">3 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/TwiXwp8uZinVxjkiZvCcPLdXnLb" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>MC660 快速使用教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/TwiXwp8uZinVxjkiZvCcPLdXnLb" target="_blank" rel="noopener" title="MC660 快速使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>MC660 快速使用教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://gudecard.feishu.cn/wiki/MjJAwLQ0FiTmLukjBescvt73nvf" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>MC660 进阶使用教程</h3>
-<span class="gd-cap-meta">进阶教程 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/MjJAwLQ0FiTmLukjBescvt73nvf" target="_blank" rel="noopener" title="MC660 进阶使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>MC660 进阶使用教程</h3></span>
+<span class="gd-cap-type">进阶教程</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://gudecard.feishu.cn/wiki/UTsKwnXMAiia23kooP7cYFnyncW" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>MC660 常见打印问题解决方法</h3>
-<span class="gd-cap-meta">故障排查 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/UTsKwnXMAiia23kooP7cYFnyncW" target="_blank" rel="noopener" title="MC660 常见打印问题解决方法 · 飞书文档">
+<span class="gd-cap-main"><h3>MC660 常见打印问题解决方法</h3></span>
+<span class="gd-cap-type">故障排查</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
@@ -512,139 +461,95 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 <div class="gd-models gd-en">
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">XR</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">XR260D_K</h4>
 <span class="gd-model-count">5 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>XR260D_K Series Quick Start Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/quickstart.md" target="_blank" rel="noopener" title="XR260D_K Series Quick Start Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>XR260D_K Series Quick Start Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>XR260D_K Series Advanced Guide</h3>
-<span class="gd-cap-meta">Advanced · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/advanced.md" target="_blank" rel="noopener" title="XR260D_K Series Advanced Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>XR260D_K Series Advanced Guide</h3></span>
+<span class="gd-cap-type">Advanced</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>XR260D_K Series Troubleshooting</h3>
-<span class="gd-cap-meta">Troubleshooting · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/troubleshooting.md" target="_blank" rel="noopener" title="XR260D_K Series Troubleshooting · GitHub Docs">
+<span class="gd-cap-main"><h3>XR260D_K Series Troubleshooting</h3></span>
+<span class="gd-cap-type">Troubleshooting</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/faq.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>X Series FAQ</h3>
-<span class="gd-cap-meta">FAQ · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/faq.md" target="_blank" rel="noopener" title="X Series FAQ · GitHub Docs">
+<span class="gd-cap-main"><h3>X Series FAQ</h3></span>
+<span class="gd-cap-type">FAQ</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-reference" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/error-codes.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">#</span>
-<span class="gd-cap-main">
-<h3>XR260D_K Series Error Code Reference</h3>
-<span class="gd-cap-meta">Reference · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/xr260d-k/error-codes.md" target="_blank" rel="noopener" title="XR260D_K Series Error Code Reference · GitHub Docs">
+<span class="gd-cap-main"><h3>XR260D_K Series Error Code Reference</h3></span>
+<span class="gd-cap-type">Reference</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">GS</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">GS200_PRO</h4>
 <span class="gd-model-count">4 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>GS200_PRO Series Quick Start Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/quickstart.md" target="_blank" rel="noopener" title="GS200_PRO Series Quick Start Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>GS200_PRO Series Quick Start Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>GS200PRO Advanced Driver Guide</h3>
-<span class="gd-cap-meta">Advanced · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/advanced.md" target="_blank" rel="noopener" title="GS200PRO Advanced Driver Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>GS200PRO Advanced Driver Guide</h3></span>
+<span class="gd-cap-type">Advanced</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>GS200PRO Series Troubleshooting</h3>
-<span class="gd-cap-meta">Troubleshooting · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/troubleshooting.md" target="_blank" rel="noopener" title="GS200PRO Series Troubleshooting · GitHub Docs">
+<span class="gd-cap-main"><h3>GS200PRO Series Troubleshooting</h3></span>
+<span class="gd-cap-type">Troubleshooting</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-faq" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/faq.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">?</span>
-<span class="gd-cap-main">
-<h3>G Series FAQ</h3>
-<span class="gd-cap-meta">FAQ · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/gs200-pro/faq.md" target="_blank" rel="noopener" title="G Series FAQ · GitHub Docs">
+<span class="gd-cap-main"><h3>G Series FAQ</h3></span>
+<span class="gd-cap-type">FAQ</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">MC</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">MC660</h4>
 <span class="gd-model-count">3 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>MC660 Series Quick Start Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/quickstart.md" target="_blank" rel="noopener" title="MC660 Series Quick Start Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>MC660 Series Quick Start Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>MC660 Advanced Driver Guide</h3>
-<span class="gd-cap-meta">Advanced · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/advanced.md" target="_blank" rel="noopener" title="MC660 Advanced Driver Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>MC660 Advanced Driver Guide</h3></span>
+<span class="gd-cap-type">Advanced</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>MC660 Series Troubleshooting</h3>
-<span class="gd-cap-meta">Troubleshooting · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/gxm/mc660/troubleshooting.md" target="_blank" rel="noopener" title="MC660 Series Troubleshooting · GitHub Docs">
+<span class="gd-cap-main"><h3>MC660 Series Troubleshooting</h3></span>
+<span class="gd-cap-type">Troubleshooting</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
+</div>
 </div>
 </div>
 </div>
 </section>
 <section id="epa" class="gd-sec">
 <div class="gd-sec-head">
-<div>
-<p class="gd-overline"><b>03</b>EPA SERIES</p>
+<div class="gd-sec-lead">
+<p class="gd-overline"><span>03</span>EPA SERIES</p>
 <h2 class="gd-sec-title"><span class="gd-zh">EPA 系列技术支持</span><span class="gd-en">EPA Series Support</span></h2>
 <p class="gd-sec-sub"><span class="gd-zh">APTEO 经济单面 · EPX200 高速单面 · EPX300 高速双面 · AGILIA 超清热转印</span><span class="gd-en">APTEO entry-level · EPX200 high-speed single-sided · EPX300 high-speed duplex · AGILIA ultra-HD thermal transfer</span></p>
 </div>
@@ -654,138 +559,94 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 <a class="gd-more gd-en" href="https://github.com/gudecard/Gudecard-Support/tree/main/docs/en/epa" target="_blank" rel="noopener">View all <span aria-hidden="true">→</span></a>
 </div>
 </div>
+<div class="gd-board">
 <div class="gd-models gd-zh">
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">AP</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">APTEO</h4>
 <span class="gd-model-count">2 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/IbEywdcViiQG1Ck1ZL3cemxCn2g" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>APTEO 快速使用教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/IbEywdcViiQG1Ck1ZL3cemxCn2g" target="_blank" rel="noopener" title="APTEO 快速使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>APTEO 快速使用教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://gudecard.feishu.cn/wiki/IycWwDfCgilgGWkkZZrcevoJnAd" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>APTEO 进阶使用教程</h3>
-<span class="gd-cap-meta">进阶教程 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/IycWwDfCgilgGWkkZZrcevoJnAd" target="_blank" rel="noopener" title="APTEO 进阶使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>APTEO 进阶使用教程</h3></span>
+<span class="gd-cap-type">进阶教程</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">E2</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">EPX200_ZN2</h4>
 <span class="gd-model-count">2 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/OZKiwSK9SieHZWkg5CIcmshHnye" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>EPX200 快速使用教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/OZKiwSK9SieHZWkg5CIcmshHnye" target="_blank" rel="noopener" title="EPX200 快速使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>EPX200 快速使用教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://gudecard.feishu.cn/wiki/E4rXwLwcdilCR6kc547cOaMZnIf" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>EPX200 进阶使用教程</h3>
-<span class="gd-cap-meta">进阶教程 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/E4rXwLwcdilCR6kc547cOaMZnIf" target="_blank" rel="noopener" title="EPX200 进阶使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>EPX200 进阶使用教程</h3></span>
+<span class="gd-cap-type">进阶教程</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">E3</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">EPX300_EP2</h4>
 <span class="gd-model-count">2 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/VDVGwmz2FiATTFkzPulc6Uq4nQD" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>EPX300 快速使用教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/VDVGwmz2FiATTFkzPulc6Uq4nQD" target="_blank" rel="noopener" title="EPX300 快速使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>EPX300 快速使用教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://gudecard.feishu.cn/wiki/Zb3jwJeseiWt4vkLdP5c96lRnG9" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>EPX300 进阶使用教程</h3>
-<span class="gd-cap-meta">进阶教程 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Zb3jwJeseiWt4vkLdP5c96lRnG9" target="_blank" rel="noopener" title="EPX300 进阶使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>EPX300 进阶使用教程</h3></span>
+<span class="gd-cap-type">进阶教程</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">AG</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">AGILIA</h4>
 <span class="gd-model-count">3 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://gudecard.feishu.cn/wiki/ViJcwN3VniSHnJkRTqKchg4wnzg" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>AGILIA 快速使用教程</h3>
-<span class="gd-cap-meta">快速上手 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/ViJcwN3VniSHnJkRTqKchg4wnzg" target="_blank" rel="noopener" title="AGILIA 快速使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>AGILIA 快速使用教程</h3></span>
+<span class="gd-cap-type">快速上手</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://gudecard.feishu.cn/wiki/AsmPwKfu3ibH2Skrc7RcLZZqnrc" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>AGILIA 进阶使用教程</h3>
-<span class="gd-cap-meta">进阶教程 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/AsmPwKfu3ibH2Skrc7RcLZZqnrc" target="_blank" rel="noopener" title="AGILIA 进阶使用教程 · 飞书文档">
+<span class="gd-cap-main"><h3>AGILIA 进阶使用教程</h3></span>
+<span class="gd-cap-type">进阶教程</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://gudecard.feishu.cn/wiki/M6u1wdffCiy4k7kcCWlcJMt3nr3" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>AGILIA 常见打印问题解决方法</h3>
-<span class="gd-cap-meta">故障排查 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/M6u1wdffCiy4k7kcCWlcJMt3nr3" target="_blank" rel="noopener" title="AGILIA 常见打印问题解决方法 · 飞书文档">
+<span class="gd-cap-main"><h3>AGILIA 常见打印问题解决方法</h3></span>
+<span class="gd-cap-type">故障排查</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">EPA</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">EPA系列</h4>
 <span class="gd-model-count">1 篇教程</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-troubleshooting" href="https://gudecard.feishu.cn/wiki/Dwe4wd4DPiHIkTkLqAcc4aGrnoe" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>EPA系列故障排查</h3>
-<span class="gd-cap-meta">故障排查 · 飞书文档</span>
-</span>
+<a class="gd-cap" href="https://gudecard.feishu.cn/wiki/Dwe4wd4DPiHIkTkLqAcc4aGrnoe" target="_blank" rel="noopener" title="EPA系列故障排查 · 飞书文档">
+<span class="gd-cap-main"><h3>EPA系列故障排查</h3></span>
+<span class="gd-cap-type">故障排查</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
@@ -794,137 +655,93 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 <div class="gd-models gd-en">
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">AP</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">APTEO</h4>
 <span class="gd-model-count">2 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/apteo/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>APTEO Series Quick Start Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/apteo/quickstart.md" target="_blank" rel="noopener" title="APTEO Series Quick Start Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>APTEO Series Quick Start Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/apteo/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>APTEO Advanced Driver Guide</h3>
-<span class="gd-cap-meta">Advanced · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/apteo/advanced.md" target="_blank" rel="noopener" title="APTEO Advanced Driver Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>APTEO Advanced Driver Guide</h3></span>
+<span class="gd-cap-type">Advanced</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">E2</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">EPX200_ZN2</h4>
 <span class="gd-model-count">2 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx200-zn2/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>EPX200 Series Quick Start Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx200-zn2/quickstart.md" target="_blank" rel="noopener" title="EPX200 Series Quick Start Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>EPX200 Series Quick Start Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx200-zn2/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>EPX200_ZN2 Advanced Driver Guide</h3>
-<span class="gd-cap-meta">Advanced · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx200-zn2/advanced.md" target="_blank" rel="noopener" title="EPX200_ZN2 Advanced Driver Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>EPX200_ZN2 Advanced Driver Guide</h3></span>
+<span class="gd-cap-type">Advanced</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">E3</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">EPX300_EP2</h4>
 <span class="gd-model-count">2 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx300-ep2/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>EPX300 Series Quick Start Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx300-ep2/quickstart.md" target="_blank" rel="noopener" title="EPX300 Series Quick Start Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>EPX300 Series Quick Start Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx300-ep2/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>EPX300_EP2 Advanced Driver Guide</h3>
-<span class="gd-cap-meta">Advanced · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/epx300-ep2/advanced.md" target="_blank" rel="noopener" title="EPX300_EP2 Advanced Driver Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>EPX300_EP2 Advanced Driver Guide</h3></span>
+<span class="gd-cap-type">Advanced</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">AG</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">AGILIA</h4>
 <span class="gd-model-count">3 guides</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-quickstart" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/quickstart.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">▶</span>
-<span class="gd-cap-main">
-<h3>AGILIA Series Quick Start Guide</h3>
-<span class="gd-cap-meta">Quick Start · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/quickstart.md" target="_blank" rel="noopener" title="AGILIA Series Quick Start Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>AGILIA Series Quick Start Guide</h3></span>
+<span class="gd-cap-type">Quick Start</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-advanced" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/advanced.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">✦</span>
-<span class="gd-cap-main">
-<h3>AGILIA Advanced Driver Guide</h3>
-<span class="gd-cap-meta">Advanced · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/advanced.md" target="_blank" rel="noopener" title="AGILIA Advanced Driver Guide · GitHub Docs">
+<span class="gd-cap-main"><h3>AGILIA Advanced Driver Guide</h3></span>
+<span class="gd-cap-type">Advanced</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
-<a class="gd-cap gd-t-troubleshooting" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>AGILIA Series Troubleshooting</h3>
-<span class="gd-cap-meta">Troubleshooting · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/agilia/troubleshooting.md" target="_blank" rel="noopener" title="AGILIA Series Troubleshooting · GitHub Docs">
+<span class="gd-cap-main"><h3>AGILIA Series Troubleshooting</h3></span>
+<span class="gd-cap-type">Troubleshooting</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 <div class="gd-model">
 <div class="gd-model-head">
-<span class="gd-model-mark" aria-hidden="true">EPA</span>
-<div class="gd-model-info">
 <h4 class="gd-model-title">EPA Series</h4>
 <span class="gd-model-count">1 guide</span>
 </div>
-</div>
 <div class="gd-res-list">
-<a class="gd-cap gd-t-troubleshooting" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/troubleshooting.md" target="_blank" rel="noopener">
-<span class="gd-cap-ico" aria-hidden="true">!</span>
-<span class="gd-cap-main">
-<h3>EPA Series Troubleshooting</h3>
-<span class="gd-cap-meta">Troubleshooting · GitHub Docs</span>
-</span>
+<a class="gd-cap" href="https://github.com/gudecard/Gudecard-Support/blob/main/docs/en/epa/troubleshooting.md" target="_blank" rel="noopener" title="EPA Series Troubleshooting · GitHub Docs">
+<span class="gd-cap-main"><h3>EPA Series Troubleshooting</h3></span>
+<span class="gd-cap-type">Troubleshooting</span>
 <span class="gd-cap-go" aria-hidden="true">→</span>
 </a>
+</div>
 </div>
 </div>
 </div>
@@ -938,11 +755,11 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 </div>
 </div>
 <div class="gd-tips-panel gd-zh">
-<div class="gd-alert">
-<div class="gd-alert-icon" aria-hidden="true">!</div>
-<div class="gd-alert-copy">
-<span class="gd-alert-tag">重要提示</span>
-<h3 class="gd-alert-title"><strong>因打印机原理的不可逆性，彩色打印完成后无法擦除。</strong></h3>
+<div class="gd-notice">
+<span class="gd-notice-icon" aria-hidden="true">!</span>
+<div class="gd-notice-copy">
+<span class="gd-notice-tag">重要提示</span>
+<h3 class="gd-notice-title"><strong>因打印机原理的不可逆性，彩色打印完成后无法擦除。</strong></h3>
 <p>任何情况下<strong>请不要用已经打印过的卡片再次打印</strong>，否则一定会导致卡片阻塞或色带断裂。</p>
 <p><strong>请务必悉知！</strong></p>
 </div>
@@ -989,11 +806,11 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 </div>
 </div>
 <div class="gd-tips-panel gd-en">
-<div class="gd-alert">
-<div class="gd-alert-icon" aria-hidden="true">!</div>
-<div class="gd-alert-copy">
-<span class="gd-alert-tag">Important Notice</span>
-<h3 class="gd-alert-title"><strong>Because of the irreversible nature of the printing process, colour printing cannot be erased once completed.</strong></h3>
+<div class="gd-notice">
+<span class="gd-notice-icon" aria-hidden="true">!</span>
+<div class="gd-notice-copy">
+<span class="gd-notice-tag">Important Notice</span>
+<h3 class="gd-notice-title"><strong>Because of the irreversible nature of the printing process, colour printing cannot be erased once completed.</strong></h3>
 <p>Under no circumstances <strong>re-print on a card that has already been printed</strong> — doing so will inevitably cause a card jam or a broken ribbon.</p>
 <p><strong>Please take note!</strong></p>
 </div>
@@ -1040,6 +857,7 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
 </div>
 </div>
 </section>
+</main>
 </div>
 <script>
 (function(){
@@ -1088,6 +906,8 @@ article:has(.gd-support)>nav,article:has(.gd-support)>header{display:none!import
   function upd(){
     var y=(window.scrollY||window.pageYOffset||0)+150,cur=0;
     secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+    // 最后一个分区在页面底部时永远够不到顶部阈值，触底直接高亮最后一项
+    if((window.scrollY||window.pageYOffset||0)+window.innerHeight>=document.documentElement.scrollHeight-4)cur=links.length-1;
     links.forEach(function(l,i){l.classList.toggle('active',i===cur);});
   }
   window.addEventListener('scroll',upd,{passive:true});upd();

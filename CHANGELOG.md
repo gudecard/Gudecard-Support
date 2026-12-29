@@ -15,7 +15,7 @@
 - 在 Halo 创建**未发布的自定义页面草稿** `support-bilingual-preview`（与线上 `/support` 同为单页体系，预览走 Halo 原生单页预览 `/preview/singlepages/support-bilingual-preview`，需已登录 Halo 后台；不发布、不绑定菜单、不改动锁止的官网 `/support`）
 - 页面样式改为基于官网主题底层样式：使用主题变量（`--color-base-content`、`--color-base-100`、`--font-display`、`--rounded-box`）与官网蓝 `#2563eb`，恢复全宽深色 Hero、吸顶分区索引和官网卡片质感；覆盖主题单页容器宽度并隐藏默认页面头，使草稿预览自带官网头部/页脚与字体
 - 停用 AI 页面工坊 iframe 预览方案：其预览外壳 `sandbox` 无 `allow-popups` / `allow-top-navigation` 导致教程卡片点击无反应，且 `themeLayout:false` 会丢失官网头部/页脚
-- 支持页整体视觉重构：首屏增加「技术资料库」视觉卡与数据指标；教程按型号面板双列排布，按文档类型区分图标、色系与标签；「重要使用提示」改为深色警示条 + 2×2 规范卡片，并删除尾部「相关文档 / 问题反馈 / 售后电话」区块
+- 支持页按官网产品页体系重做：复用官方 Hero 横幅图（`/upload/banner3-ByMD.webp`）与深蓝工程场，不再使用假卡片视觉；左侧文档目录 + 右侧白色资料面板（双栏型号分组、无彩色图标堆叠）；「重要使用提示」改为深蓝提示条 + 2×2 白底规范表，并删除尾部「相关文档 / 问题反馈 / 售后电话」区块
 
 ### Changed（2026-12-29 · 首页型号整合 + 视频在线联动）
 
