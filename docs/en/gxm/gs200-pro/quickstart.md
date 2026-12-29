@@ -21,8 +21,6 @@ translated_from: gxm/gs200-pro/quickstart.md
 > Installation video (CN): [GS200PRO Quick Start CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GS200PRO-QuickStart-CN.mp4)
 > English video: [GS200PRO Quick Start EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GS200PRO-QuickStart-EN.mp4)
 
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1GJcfzBEvt&spm_id_from=333.1387.homepage.video_card.click
-
 ## Installing the Driver
 
 > **Driver download: https://github.com/gudecard/Gudecard-Support/releases/download/driver-gs200-pro-v1.0.0.0/GS200PRO_Win_Driver_v1.0.0.0.zip**
@@ -71,8 +69,6 @@ translated_from: gxm/gs200-pro/quickstart.md
 > English video: [GS200PRO Cleaning EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GS200PRO-Cleaning-EN.mp4)
 
 > Printer cleaning notes: 1) clean the printer after every ribbon (once every 1000 cards for black ribbon). Cleaning as required extends printer life and prevents many cleaning-related problems. Cleaning is a mandatory maintenance step — Gudecard reserves the right to refuse warranty if the printer is not cleaned on schedule. 2) After opening a cleaning card, if there is too much cleaning fluid, wait 5–10 seconds for it to evaporate before inserting the card — but do not let the fluid fully evaporate. (Never drip cleaning fluid or other liquid into the machine — it will damage the mainboard or printhead.) 3) For automatic full-machine cleaning, clean front and back 4–6 times each time; for deep manual cleaning, clean the middle drive rollers and card-feed rollers 4–6 times. After cleaning, wait 5 minutes until the cleaning fluid has fully evaporated before printing. 4) New cleaning cards may be warped during shipping — flatten them under a book before use. If a new cleaning roller is very tacky, moisten it with alcohol to reduce tackiness before use.
-
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=16wcmznEYY&spm_id_from=333.1387.homepage.video_card.click
 
 ## Checking the Version
 

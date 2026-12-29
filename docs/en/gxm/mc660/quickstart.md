@@ -21,8 +21,6 @@ translated_from: gxm/mc660/quickstart.md
 > Installation video (CN): [MC660 Quick Start CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/MC660-QuickStart-CN.mp4)
 > English video: [MC660 Quick Start EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/MC660-QuickStart-EN.mp4)
 
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1QDPzzxEDs&spm_id_from=333.1387.homepage.video_card.click
-
 ## Installing the Driver
 
 > **Driver download: https://github.com/gudecard/Gudecard-Support/releases/download/driver-mc660-v303.19/MC660_Win_Driver_English_v303.19.zip**
@@ -96,8 +94,6 @@ translated_from: gxm/mc660/quickstart.md
 > English video: [MC660 Cleaning EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/MC660-Cleaning-EN.mp4)
 
 > Printer cleaning notes: 1) clean the printer after every ribbon (once every 1000 cards for black ribbon). Cleaning as required extends printer life and prevents many cleaning-related problems. Cleaning is a mandatory maintenance step — Gudecard reserves the right to refuse warranty if the printer is not cleaned on schedule. 2) After opening a cleaning card, if there is too much cleaning fluid, wait 5–10 seconds for it to evaporate before inserting the card — but do not let the fluid fully evaporate. (Never drip cleaning fluid or other liquid into the machine — it will damage the mainboard or printhead.) 3) For automatic full-machine cleaning, clean front and back 4–6 times each time; for deep manual cleaning, clean the middle drive rollers and card-feed rollers 4–6 times. After cleaning, wait 5 minutes until the cleaning fluid has fully evaporated before printing. 4) New cleaning cards may be warped during shipping — flatten them under a book before use. If a new cleaning roller is very tacky, moisten it with alcohol to reduce tackiness before use.
-
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1pcPszeEvM&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
 
 ## Checking the Version
 

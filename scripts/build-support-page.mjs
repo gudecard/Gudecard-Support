@@ -118,6 +118,13 @@ const SECTIONS = [
     more: 'https://github.com/gudecard/Gudecard-Support/tree/main/docs/epa' },
 ];
 
+// 型号展示顺序与飞书《技术资料索引》保持一致
+const MODEL_ORDER = {
+  general: ['GoodCard Studio', '通用'],
+  gxm: ['XR260D_K', 'GS200_PRO', 'MC660'],
+  epa: ['APTEO', 'EPX200_ZN2', 'EPX300_EP2', 'AGILIA', 'EPA系列'],
+};
+
 // ── 组装页面 ──
 const parts = [];
 const warnings = [];
@@ -131,7 +138,13 @@ for (const s of SECTIONS) {
   }
   if (!docs.length) warnings.push(`分区 ${s.id} 没有文档`);
 
-  const blocks = Object.entries(byModel).map(([model, list]) => {
+  const order = MODEL_ORDER[s.id] || [];
+  const blocks = Object.entries(byModel)
+    .sort((a, b) => {
+      const ia = order.indexOf(a[0]), ib = order.indexOf(b[0]);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    })
+    .map(([model, list]) => {
     const typeOrder = { quickstart: 0, advanced: 1, troubleshooting: 2, faq: 3, standard: 4 };
     list.sort((a, b) => (typeOrder[a.fm.type] ?? 9) - (typeOrder[b.fm.type] ?? 9));
     const items = list.map((d) => {

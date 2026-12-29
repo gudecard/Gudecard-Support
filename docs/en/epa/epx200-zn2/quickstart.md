@@ -20,8 +20,6 @@ translated_from: epa/epx200-zn2/quickstart.md
 
 > Installation video: [EPX200 Quick Start CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/EPX200-QuickStart-CN.mp4)
 
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1Cus36AEMq&spm_id_from=333.1387.homepage.video_card.click
-
 Loading a ribbon without a ribbon cassette: put the take-up end (empty) at the back, ribbon surface facing up, flatten the ribbon and align the ribbon gears with the gears inside the machine.
 
 ## Installing the Driver

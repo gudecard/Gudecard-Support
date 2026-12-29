@@ -8,6 +8,13 @@
 
 ## [Unreleased]
 
+### Changed（2026-12-29 · 首页型号整合 + 视频在线联动）
+
+- `README.md` 重写为面向客户的型号导航首页：按飞书《技术资料索引》框架组织（通用支持 → GXM：XR260D_K / GS200_PRO / MC660 → EPA：APTEO / EPX200_ZN2 / EPX300_EP2 / AGILIA → 下载 → 视频教程），移除内部双通道规则、测试版、发布锁止、逐字节镜像等运营表述与宣传口号
+- **视频在线联动**：中文 6 篇教程 12 处飞书 B 站内嵌 iframe 统一为标准 B 站观看链接（`https://www.bilibili.com/video/BV.../`，补齐飞书省略的 `BV` 前缀）；`README.md` 新增按型号/主题索引的 B 站在线观看 + 中英文视频下载对照表；英文 `docs/en` 移除 B 站链接（国外官方 YouTube 视频源尚未建立，不引用未核实链接，英文视频仍直接从 `tutorials-v1.0` 下载）
+- `scripts/convert-from-feishu.mjs` 同步把飞书 B 站 iframe 转为规范 B 站观看链接；`scripts/sync-from-feishu.mjs` 归一化忽略新增观看标签，保持飞书巡检 0 差异；`scripts/validate-links.mjs` 外链白名单补充 `space.bilibili.com` / `www.bilibili.com` / YouTube 域名
+- `scripts/build-support-page.mjs` 各系列型号展示顺序对齐飞书框架（XR260D_K → GS200_PRO → MC660；APTEO → EPX200_ZN2 → EPX300_EP2 → AGILIA → EPA系列），仅用于生成校验，官网 `site/` 保持锁止未改动
+
 ### Added（2026-12-29 · 正式版/测试版双通道 + 英文文档 + 联动发布）
 
 - **正式版（Stable）飞书逐字节镜像落地**：GitHub 发布 7 个正式版 Release（共 69 个资产，全部 `draft=false, prerelease=false`）：

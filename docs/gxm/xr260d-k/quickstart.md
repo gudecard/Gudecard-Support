@@ -20,7 +20,7 @@ supersedes: null
 > 安装视频中文版：[XR260D_K系列快速使用指导CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/XR260DK-QuickStart-CN.mp4)
 > English video：[XR260D_K系列快速使用指导EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/XR260DK-QuickStart-EN.mp4)
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=1o5rzB6E1B&share_source=copy_web&vd_source=535260109c4dfb9662941f0969babd83
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1o5rzB6E1B/)
 
 ## 安装驱动
 
@@ -63,7 +63,7 @@ supersedes: null
 
 > 教程视频：[goodcard软件使用教程CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-CN.mp4)
 > English video：[goodcard软件使用教程EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-EN.mp4)
-**视频教程**：https://player.bilibili.com/player.html?bvid=1RU9aB7EtP&share_source=copy_web
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1RU9aB7EtP/)
 
 ## 注意事项
 
@@ -85,7 +85,7 @@ supersedes: null
 > 3、执行整机自动清洁建议每次正反面清洁4-6次；执行深度手动清洁建议对中部传动轮和进卡轮进行4-6次深度清洁；清洁完成后必须等待5分钟后机器内清洁液完全挥发后再打印；
 > 4、新的清洁卡运输过程中可能会弯曲，可用书本或其他物品压直后使用；新的清洁轮若很粘时可以用酒精湿润降低粘性后使用。
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=1Q2FYzFECJ&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1Q2FYzFECJ/)
 
 ### 自动清洁
 

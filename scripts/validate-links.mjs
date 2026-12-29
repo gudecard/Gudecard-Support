@@ -14,7 +14,8 @@ import path from 'node:path';
 const ALLOWED_DOMAINS = new Set([
   'github.com', 'raw.githubusercontent.com',
   'gudecard.com', 'www.gudecard.com',
-  'player.bilibili.com', 'bilibili.com',
+  'player.bilibili.com', 'bilibili.com', 'space.bilibili.com', 'www.bilibili.com',
+  'www.youtube.com', 'youtube.com', 'youtu.be',
   'creativecommons.org',
   'gudecard.github.io',
   'dotnet.microsoft.com', 'www.microsoft.com',

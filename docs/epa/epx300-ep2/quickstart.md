@@ -20,7 +20,7 @@ supersedes: null
 > 安装视频中文版：[EPX300快速使用指导CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/EPX300-QuickStart-CN.mp4)
 > English video：[EPX300快速使用指导EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/EPX300-QuickStart-EN.mp4)
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=1kSht6hEUx&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1kSht6hEUx/)
 
 无色带架色带安装方法回收端（空）放后面，色带面朝上，色带整理平整，
 
@@ -78,7 +78,7 @@ supersedes: null
 
 > 清洁打印机注意事项：1、每打印完一卷色带必须清洁打印机（黑色带打印1000张清洁一次），按照要求清洁可有效延长打印机使用寿命和解决诸多因未清洁导致的问题，清洁打印机为必须的保养步骤，如未按时清洁打印机固得卡有权拒绝保修；2、清洁卡拆开后若清洁液太多须等待清洁液挥发5-10秒在插入机器清洁，但不能使清洁液完全挥发（注意清洁液或其他液体都不能滴入机器，否则会造成打印机核心件主板/打印头损坏）；3、执行整机自动清洁建议每次正反面清洁4-6次；执行深度手动清洁建议对中部传动轮和进卡轮进行4-6次深度清洁；清洁完成后必须等待5分钟后机器内清洁液完全挥发后再打印；4、新的清洁卡运输过程中可能会弯曲，可用书本或其他物品压直后使用；新的清洁轮若很粘时可以用酒精湿润降低粘性后使用。
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=1sCJy6nEL5&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1sCJy6nEL5/)
 
 ![这是EPX300打印机的分步清洁维护操作图示，共标注10个带有序号的清洁步骤：1.取出机器中的卡片；2.将色带取出并关闭上盖；3.将卡片厚度调到最右边；4.双击电源键，开始清洁准备；5.取出T型清洁卡，插入进卡槽启动自动清洁；6.清洁过程中灯光保持持续闪烁；7.将粘尘卡从进卡口插入，带粘性的一面朝上，清洁完成后从出卡口自动退出；8.切断机器电源，按指示向上提升打开打印头保护盖；9.取出一根酒精棉棒，轻轻擦拭打印头；10.擦拭完成后待片刻，关闭打印头保护盖，将色带和卡片放回机器即可继续打印任务，对应文档中的维护清洁章节内容。](assets/RCChbaM6ooc7TNxrbZrcSPconid.png)
 

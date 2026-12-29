@@ -19,7 +19,7 @@ supersedes: null
 
 > 安装视频链接：[EPX200快速使用指导CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/EPX200-QuickStart-CN.mp4)
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=1Cus36AEMq&spm_id_from=333.1387.homepage.video_card.click
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1Cus36AEMq/)
 
 无色带架色带安装方法回收端（空）放后面，色带面朝上，色带整理平整，色带齿轮和机器内齿轮对应放入即可
 

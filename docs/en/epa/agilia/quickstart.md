@@ -21,8 +21,6 @@ translated_from: epa/agilia/quickstart.md
 > Installation video (CN): [AGILIA Quick Start CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-QuickStart-CN.mp4)
 > English video: [AGILIA Quick Start EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-QuickStart-EN.mp4)
 
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=11vQ2BiE7e&spm_id_from=333.1387.homepage.video_card.click
-
 > **Setting the machine screen language (Chinese)**
 
 ![Settings screen](../../../epa/agilia/assets/EHvabZHTUoWfBmxUitNcCV90nkc.png)
@@ -79,8 +77,6 @@ After setting, click **Synchronise settings to printer**.
 
 > Cleaning video (CN): [AGILIA Cleaning CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-Cleaning-CN.mp4)
 > English video: [AGILIA Cleaning EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-Cleaning-EN.mp4)
-
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=12tRQB4EpA&spm_id_from=333.1387.homepage.video_card.click
 
 ![Cleaning](../../../epa/agilia/assets/QqY8b5eUiofHg4xU0KgcyR71nTc.png)
 

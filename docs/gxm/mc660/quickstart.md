@@ -20,7 +20,7 @@ supersedes: null
 > 安装视频中文版：[MC660快速使用指导_CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/MC660-QuickStart-CN.mp4)
 > English video：[MC660快速使用指导_EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/MC660-QuickStart-EN.mp4)
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=1QDPzzxEDs&spm_id_from=333.1387.homepage.video_card.click
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1QDPzzxEDs/)
 
 ## 安装驱动
 
@@ -91,7 +91,7 @@ supersedes: null
 
 > 清洁打印机注意事项：1、每打印完一卷色带必须清洁打印机（黑色带打印1000张清洁一次），按照要求清洁可有效延长打印机使用寿命和解决诸多因未清洁导致的问题，清洁打印机为必须的保养步骤，如未按时清洁打印机固得卡有权拒绝保修；2、清洁卡拆开后若清洁液太多须等待清洁液挥发5-10秒在插入机器清洁，但不能使清洁液完全挥发（注意清洁液或其他液体都不能滴入机器，否则会造成打印机核心件主板/打印头损坏）；3、执行整机自动清洁建议每次正反面清洁4-6次；执行深度手动清洁建议对中部传动轮和进卡轮进行4-6次深度清洁；清洁完成后必须等待5分钟后机器内清洁液完全挥发后再打印；4、新的清洁卡运输过程中可能会弯曲，可用书本或其他物品压直后使用；新的清洁轮若很粘时可以用酒精湿润降低粘性后使用。
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=1pcPszeEvM&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV1pcPszeEvM/)
 
 ## 版本确认
 

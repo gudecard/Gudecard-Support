@@ -20,7 +20,7 @@ supersedes: null
 > 安装视频中文版：[Agilia快速使用指导CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-QuickStart-CN.mp4)
 > English video：[Agilia快速使用指导EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-QuickStart-EN.mp4)
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=11vQ2BiE7e&spm_id_from=333.1387.homepage.video_card.click
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV11vQ2BiE7e/)
 
 > **机器屏幕语言（中文）设置**
 
@@ -78,7 +78,7 @@ supersedes: null
 > 清洁视频中文版：[Agilia清洁维护CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-Cleaning-CN.mp4)
 > English video：[Agilia清洁维护EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/Agilia-Cleaning-EN.mp4)
 
-**视频教程**：https://player.bilibili.com/player.html?bvid=12tRQB4EpA&spm_id_from=333.1387.homepage.video_card.click
+**视频教程**：[▶ 在 B 站观看](https://www.bilibili.com/video/BV12tRQB4EpA/)
 
 ![这张图片是AGILIA打印机的清洁维护操作步骤图解，共15项操作，从左到右、从上到下依次排列。每项操作配有对应实景图和明确步骤说明：需连续点击两遍电源键启动，待屏幕显示清洁程序后，打开进盒取卡，设置进卡厚度，后续按指引处理色带、转印膜、打印头等部件，操作过程中需插入清洁长卡、防尘卡，完成后按返回键退出清洁流程，整个清洁操作无需额外复杂操作，按图解逐步完成即可。](assets/QqY8b5eUiofHg4xU0KgcyR71nTc.png)
 

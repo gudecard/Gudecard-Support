@@ -21,8 +21,6 @@ translated_from: epa/epx300-ep2/quickstart.md
 > Installation video (CN): [EPX300 Quick Start CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/EPX300-QuickStart-CN.mp4)
 > English video: [EPX300 Quick Start EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/EPX300-QuickStart-EN.mp4)
 
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1kSht6hEUx&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
-
 Loading a ribbon without a ribbon cassette: put the take-up end (empty) at the back, ribbon surface facing up, flatten the ribbon, and align the ribbon gears with the gears inside the machine.
 
 ## Installing the Driver
@@ -77,8 +75,6 @@ After setting, click **Synchronise settings to printer**.
 > English video: [EPX300 Cleaning EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/EPX300-Cleaning-EN.mp4)
 
 > Printer cleaning notes: 1) clean the printer after every ribbon (once every 1000 cards for black ribbon). Cleaning as required extends printer life and prevents many cleaning-related problems. Cleaning is a mandatory maintenance step — Gudecard reserves the right to refuse warranty if the printer is not cleaned on schedule. 2) After opening a cleaning card, if there is too much cleaning fluid, wait 5–10 seconds for it to evaporate before inserting the card — but do not let the fluid fully evaporate. (Never drip cleaning fluid or other liquid into the machine — it will damage the mainboard or printhead.) 3) For automatic full-machine cleaning, clean front and back 4–6 times each time; for deep manual cleaning, clean the middle drive rollers and card-feed rollers 4–6 times. After cleaning, wait 5 minutes until the cleaning fluid has fully evaporated before printing. 4) New cleaning cards may be warped during shipping — flatten them under a book before use. If a new cleaning roller is very tacky, moisten it with alcohol to reduce tackiness before use.
-
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1sCJy6nEL5&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
 
 ![Cleaning](../../../epa/epx300-ep2/assets/RCChbaM6ooc7TNxrbZrcSPconid.png)
 

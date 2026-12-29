@@ -88,6 +88,17 @@ const attrsOf = (tag) => {
   return o;
 };
 
+// 飞书 B 站 iframe → 规范观看链接（飞书 bvid 参数常省略 BV 前缀，需补齐）
+const videoLink = (href) => {
+  const h = dec(href);
+  const m = h.match(/player\.bilibili\.com\/player\.html\?[^"]*bvid=([0-9A-Za-z]+)/);
+  if (m) {
+    const bv = m[1].startsWith('BV') ? m[1] : `BV${m[1]}`;
+    return `[▶ 在 B 站观看](https://www.bilibili.com/video/${bv}/)`;
+  }
+  return h;
+};
+
 // ── 转换主流程 ──
 function convert(raw, meta) {
   let c = raw;
@@ -118,7 +129,7 @@ function convert(raw, meta) {
   c = c.replace(/<readonly-block type="isv"><\/readonly-block>/g, '');
   // readonly-block 带 href（B站视频）→ 转成可点击链接
   c = c.replace(/<readonly-block href="([^"]*)"[^>]*><\/readonly-block>/g,
-    (_, href) => `**视频教程**：${dec(href)}\n`);
+    (_, href) => `**视频教程**：${videoLink(href)}\n`);
 
   // 6) synced_reference → 内联展开公共区块内容
   //    区块内容预先抓取到 BLOCKS_DIR，按 (token, blockId) 查找展开
@@ -144,7 +155,7 @@ function convert(raw, meta) {
           .replace(/<column[^>]*>/g, '').replace(/<\/column>/g, '\n')
           .replace(/<readonly-block type="isv"><\/readonly-block>/g, '')
           .replace(/<readonly-block href="([^"]*)"[^>]*><\/readonly-block>/g,
-            (_, href) => `**视频教程**：${dec(href)}\n`)
+            (_, href) => `**视频教程**：${videoLink(href)}\n`)
           .replace(/<cite\b([^>]*)><\/cite>/g, (_, tag) => {
             const a = attrsOf(tag);
             const title = a.title || a['doc-id'] || '';

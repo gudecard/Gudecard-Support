@@ -21,8 +21,6 @@ translated_from: gxm/xr260d-k/quickstart.md
 > Installation video (CN): [XR260D_K Quick Start CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/XR260DK-QuickStart-CN.mp4)
 > English video: [XR260D_K Quick Start EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/XR260DK-QuickStart-EN.mp4)
 
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1o5rzB6E1B&share_source=copy_web&vd_source=535260109c4dfb9662941f0969babd83
-
 ## Installing the Driver
 
 > **Install driver (download): https://github.com/gudecard/Gudecard-Support/releases/download/driver-xr260d-k-v3.1.3.1099/XR260D-K_Win_Driver_v3.1.3.1099_MPD-3209_win10_win11.zip**
@@ -64,7 +62,6 @@ translated_from: gxm/xr260d-k/quickstart.md
 
 > Tutorial video: [GoodCard Studio Tutorial CN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-CN.mp4)
 > English video: [GoodCard Studio Tutorial EN.mp4](https://github.com/gudecard/Gudecard-Support/releases/download/tutorials-v1.0/GoodCardStudio-QuickStart-EN.mp4)
-> **Video tutorial**: https://player.bilibili.com/player.html?bvid=1RU9aB7EtP&share_source=copy_web
 
 ## Notes
 
@@ -85,8 +82,6 @@ translated_from: gxm/xr260d-k/quickstart.md
 > 2. After opening a cleaning card, if there is too much cleaning fluid, wait 5–10 seconds for it to evaporate before inserting the card — but do not let the fluid fully evaporate. (Never drip cleaning fluid or other liquid into the machine — it will damage the mainboard or printhead.)
 > 3. For automatic full-machine cleaning, clean front and back 4–6 times each time; for deep manual cleaning, clean the middle drive rollers and card-feed rollers 4–6 times. After cleaning, wait 5 minutes until the cleaning fluid has fully evaporated before printing.
 > 4. New cleaning cards may be warped during shipping — flatten them under a book before use. If a new cleaning roller is very tacky, moisten it with alcohol to reduce tackiness before use.
-
-**Video tutorial**: https://player.bilibili.com/player.html?bvid=1Q2FYzFECJ&spm_id_from=333.1387.homepage.video_card.click&vd_source=72a6839a559200d7896d99b2da7d675e
 
 ### Automatic Cleaning
 
